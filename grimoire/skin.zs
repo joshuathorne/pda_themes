@@ -1,0 +1,70 @@
+// The theme: skin.* (pda DEVELOPING.md, Skins). Every value is a role the PDA documents; the
+// images, fonts and sound are this mod's own files.
+class Grim_Skin : Service
+{
+	const NAME = "GRIMOIRE";
+
+	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)
+	{
+		if(request == "skin.name")  return NAME;
+		if(request == "skin.for")   return "Hexen";
+		if(request == "skin.base")  return "plain";
+		if(request == "skin.roles") return Colours() .. Type() .. Page() .. Wheel();
+
+		// The map under this skin, in the same colours.
+		if(request == "skin.map")   return Grim_Map.Roles();
+
+		return "";
+	}
+
+	// Hexen's menus are red, Heretic's green; any other game takes Heretic's.
+	clearscope static bool Hexen() { return gameinfo.gametype & GAME_Hexen; }
+
+	private clearscope static String Colours()
+	{
+		String own = Hexen() ? "select=4c130e|hover=2a1412" : "select=22401a|hover=1a2416";
+
+		return own
+			.. "|ground=0b0a0a|dim=1.0"
+			.. "|chassis=1d1a18|glass=0a0909|glassEdge=a8acb0|well=050404"
+			.. "|rule=9a8456|divider=6a5a3c|scan=6a5a3c"
+			.. "|accent=d8a84a|accentDim=5c4a2c"
+			.. "|glow=4a3210|seek=d8b070|flash=2a2010|flare=e0b860"
+			.. "|ink=efe8d6|inkDim=8f8772|inkHover=ffffffff"
+			.. "|cursor=d8281a|absent=4c463a"
+			.. "|panelFill=0.66|ringScale=0.4";
+	}
+
+	private clearscope static String Type()
+	{
+		return "|face=GRIMTEXT|headFace=" .. (Hexen() ? "GRIMHEXN" : "GRIMHTIC")
+			.. "|textScale=1.25|wheelText=2.0";
+	}
+
+	private clearscope static String Page()
+	{
+		return "|header=0|frameRules=0"
+			.. "|groundArt=graphics/grimoire/ground.png"
+			.. "|cornerArt=graphics/grimoire/corner.png"
+			.. "|panelArt=graphics/grimoire/panel9.png,16,16,16,16"
+			.. "|footArt=graphics/grimoire/chain.png"
+			.. "|lifeArt=graphics/grimoire/gem.png"
+			// Between pages: Hexen bleeds, and Heretic's book turns a leaf.
+			.. (Hexen() ? "|bleedArt=graphics/grimoire/blood.png|cue=grimoire/splash"
+					   : "|leafArt=graphics/grimoire/leaf.png|cue=grimoire/page")
+			// emblem sets its own opacity, so emblemAlpha follows it.
+			.. "|emblem=graphics/grimoire/seal.png"
+			.. "|emblemAlpha=0.10|emblemFrac=0.8|emblemBiasX=0.5|emblemSpin=1.5";
+	}
+
+	private clearscope static String Wheel()
+	{
+		return "|nav=wheel|navEdge=left|wheelShows=9|iconSuffix=_g"
+			.. "|wheelArt=graphics/grimoire/wheel.png"
+			.. "|wheelHubArt=graphics/grimoire/glass.png"
+			.. "|wheelRimArt=graphics/grimoire/rim.png"
+			.. "|seatArt=graphics/grimoire/socket.png"
+			.. "|seatOnArt=graphics/grimoire/socket_on.png"
+			.. "|pointerArt=graphics/grimoire/arrow.png";
+	}
+}

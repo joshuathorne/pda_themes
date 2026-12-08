@@ -1,0 +1,46 @@
+// Text colours of The Dark Sanctum theme (skin roles whiteText, grayText, dimText, goldText).
+GrimBone
+{
+	#8E8264  #F0E6CC
+}
+
+GrimAsh
+{
+	#625A48  #B4A88C
+}
+
+GrimSoot
+{
+	#524A3A  #8E8468
+}
+
+GrimEmber
+{
+	#8C2404  #FFC060
+}
+
+// Of the Charnel theme, with restText.
+GrimChalk
+{
+	#8A867E  #ECE8E0
+}
+
+GrimSlate
+{
+	#5A5854  #A6A29A
+}
+
+GrimCoal
+{
+	#54524C  #928E86
+}
+
+GrimGore
+{
+	#8A0804  #FF4A38
+}
+
+GrimLead
+{
+	#504E4A  #F0ECE4
+}
