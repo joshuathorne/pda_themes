@@ -1,6 +1,6 @@
 // A destination: pda.* (pda DEVELOPING.md, Destinations), in the PANEL layout. RELICS lists the
 // game's keys, puzzle items and weapon pieces, whether each is carried, and what it opens here.
-class Grim_Relics : Service
+class PDAThemes_Relics : Service
 {
 	const CTX_LEVEL = 2;
 
@@ -35,7 +35,7 @@ class Grim_Relics : Service
 		if(request == "pda.card") return Card(c, i);
 
 		// Enter uses a puzzle item, where the player stands.
-		if(request == "pda.open" && c is "PuzzleItem" && Has(c)) return "event:grim_use," .. Puzzle(c);
+		if(request == "pda.open" && c is "PuzzleItem" && Has(c)) return "event:pda_themes_use," .. Puzzle(c);
 
 		return "";
 	}

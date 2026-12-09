@@ -1,6 +1,6 @@
 """Generate the Grimoire's images into graphics/grimoire/.
 
-Run: python tools/make_art.py [name...]     (default: every image)
+Run: python tools/make_grimoire.py [name...]     (default: every image)
 Needs numpy and Pillow, and Noto Sans Symbols in FONTS (tools/fetch_fonts.py).
 
 WHEEL repeats the PDA's wheel geometry (pda_classes/widgets/wheel.txt).
@@ -14,7 +14,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "graphics", "grimoire")
-FONTS = os.environ.get("GRIM_FONTS", "E:/tmp/grim/fonts")
+FONTS = os.environ.get("PDA_THEMES_FONTS", "E:/tmp/grim/fonts")
 
 # The wheel, design units: its centre, and the radii its rings meet at.
 WHEEL = dict(cx=-170, rim=580, ring=566, stone=498, field=222, glass=178, strip=410)

@@ -18,7 +18,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from make_art import SS, blur, canvas, down, light, metal, noise, shadow, solid, spiral, stroke
+from make_grimoire import SS, blur, canvas, down, light, metal, noise, shadow, solid, spiral, stroke
 from skulls import skull_mask
 
 HERE = os.path.dirname(os.path.abspath(__file__))

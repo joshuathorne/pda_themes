@@ -1,7 +1,7 @@
 // SKILLS pages: guide.* (pda DEVELOPING.md, SKILLS pages). One on each theme, with a clip of it, and
 // a group for the game being played.
 // Figures come from the engine's classes as the page is read.
-class Grim_Skills : Service
+class PDAThemes_Skills : Service
 {
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)
 	{
@@ -12,22 +12,22 @@ class Grim_Skills : Service
 		if(request == "guide.entries")
 		{
 			// "TITLE;KEY" or "TITLE;KEY;PARENT".
-			String own = "GRIMOIRE;g|CHARNEL;g.charnel;g|THE DARK SANCTUM;g.sanctum;g";
+			String own = "THEMES;t|GRIMOIRE;t.grimoire;t|CHARNEL;t.charnel;t|THE DARK SANCTUM;t.sanctum;t";
 
 			if(htic)              own = own .. "|HERETIC;h|TOME OF POWER;h.tome;h|ARTIFACTS;h.arti;h";
-			if(Grim_Skin.Hexen()) own = own .. "|HEXEN;x|MANA;x.mana;x|FOURTH WEAPON;x.four;x|FLECHETTES;x.bag;x";
+			if(PDAThemes_Grimoire.Hexen()) own = own .. "|HEXEN;x|MANA;x.mana;x|FOURTH WEAPON;x.four;x|FLECHETTES;x.bag;x";
 
 			return own;
 		}
 
 		if(request != "guide.page") return "";
 
-		if(s == "g")
+		if(s == "t.grimoire")
 			return Theme("GRIMOIRE", "A Heretic and Hexen theme for the PDA.|TEXT;Mouse wheel over the names: turns the wheel.",
-						 Grim_Skin.Hexen() ? "grimoire_hexen" : "grimoire_heretic");
+						 PDAThemes_Grimoire.Hexen() ? "grimoire_hexen" : "grimoire_heretic");
 
-		if(s == "g.charnel") return Theme("CHARNEL", "A BlooM theme for the PDA.", "charnel");
-		if(s == "g.sanctum")  return Theme("THE DARK SANCTUM", "A Doom theme for the PDA.", "sanctum");
+		if(s == "t.charnel") return Theme("CHARNEL", "A BlooM theme for the PDA.", "charnel");
+		if(s == "t.sanctum")  return Theme("THE DARK SANCTUM", "A Doom theme for the PDA.", "sanctum");
 
 		if(s == "h" || s == "x") return "HEAD;ARTIFACTS" .. Keys();
 		if(s == "h.tome") return Tome();

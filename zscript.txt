@@ -1,12 +1,12 @@
 version "4.12"
 
-// The Grimoire: three themes, two destinations, SKILLS pages and a map style for the PDA, each a
+// PDA Themes: three themes, two destinations, SKILLS pages and a map style for the PDA, each a
 // Service. No file names a PDA class, so the mod loads with the PDA or without it, in any order.
-#include "grimoire/map.zs"
-#include "grimoire/skin.zs"
-#include "grimoire/sanctum.zs"
-#include "grimoire/charnel.zs"
-#include "grimoire/relics.zs"
-#include "grimoire/chronicle.zs"
-#include "grimoire/skills.zs"
-#include "grimoire/handler.zs"
+#include "pda_themes/map.zs"
+#include "pda_themes/grimoire.zs"
+#include "pda_themes/sanctum.zs"
+#include "pda_themes/charnel.zs"
+#include "pda_themes/relics.zs"
+#include "pda_themes/chronicle.zs"
+#include "pda_themes/skills.zs"
+#include "pda_themes/handler.zs"

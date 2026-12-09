@@ -1,1 +1,1 @@
-GameInfo { AddEventHandlers = "Grim_Handler" }
+GameInfo { AddEventHandlers = "PDAThemes_Handler" }

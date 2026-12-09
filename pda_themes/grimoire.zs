@@ -1,6 +1,6 @@
-// The theme: skin.* (pda DEVELOPING.md, Skins). Every value is a role the PDA documents; the
+// GRIMOIRE: skin.* (DEVELOPING.md). Every value is a role the PDA documents; the
 // images, fonts and sound are this mod's own files.
-class Grim_Skin : Service
+class PDAThemes_Grimoire : Service
 {
 	const NAME = "GRIMOIRE";
 
@@ -12,7 +12,7 @@ class Grim_Skin : Service
 		if(request == "skin.roles") return Colours() .. Type() .. Page() .. Wheel();
 
 		// The map under this skin, in the same colours.
-		if(request == "skin.map")   return Grim_Map.Roles();
+		if(request == "skin.map")   return PDAThemes_Map.Roles();
 
 		return "";
 	}
@@ -50,8 +50,8 @@ class Grim_Skin : Service
 			.. "|footArt=graphics/grimoire/chain.png"
 			.. "|lifeArt=graphics/grimoire/gem.png"
 			// Between pages: Hexen bleeds, and Heretic's book turns a leaf.
-			.. (Hexen() ? "|bleedArt=graphics/grimoire/blood.png|cue=grimoire/splash"
-					   : "|leafArt=graphics/grimoire/leaf.png|cue=grimoire/page")
+			.. (Hexen() ? "|bleedArt=graphics/grimoire/blood.png|cue=pda_themes/splash"
+					   : "|leafArt=graphics/grimoire/leaf.png|cue=pda_themes/page")
 			// emblem sets its own opacity, so emblemAlpha follows it.
 			.. "|emblem=graphics/grimoire/seal.png"
 			.. "|emblemAlpha=0.10|emblemFrac=0.8|emblemBiasX=0.5|emblemSpin=1.5";

@@ -1,4 +1,4 @@
-"""Generate sounds/grimoire/: what each theme plays between destinations (skin role `cue`).
+"""Generate sounds/pda_themes/: what each theme plays between destinations (skin role `cue`).
 
 Run: python tools/make_sound.py   (needs numpy)
 
@@ -15,7 +15,7 @@ import numpy as np
 
 RATE = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "sounds", "grimoire")
+OUT = os.path.join(HERE, "..", "sounds", "pda_themes")
 rng = np.random.default_rng(1995)
 
 

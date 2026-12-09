@@ -1,5 +1,5 @@
-// The map style: map.* (pda DEVELOPING.md, Map styles).
-class Grim_Map : Service
+// The map style: map.* (DEVELOPING.md, Map styles).
+class PDAThemes_Map : Service
 {
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)
 	{
@@ -20,7 +20,7 @@ class Grim_Map : Service
 	clearscope static String Roles()
 	{
 		return "wall=c8a262|edge=6a5838|secret=b478dc|missed=b03020"
-			.. "|awake=ff5526|asleep=" .. (Grim_Skin.Hexen() ? "8c2a20" : "4d8a3a")
+			.. "|awake=ff5526|asleep=" .. (PDAThemes_Grimoire.Hexen() ? "8c2a20" : "4d8a3a")
 			.. "|friend=68a4dc|item=dcbc74|you=ffc476"
 			.. "|dark=0.5|lampReach=620|awakeReach=210|asleepReach=72|pulse=0.55"
 			.. "|cone=0.30|coneReach=560|glow=1.15"

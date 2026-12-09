@@ -1,4 +1,4 @@
-"""Generate the Grimoire's typefaces into graphics/grimfont/ and fontdefs.txt.
+"""Generate the Grimoire's typefaces into graphics/themefont/ and fontdefs.txt.
 
 Run: python tools/make_fonts.py
 Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). All are SIL OFL 1.1
@@ -15,7 +15,7 @@ Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). A
 
 Capitals alone are unreadable in blackletter, so a heading's A-Z are small letters, as in the
 games' own FONTB. The text is 65 units tall, as the PDA's layouts expect
-(pda DEVELOPING.md, Typeface).
+(DEVELOPING.md, Typeface).
 """
 import os
 import string
@@ -24,10 +24,10 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from make_art import FONTS, blur, light, noise, solid
+from make_grimoire import FONTS, blur, light, noise, solid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "graphics", "grimfont")
+OUT = os.path.join(HERE, "..", "graphics", "themefont")
 DEFS = os.path.join(HERE, "..", "fontdefs.txt")
 
 TALL = 65

@@ -1,21 +1,21 @@
-# PDA Grimoire
+# PDA Themes
 
-A worked example for mod authors: themes for the PDA, for Heretic, Hexen, BlooM and Doom, made only of `Service` answers and this mod's own images, fonts and sound. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
+Themes for the [PDA](https://github.com/joshuathorne/pda), for Heretic, Hexen, BlooM and Doom, and the guide to making your own: [DEVELOPING.md](DEVELOPING.md).
 
-The request formats are in the PDA's `DEVELOPING.md`.
+Everything here is a `Service` answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
 
 ## Contents
 
 | File | Requests | Contributes |
 |---|---|---|
-| `grimoire/skin.zs` | `skin.*` | the GRIMOIRE theme: colours, typefaces, page art, sound and the wheel |
-| `grimoire/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
-| `grimoire/sanctum.zs` | `skin.*` | the THE DARK SANCTUM theme, for Doom |
-| `grimoire/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
-| `grimoire/relics.zs` | `pda.*`, `PANEL` | RELICS: keys, puzzle items and weapon pieces, and whether this map needs them |
-| `grimoire/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
-| `grimoire/skills.zs` | `guide.*`, `VIDEO` | SKILLS pages: the themes, with a clip of each, and the game being played |
-| `grimoire/handler.zs` | | puts on the theme made for the game once, and uses a puzzle item for RELICS (`event:`) |
+| `pda_themes/grimoire.zs` | `skin.*` | the GRIMOIRE theme: colours, typefaces, page art, sound and the wheel |
+| `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
+| `pda_themes/sanctum.zs` | `skin.*` | THE DARK SANCTUM theme, for Doom |
+| `pda_themes/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
+| `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS: keys, puzzle items and weapon pieces, and whether this map needs them |
+| `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
+| `pda_themes/skills.zs` | `guide.*`, `VIDEO` | SKILLS pages: the themes, with a clip of each, and the game being played |
+| `pda_themes/handler.zs` | | puts on the theme made for the game once, and uses a puzzle item for RELICS (`event:`) |
 
 | In | The mod shows |
 |---|---|
@@ -26,7 +26,7 @@ The request formats are in the PDA's `DEVELOPING.md`.
 
 ## Use
 
-Load `pda_grimoire.pk3` with `pda.pk3`. The first time, Grimoire goes on in Heretic and Hexen, and Charnel in BlooM.
+Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Heretic and Hexen, and Charnel in BlooM.
 
 | Setting | Place |
 |---|---|
@@ -34,35 +34,26 @@ Load `pda_grimoire.pk3` with `pda.pk3`. The first time, Grimoire goes on in Here
 | Wheel or rail | Settings, The PDA, Navigation |
 | Map style | MAP, STYLE |
 
-## Making your own
-
-1. Copy the files you need and rename every `Grim_` class and `grimoire/` path.
-2. Change the answers.
-3. Enter `pda_dev 1` in the console. Opening the PDA prints each answer it refused and why.
-4. Try colours and art without reloading: `set pda_skin_roles "accent=40ff80|navEdge=right"`.
-
-An icon of your own for a PDA destination goes in your archive at the PDA's path with your `iconSuffix`, such as `graphics/pdaicon/pda_tab_map_g.png`. A destination without one keeps the PDA's icon.
-
 ## Building
 
 | Command | Writes |
 |---|---|
-| `python tools/fetch_fonts.py` | the source typefaces, into `GRIM_FONTS` (default `E:/tmp/grim/fonts`) |
-| `python tools/make_art.py [name...]` | `graphics/grimoire/`, and the icons in `graphics/pdaicon/` |
+| `python tools/fetch_fonts.py` | the source typefaces, into `PDA_THEMES_FONTS` (default `E:/tmp/grim/fonts`) |
+| `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`, and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
 | `python tools/make_sanctum.py [name...]` | `graphics/sanctum/`, and its icons. Needs scipy |
-| `python tools/make_fonts.py` | `graphics/grimfont/`, `fontdefs.txt` |
-| `python tools/make_sound.py` | `sounds/grimoire/` |
+| `python tools/make_fonts.py` | `graphics/themefont/`, `fontdefs.txt` |
+| `python tools/make_sound.py` | `sounds/pda_themes/` |
 | `python ../pda/tools/make_clip.py VIDEO -o clips` | `clips/`, from a recording named `grimoire_heretic`, `grimoire_hexen`, `charnel` or `sanctum` |
-| `python ../pda/tools/pack.py . ../../GAMEPLAY/pda_grimoire.pk3` | the pk3 |
+| `python ../pda/tools/pack.py . ../../GAMEPLAY/pda_themes.pk3` | the pk3 |
 
 The generators need numpy, Pillow and fontTools.
 
 Two more checks, from the pda directory:
 
 ```
-python ../joshs_arcade_doom/tools/audit_dependencies.py ../pda_grimoire
-python tools/engine_matrix.py --after ../pda_grimoire
+python ../joshs_arcade_doom/tools/audit_dependencies.py ../pda_themes
+python tools/engine_matrix.py --after ../pda_themes
 ```
 
 ## Design sources

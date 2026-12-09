@@ -1,32 +1,32 @@
 // What a Service cannot do: put a theme on the first time the mod loads in its game, and act in play.
-class Grim_Handler : StaticEventHandler
+class PDAThemes_Handler : StaticEventHandler
 {
 	override void OnRegister()
 	{
 		// By name, and null without the PDA.
 		let cv = CVar.FindCVar('pda_skin');
-		if(!cv || grim_worn) return;
+		if(!cv || pda_themes_worn) return;
 
 		String theme = Own();
 		if(theme.Length() == 0) return;
 
 		cv.SetString(theme);
-		CVar.FindCVar('grim_worn').SetBool(true);
+		CVar.FindCVar('pda_themes_worn').SetBool(true);
 	}
 
 	// The theme made for the game being played; "" leaves the player's.
 	private clearscope static String Own()
 	{
-		if(gameinfo.gametype & GAME_Raven) return Grim_Skin.NAME;
+		if(gameinfo.gametype & GAME_Raven) return PDAThemes_Grimoire.NAME;
 
-		return Grim_Charnel.Playing() ? Grim_Charnel.NAME : "";
+		return PDAThemes_Charnel.Playing() ? PDAThemes_Charnel.NAME : "";
 	}
 
-	// "event:grim_use,<number>" from Grim_Relics: the puzzle item of that number, used where its
+	// "event:pda_themes_use,<number>" from PDAThemes_Relics: the puzzle item of that number, used where its
 	// carrier stands.
 	override void NetworkProcess(ConsoleEvent e)
 	{
-		if(e.Name != "grim_use" || e.Player < 0 || !playeringame[e.Player]) return;
+		if(e.Name != "pda_themes_use" || e.Player < 0 || !playeringame[e.Player]) return;
 
 		let mo = players[e.Player].mo;
 		if(!mo || mo.health <= 0) return;

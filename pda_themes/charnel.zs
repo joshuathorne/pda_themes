@@ -1,6 +1,6 @@
-// A third theme: skin.* (pda DEVELOPING.md, Skins). For BlooM, where Doom meets Blood: its menu's
+// CHARNEL: skin.* (DEVELOPING.md). For BlooM, where Doom meets Blood: its menu's
 // lettering and skull, its status bar's pewter, and its steel walls that rot down to meat and pipes.
-class Grim_Charnel : Service
+class PDAThemes_Charnel : Service
 {
 	const NAME = "CHARNEL";
 
@@ -39,7 +39,7 @@ class Grim_Charnel : Service
 	private clearscope static String Type()
 	{
 		return "|face=CHATEXT|headFace=CHAHEAD|textScale=1.2|wheelText=1.5"
-			.. "|whiteText=GrimChalk|grayText=GrimSlate|dimText=GrimCoal|goldText=GrimGore|restText=GrimLead";
+			.. "|whiteText=CharnelChalk|grayText=CharnelSlate|dimText=CharnelCoal|goldText=CharnelGore|restText=CharnelLead";
 	}
 
 	private clearscope static String Page()
@@ -51,7 +51,7 @@ class Grim_Charnel : Service
 			.. "|buttonOnArt=graphics/charnel/button9_on.png,20,20,20,20"
 			.. "|barArt=graphics/charnel/bar.png|barStats=1"
 			// Between pages the wall rots through.
-			.. "|rotArt=graphics/charnel/plate.jpg|rotArt2=graphics/charnel/flesh.jpg|cue=grimoire/rot"
+			.. "|rotArt=graphics/charnel/plate.jpg|rotArt2=graphics/charnel/flesh.jpg|cue=pda_themes/rot"
 			.. "|emblem=graphics/charnel/splat.png"
 			.. "|emblemAlpha=0.30|emblemFrac=1.05|emblemBiasX=0.5";
 	}

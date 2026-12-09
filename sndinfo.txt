@@ -1,9 +1,9 @@
 // What each theme plays between destinations (skin role `cue`): tools/make_sound.py.
-grimoire/page "sounds/grimoire/page.wav"
-grimoire/splash "sounds/grimoire/splash.wav"
-grimoire/bell "sounds/grimoire/bell.wav"
-grimoire/rot "sounds/grimoire/rot.wav"
-$limit grimoire/page 1
-$limit grimoire/splash 1
-$limit grimoire/bell 1
-$limit grimoire/rot 1
+pda_themes/page "sounds/pda_themes/page.wav"
+pda_themes/splash "sounds/pda_themes/splash.wav"
+pda_themes/bell "sounds/pda_themes/bell.wav"
+pda_themes/rot "sounds/pda_themes/rot.wav"
+$limit pda_themes/page 1
+$limit pda_themes/splash 1
+$limit pda_themes/bell 1
+$limit pda_themes/rot 1

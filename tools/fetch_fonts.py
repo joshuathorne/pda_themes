@@ -1,12 +1,12 @@
-"""Download the typefaces make_art.py and make_fonts.py draw from, from github.com/google/fonts.
+"""Download the typefaces make_grimoire.py and make_fonts.py draw from, from github.com/google/fonts.
 
 Run: python tools/fetch_fonts.py
-Writes to GRIM_FONTS (default E:/tmp/grim/fonts). All are SIL OFL 1.1 (credits.txt).
+Writes to PDA_THEMES_FONTS (default E:/tmp/grim/fonts). All are SIL OFL 1.1 (credits.txt).
 """
 import os
 import urllib.request
 
-OUT = os.environ.get("GRIM_FONTS", "E:/tmp/grim/fonts")
+OUT = os.environ.get("PDA_THEMES_FONTS", "E:/tmp/grim/fonts")
 BASE = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 FONTS = {
     "Texturina.ttf": "texturina/Texturina%5Bopsz,wght%5D.ttf",

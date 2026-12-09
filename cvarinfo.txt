@@ -1,2 +1,2 @@
 // Set once the theme has been put on, so that a player who takes it off keeps it off.
-nosave bool grim_worn = false;
+nosave bool pda_themes_worn = false;

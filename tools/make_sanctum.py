@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from scipy.spatial import cKDTree
 
-from make_art import FA, SS, WHEEL, band, blur, canvas, down, light, metal, noise, polar, ring, shadow, solid, stroke
+from make_grimoire import FA, SS, WHEEL, band, blur, canvas, down, light, metal, noise, polar, ring, shadow, solid, stroke
 from skulls import skull_mask
 
 HERE = os.path.dirname(os.path.abspath(__file__))

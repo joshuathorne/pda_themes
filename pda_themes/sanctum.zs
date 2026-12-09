@@ -1,6 +1,6 @@
-// A third theme: skin.* (pda DEVELOPING.md, Skins). Doom's hell, in church: green marble, candles, and
+// THE DARK SANCTUM: skin.* (DEVELOPING.md). Doom's hell, in church: green marble, candles, and
 // a rose window that breaks between pages.
-class Grim_Sanctum : Service
+class PDAThemes_Sanctum : Service
 {
 	const NAME = "THE DARK SANCTUM";
 
@@ -30,7 +30,7 @@ class Grim_Sanctum : Service
 	private clearscope static String Type()
 	{
 		return "|face=SANTEXT|headFace=SANHEAD|textScale=1.25|wheelText=2.0|smallCaps=1"
-			.. "|whiteText=GrimBone|grayText=GrimAsh|dimText=GrimSoot|goldText=GrimEmber";
+			.. "|whiteText=SanctumBone|grayText=SanctumAsh|dimText=SanctumSoot|goldText=SanctumEmber";
 	}
 
 	private clearscope static String Page()
@@ -42,7 +42,7 @@ class Grim_Sanctum : Service
 			.. "|footArt=graphics/sanctum/beads.png"
 			.. "|lifeArt=graphics/sanctum/skull.png"
 			// Between pages a window breaks.
-			.. "|shatterArt=graphics/sanctum/window.jpg|cue=grimoire/bell"
+			.. "|shatterArt=graphics/sanctum/window.jpg|cue=pda_themes/bell"
 			.. "|emblem=graphics/sanctum/emblem.png"
 			.. "|emblemAlpha=0.16|emblemFrac=0.86|emblemBiasX=0.5";
 	}

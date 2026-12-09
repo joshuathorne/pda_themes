@@ -1,7 +1,7 @@
 // A destination with pages inside it: pda.* in the LIST layout, with ">path" to open a chapter
 // (pda DEVELOPING.md, Paths). CHRONICLE rereads the story texts of Heretic and Hexen, which are
 // the engine's strings and the IWAD's lumps.
-class Grim_Chronicle : Service
+class PDAThemes_Chronicle : Service
 {
 	// "TITLE;SOURCE": a string's key after "$", or a lump.
 	static const String HERETIC[] =
@@ -81,7 +81,7 @@ class Grim_Chronicle : Service
 		if(titles.Size() > 0) return;
 
 		bool htic = gameinfo.gametype & GAME_Heretic;
-		if(!htic && !Grim_Skin.Hexen()) return;
+		if(!htic && !PDAThemes_Grimoire.Hexen()) return;
 
 		int n = htic ? HERETIC.Size() : HEXEN.Size();
 
