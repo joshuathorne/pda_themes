@@ -1,4 +1,4 @@
-// THE DARK SANCTUM: skin.* (DEVELOPING.md). Doom's hell, in church: green marble, candles, and
+// THE DARK SANCTUM: skin.* (docs/themes.md). Doom's hell, in church: green marble, candles, and
 // a rose window that breaks between pages.
 class PDAThemes_Sanctum : Service
 {

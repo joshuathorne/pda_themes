@@ -1,0 +1,144 @@
+# Widgets
+
+All widgets are ui scope and take the skin or font as an argument. They require `pda.pk3` at compile time. [Drawn tabs](classes.md#drawn-tabs) use them.
+
+## Text
+
+| Call | Purpose |
+|---|---|
+| `PDA_Text.Scale(Font f, double px, double u)` | scale that draws f at px design units tall |
+| `PDA_Text.Resize(Font f, double scl, double k)` | `scl * k`, never below the `MIN_TEXT_PX` floor; for shrink-to-fit and other derived scales |
+| `PDA_Text.Fit(f, s, room, scl)` | `s` truncated with ".." to fit `room` pixels at `scl` |
+| `page.PText(f, s, x, y, col, scl, center, alpha, tint = 0, head = false)` | outlined text at a raw scale tuned to the 65-unit face; `head` draws it as a heading |
+| `page.PScale(f, scl)` | the draw scale PText uses for raw scale `scl` (face factor, floor) |
+| `page.PWidth(f, s, scl, head = false)`, `page.PHeight(f, scl, head = false)` | width and line height as PText draws them |
+| `page.PShrink(f, s, scl, room, head = false)` | `scl`, reduced until PText draws `s` inside `room` pixels or reaches the floor |
+| `PDA_Text.Draw(f, s, x, y, int col, scl, bool center, alpha, Color tint = 0, double ringScl = 1.0)` | outlined text; `ringScl` 0 removes the outline |
+| `PDA_Text.Para(f, s, x, y, w, int col, scl, alpha, u)` | `s` wrapped to `w` pixels; returns the next paragraph's y |
+| `PDA_Text.Ring(scl, glyphH = 0)` | outline width: `max(2, 2.5 / scl)`, capped at 10% of glyph height |
+| `PDA_Page.ReadFace(Font f)` | f if it has lowercase, else `NewSmallFont` |
+
+```zscript
+double scl = PDA_Text.Scale(f, 19.5, u);
+PDA_Text.Draw(f, "SOME TEXT", x, y, Font.CR_WHITE, scl, true, 1.0);
+```
+
+## Navigation
+
+| Class | Methods | Purpose |
+|---|---|---|
+| `PDA_Grid` | `Create(cellW, cellH, barW, colsMax, stretch)`, `CreateList(rowH)`, `Layout(lx, rx, top, floorY, u, count)`, `FirstVisible()`, `LastVisible()` (exclusive), `CellLeft(i)`, `CellTop(i)`, `CellAt(mx, my)`, `MoveCursor(dx, dy)`, `ScrollView(step)`, `FollowCursor()`; fields `cursor`, `hover` | cell grid or one-column list |
+| `PDA_Pager` | `Create(wrap)`, `SetCount(n)`, `Go(i)`, `Move(d)`, `Home()`, `Layout(cx, top, u)`, `PageAt(mx, my)`, `Draw(f, sk, alpha)` | one item at a time with pips |
+| `PDA_Strip` | `Create()`, `Push(icon, label)`, `Go(i)`, `Move(d)`, `Layout(cx, top, u, maxW)`, `CellAt(mx, my)`, `Draw(f, sk, alpha, labelScl)`; fields `cursor`, `hover` (set it from `CellAt`) | a small row of icon choices |
+| `PDA_Scroll` | `Create()`, `Begin(x, y, w, h)`, `End(bodyHeight)`, `WheelRows(notches, rowPx)` (a body without uniform rows passes `WHEEL_ROW * u`), `Reveal(y0, y1)`, `RevealScreen(sy0, sy1)`, `Inside(mx, my)`, `Draw(f, sk, u, alpha)` | clipped scrolling region |
+| `PDA_Tabs` | `Push(label, icon)`, `Layout(lx, top, u, sk)`, `TabAt(mx, my)`, `Draw(f, sk, alpha)` | the rail |
+| `PDA_Board` | `Rows()`, `Total()`, `Sync()`, `Layout(...)`, `Hover(mx, my)`, `Draw(f, sk, alpha)` | base class for a scrolling ranked board |
+
+`Layout` runs every frame; it clamps `cursor` and keeps it visible. `MoveCursor` has no effect before the first `Layout`.
+
+```zscript
+grid = PDA_Grid.CreateList(rowH);
+grid.Layout(left, right, top, floorY, u, count);
+
+for (int i = grid.FirstVisible(); i < grid.LastVisible(); i++)
+{
+	double cx = grid.CellLeft(i), cy = grid.CellTop(i);
+}
+```
+
+```zscript
+scroll = PDA_Scroll.Create();
+double y = scroll.Begin(x, top, w, h);
+scroll.End(contentHeight);
+scroll.Draw(f, sk, u);
+if (scroll.Inside(mx, my)) { }
+```
+
+`Begin` returns the y of the body's top and pushes a clip; `End` records the body height and restores the clip. The clip affects drawing only, so test pointer hits with `Inside`. A `PDA_Grid` inside a `PDA_Scroll` must draw every row; the host keeps the cursor visible with `RevealScreen`.
+
+## Chrome and controls
+
+| Call | Purpose |
+|---|---|
+| `PDA_Chrome.Panel(x, y, w, h, u, sk, alpha = 1)` | sunken content panel |
+| `PDA_Chrome.Meter(x, y, w, h, sk, frac, Color fill, alpha = 1)` | fill bar |
+| `PDA_Chrome.Header(f, x, y, w, u, context, sk, alpha = 1, textScl = 0, live = false)` | header bar; `live` selects the live status legend; returns its height |
+| `PDA_Chrome.Plate(f, sk, label, x, y, w, h, u, hot, scl, alpha = 1)` | button plate; `scl` is the draw scale, from `PDA_Text.Scale` |
+| `PDA_Chrome.Toggle(x, y, w, h, sk, on, grey, alpha = 1)` | on/off switch |
+| `PDA_Chrome.Radio(x, y, d, sk, on, grey, alpha = 1)` | radio mark |
+| `PDA_Chrome.Segments(f, x, y, w, h, sk, labels, active, grey, scl, u, alpha = 1)` | a few named values; `scl` is the draw scale `SegmentsFit` tested |
+| `PDA_Chrome.SegmentAt(x, w, n, mx)` | segment under the pointer, -1 outside |
+| `PDA_Chrome.ValueWell(f, x, y, w, h, sk, value, grey, scl, u, alpha = 1)` | one value from a long list |
+| `PDA_Chrome.Chevron(x, y, h, Color col, alpha, u, back, down = false)` | arrow mark |
+| `PDA_Keycap.DrawCommand(f, sk, command, x, y, u, alpha = 1)` | the player's binds for a console command; returns width |
+| `PDA_Keycap.WidthForCommand(f, command, u)` | width of the above |
+| `PDA_Mark.Draw(cx, cy, size, Color ink, alpha = 1)` | the UAC badge from PB's frames; returns the width drawn, 0 without PB (draw a fallback on 0) |
+
+Use `Toggle` for a bool cvar with generic labels (ON/OFF, YES/NO), `Segments` for up to four labels that fit, `ValueWell` for the rest. Test label fit with `PDA_Chrome.SegmentsFit(f, w, labels, scl, u)`; `PDA_TabSettings.ShapeOf` in `pda_classes/screens/tabsettings.txt` is the reference rule.
+
+```zscript
+Array<String> labels;
+labels.Push("LOW");
+labels.Push("MID");
+labels.Push("HIGH");
+PDA_Chrome.Panel(x, y, w, h, u, sk);
+PDA_Chrome.Toggle(x, y, w, h, sk, true, false);
+PDA_Chrome.Segments(f, x, y, w, h, sk, labels, 1, false, scl, u);
+PDA_Chrome.ValueWell(f, x, y, w, h, sk, "NIGHTMARE", false, scl, u);
+int seg = PDA_Chrome.SegmentAt(x, w, labels.Size(), mx);
+PDA_Keycap.DrawCommand(f, sk, "+use", x, y, u);
+```
+
+## Geometry and clipping
+
+| Call | Purpose |
+|---|---|
+| `PDA_Layout.Scale(W, H)` | `u` without a layout |
+| `PDA_Rect.Make(x, y, w, h)` | rectangle |
+| `r.SplitTop(h)`, `SplitBottom`, `SplitRight` | two rectangles |
+| `r.Contains(px, py)` | hit test |
+| `PDA_Clip.Push(x, y, w, h)` | intersects with the current clip; returns the previous one |
+| `PDA_Clip.Pop(x, y, w, h)` | restores the clip `Push` returned |
+| `PDA_Clip.Fill(Color col, alpha, x, y, w, h)` | solid rectangle cut to the clip |
+| `PDA_Clip.Line(x1, y1, x2, y2, thickness, Color col, int alpha)` | thick line cut to the clip; `alpha` 0-255 |
+
+Restore a clip with `Pop`. Do not call `Screen.ClearClipRect`; it also clears the clip of whatever contains your drawing. `Screen.Dim` draws past the clip's right and bottom edges; use `Fill`. `Screen.DrawThickLine` ignores the clip; use `Line`.
+
+```zscript
+PDA_Rect r = PDA_Rect.Make(x, y, w, h);
+PDA_Rect head, body;
+[head, body] = r.SplitTop(40 * u);
+
+int ox, oy, ow, oh;
+[ox, oy, ow, oh] = PDA_Clip.Push(body.x, body.y, body.w, body.h);
+PDA_Clip.Pop(ox, oy, ow, oh);
+```
+
+## Sprites and art
+
+| Call | Purpose |
+|---|---|
+| `PDA_SpriteView.Create()`, `Show(class<Actor>)`, `Tick()`, `Live()`, `FitHeight(w, h, rotation = 0)`, `Draw(x, y, w, h, alpha, rotation = 0)`, `PhaseName()` | a live animated actor, anchored centre-bottom |
+| `PDA_SpriteView.CreateWeapon()` | `PDA_WeaponView` for weapon states |
+| `PDA_LabelView.CreateLabels(spec)` | a view playing a CHAINS spec |
+| `PDA_Viewport.DrawView(PDA_Rect box, view, PDA_Rect crop, alpha, rotation = 0)` | a view drawn cropped |
+| `PDA_Viewport.DrawFitted(PDA_Rect box, tex, alpha, masked = true, anchor = 0)` | a texture fitted inside a box, centred unless `anchor` adds `FIT_TOP`, `FIT_BOTTOM` or `FIT_RIGHT` |
+| `PDA_NineSlice.Make(path, l, t, r, b)`, `Draw(x, y, w, h, u, alpha = 1)` | nine-slice art |
+| `PDA_SpriteFrame.FromClass(cls)`, `FromState(s)`, `Pickup(cls)`, `FromLive(mo)` | sprite name an actor draws (clearscope) |
+| `PDA_Table.Parse(packed, columns, from = "")`, `Open(cvarName, columns)`, `Get(row, col)`, `ColOf(name)`, `Find(col, value)`, `PackRows()` | packed string tables |
+
+`Show(null)` blanks a view; showing the same class again does nothing.
+
+A tab may read a class's defaults and states with `GetDefaultByType` in ui scope. It takes a `class<Actor>`; a `String` or `Name` variable fails to compile (`codegen_doom.cpp:650-655`). Cast the name to `class<Actor>` first.
+
+```zscript
+view = PDA_SpriteView.Create();
+view.Show(cls);
+view.Tick();
+
+if (view.Live())
+{
+	double h = view.FitHeight(w, maxH);
+	view.Draw(x, y, w, h, 1.0);
+}
+```

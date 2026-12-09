@@ -1,4 +1,4 @@
-// A destination: pda.* (pda DEVELOPING.md, Destinations), in the PANEL layout. RELICS lists the
+// A destination: pda.* (docs/tabs.md), in the PANEL layout. RELICS lists the
 // game's keys, puzzle items and weapon pieces, whether each is carried, and what it opens here.
 class PDAThemes_Relics : Service
 {

@@ -1,6 +1,9 @@
 // What a Service cannot do: put a theme on the first time the mod loads in its game, and act in play.
 class PDAThemes_Handler : StaticEventHandler
 {
+	// Events PDAThemes_Demo has sent.
+	int demos;
+
 	override void OnRegister()
 	{
 		// By name, and null without the PDA.
@@ -22,10 +25,11 @@ class PDAThemes_Handler : StaticEventHandler
 		return PDAThemes_Charnel.Playing() ? PDAThemes_Charnel.NAME : "";
 	}
 
-	// "event:pda_themes_use,<number>" from PDAThemes_Relics: the puzzle item of that number, used where its
-	// carrier stands.
+	// pda.open answers "event:NAME,a,b,c" to send one here. "pda_themes_use,<number>" from PDAThemes_Relics:
+	// the puzzle item of that number, used where its carrier stands.
 	override void NetworkProcess(ConsoleEvent e)
 	{
+		if(e.Name == "pda_themes_demo") demos++;
 		if(e.Name != "pda_themes_use" || e.Player < 0 || !playeringame[e.Player]) return;
 
 		let mo = players[e.Player].mo;

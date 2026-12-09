@@ -451,7 +451,7 @@ def panel():
     im = solid(rgb, a)
     im.alpha_composite(metal(st, GOLD * 1.05, 1.0, 1.2, 0.05, 80))
 
-    # Edge cells stretch: every column between the insets must match (DEVELOPING.md Nine-slice art).
+    # Edge cells stretch: every column between the insets must match (docs/themes.md, Nine-slice art).
     px = np.asarray(im).astype(int)
     mid = px[:, at:n - at]
     assert abs(mid - mid[:, :1]).max() <= 2, "top and bottom edges vary"
@@ -696,6 +696,7 @@ ICONS = [
     ("pda_tab_cards_g", 0xF520),               # crow
     ("grimoire/chronicle", 0xF6B7),            # book-skull
     ("grimoire/relics", 0xF084),               # key
+    ("demo/demo_g", 0xF121),                   # code
 ]
 FA = "E:/tmp/pylibs/fontawesomefree/static/fontawesomefree/otfs/Font Awesome 6 Free-Solid-900.otf"
 

@@ -1,4 +1,4 @@
-// CHARNEL: skin.* (DEVELOPING.md). For BlooM, where Doom meets Blood: its menu's
+// CHARNEL: skin.* (docs/themes.md). For BlooM, where Doom meets Blood: its menu's
 // lettering and skull, its status bar's pewter, and its steel walls that rot down to meat and pipes.
 class PDAThemes_Charnel : Service
 {

@@ -1,5 +1,5 @@
 // A destination with pages inside it: pda.* in the LIST layout, with ">path" to open a chapter
-// (pda DEVELOPING.md, Paths). CHRONICLE rereads the story texts of Heretic and Hexen, which are
+// (docs/tabs.md, Paths). CHRONICLE rereads the story texts of Heretic and Hexen, which are
 // the engine's strings and the IWAD's lumps.
 class PDAThemes_Chronicle : Service
 {

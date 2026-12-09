@@ -614,6 +614,7 @@ ICONS = [
     ("pda_tab_cards_s", 0xF520),               # crow
     ("grimoire/chronicle_s", 0xF70E),          # scroll
     ("grimoire/relics_s", 0xF084),             # key
+    ("demo/demo_s", 0xF121),                   # code
 ]
 
 

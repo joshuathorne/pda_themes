@@ -1,4 +1,4 @@
-// GRIMOIRE: skin.* (DEVELOPING.md). Every value is a role the PDA documents; the
+// GRIMOIRE: skin.* (docs/themes.md). Every value is a role the PDA documents; the
 // images, fonts and sound are this mod's own files.
 class PDAThemes_Grimoire : Service
 {

@@ -15,7 +15,7 @@ Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). A
 
 Capitals alone are unreadable in blackletter, so a heading's A-Z are small letters, as in the
 games' own FONTB. The text is 65 units tall, as the PDA's layouts expect
-(DEVELOPING.md, Typeface).
+(docs/themes.md, Typeface).
 """
 import os
 import string

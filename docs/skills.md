@@ -1,0 +1,87 @@
+# SKILLS pages
+
+A Service that answers `guide.*` adds tutorial pages to the SKILLS tab. The tab rebuilds its list on each visit.
+
+| Example | Shows |
+|---|---|
+| [demoskills.zs](../pda_themes/demoskills.zs) | a page for each kind of block. Enter `pda_dev 1` in the console and open SKILLS, SKILLS DEMO |
+| [skills.zs](../pda_themes/skills.zs) | groups, video, pages for the game being played, and numbers read from the engine's classes |
+
+## Verbs
+
+| Call | Answer |
+|---|---|
+| `GetStringUI("guide.for")` | a role: `"skills"`, or `""` for every host |
+| `GetStringUI("guide.entries")` | `"TITLE;KEY\|TITLE;KEY;PARENT\|..."` |
+| `GetStringUI("guide.page", KEY)` | the page for KEY, as blocks |
+
+- KEY is your own string and comes back unchanged in `s`.
+- Modules sort by the title of their first entry; your entries keep their order.
+- PARENT is a KEY from your own entries. Children must follow their parent. A parent that does not resolve leaves the entry at the top level.
+- A row with children is a group: activating it opens or closes it and selects the first child. A group may answer `guide.page` with an overview.
+
+## Blocks
+
+A page is `KIND;PAYLOAD` blocks joined by `|`. A payload cannot contain `|` or `;`.
+
+| Block | Payload |
+|---|---|
+| `HEAD` | heading |
+| `TEXT` | paragraph |
+| `NOTE` | quieter paragraph |
+| `IMAGE` | texture path with extension |
+| `VIDEO` | `.ivf` path; loops ([Video](#video)) |
+| `KEYS` | `LABEL=command,LABEL=command`; draws the player's binds for each console command, or UNBOUND |
+| `RULE` | divider; empty payload |
+
+A page with `IMAGE` or `VIDEO` puts short prose over its media. Prose taller than 45% of the pane scrolls on the left instead, with the media on the right. Media stacks in block order. A page without media uses the full width. A child page does not inherit its group's media. Missing media draws the path it looked for. `TEXT` and `NOTE` draw in the skin face when it has lowercase, otherwise in `NewSmallFont`.
+
+Read numbers in prose from your cvars at answer time so the page matches the settings.
+
+## Video
+
+A clip is VP8 video in an `.ivf` file, without sound. Convert one with ffmpeg:
+
+```
+ffmpeg -i in.mp4 -an -vf "fps=30,scale=960:-2:out_color_matrix=bt601:out_range=tv,format=yuv420p" -c:v libvpx -b:v 1500k -crf 12 -auto-alt-ref 0 -lag-in-frames 0 -f ivf clip.ivf
+```
+
+Put no `.ogg`, `.flac`, `.mp3`, `.opus` or `.wav` of the same name beside it; the PDA refuses a clip that has a soundtrack.
+
+## Sample
+
+```zscript
+class MyMod_GuideService : Service
+{
+	override String GetStringUI(String request, String s, int i, double d,
+								Object o, Name n)
+	{
+		if (request == "guide.for")
+			return "skills";
+
+		if (request == "guide.entries")
+			return "MY MOD;mm|DODGE;mm.dodge;mm|BLOCK;mm.block;mm";
+
+		if (request == "guide.page")
+		{
+			if (s == "mm")
+				return "HEAD;MY MOD|TEXT;Two moves. Pick one on the left.";
+
+			if (s == "mm.dodge")
+			{
+				let cv = CVar.FindCVar('mymod_dodge_tics');
+				int tics = cv ? cv.GetInt() : 0;
+				return "HEAD;DODGE"
+					.. "|TEXT;A dodge lasts " .. tics .. " tics."
+					.. "|KEYS;DODGE=+user1"
+					.. "|IMAGE;graphics/mymod/dodge.png";
+			}
+
+			if (s == "mm.block")
+				return "HEAD;BLOCK|TEXT;Hold to block.|RULE;|KEYS;BLOCK=+user2";
+		}
+
+		return "";
+	}
+}
+```

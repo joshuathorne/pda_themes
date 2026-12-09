@@ -1,4 +1,4 @@
-// SKILLS pages: guide.* (pda DEVELOPING.md, SKILLS pages). One on each theme, with a clip of it, and
+// SKILLS pages: guide.* (docs/skills.md). One on each theme, with a clip of it, and
 // a group for the game being played.
 // Figures come from the engine's classes as the page is read.
 class PDAThemes_Skills : Service

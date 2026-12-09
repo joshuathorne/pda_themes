@@ -1,6 +1,6 @@
 # PDA Themes
 
-Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM and Doom, and the guide to making your own: [DEVELOPING.md](DEVELOPING.md).
+Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM and Doom, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
 
 Everything here is a `Service` answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
 
@@ -15,6 +15,8 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 | `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
 | `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
 | `pda_themes/skills.zs` | `guide.*`, `VIDEO` | SKILLS pages: the themes, with a clip of each, and the game being played |
+| `pda_themes/demo.zs` | `pda.*`, every layout | DEMO: an example of everything a tab can do |
+| `pda_themes/demoskills.zs` | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show |
 | `pda_themes/handler.zs` | | puts on the theme made for the game once, and uses a puzzle item for RELICS (`event:`) |
 
 | In | The mod shows |
@@ -33,6 +35,8 @@ Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Hereti
 | Theme | Settings, The PDA, Theme |
 | Wheel or rail | Settings, The PDA, Navigation |
 | Map style | MAP, STYLE |
+
+DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game closes.
 
 ## Building
 

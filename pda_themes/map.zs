@@ -1,4 +1,4 @@
-// The map style: map.* (DEVELOPING.md, Map styles).
+// The map style: map.* (docs/maps.md).
 class PDAThemes_Map : Service
 {
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)

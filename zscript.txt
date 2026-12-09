@@ -1,7 +1,8 @@
 version "4.12"
 
-// PDA Themes: three themes, two destinations, SKILLS pages and a map style for the PDA, each a
-// Service. No file names a PDA class, so the mod loads with the PDA or without it, in any order.
+// PDA Themes: three themes, tabs, SKILLS pages and a map style for the PDA, each a Service, and the
+// examples of DEVELOPING.md. No file names a PDA class, so the mod loads with the PDA or without it,
+// in any order.
 #include "pda_themes/map.zs"
 #include "pda_themes/grimoire.zs"
 #include "pda_themes/sanctum.zs"
@@ -9,4 +10,6 @@ version "4.12"
 #include "pda_themes/relics.zs"
 #include "pda_themes/chronicle.zs"
 #include "pda_themes/skills.zs"
+#include "pda_themes/demo.zs"
+#include "pda_themes/demoskills.zs"
 #include "pda_themes/handler.zs"
