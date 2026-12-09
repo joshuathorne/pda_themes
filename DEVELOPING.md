@@ -1,8 +1,8 @@
 # Theme guide
 
-For authors of themes and map styles for the [PDA](https://github.com/joshuathorne/pda). This module is the worked example: its themes are made only of `Service` answers, images, fonts and sounds.
+For authors of themes and map styles for the PDA (`pda.pk3`). This module is the worked example: its themes are made only of `Service` answers, images, fonts and sounds.
 
-The PDA's own guide, `DEVELOPING.md` in its repository, covers what else a mod can add: destinations, SKILLS pages, pickers and widgets. Read its Services section first: how an answer reaches the PDA, and how answers nest separators.
+What else a mod can add, such as destinations and SKILLS pages, is in `DEVELOPING.md` inside `pda.pk3`, which opens as a zip file. The sources this guide cites are there too, under `pda_classes/`.
 
 ## Start
 
@@ -53,6 +53,17 @@ This module's themes:
 | THE DARK SANCTUM | `pda_themes/sanctum.zs` | a wheel, a heading face in pixels, and the shatter |
 
 Put one class in a file for each theme. A theme needs its own `skin.name`, since the player's choice is kept by name.
+
+## Services
+
+`Service` is an engine class. The PDA asks every Service loaded, and needs no registering: a class that overrides these two is found.
+
+| Method | Returns |
+|---|---|
+| `String GetStringUI(String request, String s, int i, double d, Object o, Name n)` | text |
+| `int GetIntUI(String request, String s, int i, double d, Object o, Name n)` | numbers |
+
+`request` says what is wanted, such as `"skin.roles"`. Return `""` or `0` for anything else. Answers run in ui scope, and are asked again when the player changes theme, so they may depend on the game being played. Records are joined by `|`, and a role from its value by `=`.
 
 ## Themes
 
@@ -113,7 +124,7 @@ Unset roles keep the base skin's value. Later roles win. The player selects the 
 | wash | `wash`, `washAlpha`, `washFromTop` |
 | header | `header` (0 removes the bar), `headerInk`, `headerSplit`, `markInk`, `deviceName` |
 | status legend | `statusText`, `statusInk`, `statusLive`, `statusLiveInk` (live shows in a level) |
-| panel shape | `panelFill` (0 = outline), `panelScan` (used when `panelFill` is 0), `cornerCut`, `edgeGround` |
+| panel shape | `panelFill` (0 = outline), `panelScan` (scanlines over it; 0 is none), `cornerCut`, `edgeGround` |
 | frame | `frameRules` (0 removes the side rules, corner brackets and the rules around the content) |
 | navigation | `nav` (`rail`, `wheel`, or `list`: a name to a line, like a game's menu), `navEdge` (`left`, `right`, `top` or `bottom`; the wheel and the list take a side), `wheelShows` (the most destinations on the wheel at once; 0 is all), `railIconsOnly`, `iconSuffix` |
 | type | `face`, `headFace`: FONTDEFS names ([Typeface](#typeface)); `textScale`, the size of all text, and `wheelText`, the navigation's names over that (0.75 to 2); `whiteText`, `grayText`, `dimText`, `goldText`, TEXTCOLO names for the white, grey, dark grey and gold that text is written in; `restText`, one for the navigation's names but the open one, in `headFace`; `typeOn`, headings type themselves out; `textPixel`, font units to one pixel of a face drawn in pixels; `smallCaps`, headings and the navigation as "New Game", for a `headFace` that is hard to read in capitals; `ringScale` |

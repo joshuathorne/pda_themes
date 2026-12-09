@@ -1,6 +1,6 @@
 # PDA Themes
 
-Themes for the [PDA](https://github.com/joshuathorne/pda), for Heretic, Hexen, BlooM and Doom, and the guide to making your own: [DEVELOPING.md](DEVELOPING.md).
+Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM and Doom, and the guide to making your own: [DEVELOPING.md](DEVELOPING.md).
 
 Everything here is a `Service` answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
 

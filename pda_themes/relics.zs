@@ -12,16 +12,20 @@ class PDAThemes_Relics : Service
 	const LS_PUZZLE        = 129;
 	const LS_GENERIC_DOOR  = 202;
 
-	// The game's relics, by class; and whether `seenMap` has a use for each.
+	// Whether the map has a use for a relic. Another mod's key opens locks this mod does not know.
+	enum ENeed { NEED_NO, NEED_YES, NEED_UNKNOWN }
+
+	// The relics of the game and of the player's class, by class; and what the map wants each for.
 	private Array<String> found;
-	private Array<bool> needed;
+	private Array<int> needed;
 	private String seenMap;
 
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)
 	{
+		// Asked each time the device opens.
 		if(request == "pda.tab")
 		{
-			Fill();
+			Fill(true);
 			return found.Size() > 0 ? "RELICS;57;" .. CTX_LEVEL .. ";graphics/grimoire/relics.png" : "";
 		}
 
@@ -126,9 +130,8 @@ class PDAThemes_Relics : Service
 			return card;
 		}
 
-		if(!needed[i])      card = card .. "|Nothing on this map needs it.";
-		else if(c is "Key") card = card .. "|A lock on this map needs it.";
-		else                card = card .. "|A place on this map needs it.";
+		if(needed[i] == NEED_NO)       card = card .. "|Nothing on this map needs it.";
+		else if(needed[i] == NEED_YES) card = card .. (c is "Key" ? "|A lock on this map needs it." : "|A place on this map needs it.");
 
 		if(c is "PuzzleItem" && Has(c)) card = card .. "|Enter uses it where you stand.";
 
@@ -137,9 +140,9 @@ class PDAThemes_Relics : Service
 
 	// Gathering
 
-	private ui void Fill()
+	private ui void Fill(bool again = false)
 	{
-		if(found.Size() > 0 && seenMap == Level.MapName) return;
+		if(!again && found.Size() > 0 && seenMap == Level.MapName) return;
 
 		seenMap = Level.MapName;
 		found.Clear();
@@ -161,6 +164,9 @@ class PDAThemes_Relics : Service
 
 			if(!c || !(c is base) || c == base) continue;
 			if(c is "WeaponPiece" && !MyPiece(c)) continue;
+
+			// Chex Quest's cards are Doom's under other classes.
+			if(c is "DoomKey" && (c.GetClassName() .. "").Left(4) == "Chex" != !!(gameinfo.gametype & GAME_Chex)) continue;
 
 			if(!Drawn(GetDefaultByType(c).SpawnState)) continue;
 
@@ -251,12 +257,14 @@ class PDAThemes_Relics : Service
 		return 0;
 	}
 
-	// Locks 129 to 131 are a colour's: either Doom key, or Heretic's (LOCKDEFS).
+	// Locks 129 to 134 are a colour's, and take either Doom key of it, or Heretic's; 100, 101, 228 and
+	// 229 take any key, or all of them (LOCKDEFS).
 	private clearscope static bool Opens(int key, int lock)
 	{
-		if(lock < 129) return key == lock;
+		if(lock == 100 || lock == 101 || lock == 228 || lock == 229) return true;
+		if(lock >= 129 && lock <= 134) return (key - 1) % 3 == (lock - 129) % 3;
 
-		return (key - 1) % 3 == lock - 129;
+		return key == lock;
 	}
 
 	// The item's PuzzleItem.Number, -1 for another item.
@@ -269,31 +277,34 @@ class PDAThemes_Relics : Service
 
 	private ui void FindNeeds()
 	{
+		// What the map's lines and things ask for.
+		Array<int> locks, puzzles;
+
+		for(int k = 0; k < Level.Lines.Size(); k++)
+		{
+			let l = Level.Lines[k];
+			int lock = LockOn(l);
+
+			if(lock > 0 && locks.Find(lock) == locks.Size()) locks.Push(lock);
+			if(l.special == LS_PUZZLE) puzzles.Push(l.args[0]);
+		}
+
+		// A puzzle item may go to a thing, such as a statue.
+		let it = ThinkerIterator.Create("Actor", Thinker.STAT_DEFAULT);
+		Actor a;
+
+		while(a = Actor(it.Next()))
+			if(a.special == LS_PUZZLE) puzzles.Push(a.args[0]);
+
 		for(int i = 0; i < found.Size(); i++)
 		{
-			bool need = false;
-			class<Inventory> c = At(i);
-			int key = LockFor(found[i]);
-			int puzzle = Puzzle(c);
+			int key = LockFor(found[i]), puzzle = Puzzle(At(i));
+			int need = puzzle < 0 && key <= 0 ? NEED_UNKNOWN : NEED_NO;
 
-			for(int k = 0; k < Level.Lines.Size(); k++)
-			{
-				let l = Level.Lines[k];
-				int lock = LockOn(l);
+			if(puzzle >= 0 && puzzles.Find(puzzle) < puzzles.Size()) need = NEED_YES;
 
-				if(key > 0 && lock > 0 && Opens(key, lock)) need = true;
-				if(puzzle >= 0 && l.special == LS_PUZZLE && l.args[0] == puzzle) need = true;
-			}
-
-			// A puzzle item may go to a thing, such as a statue.
-			if(puzzle >= 0)
-			{
-				let it = ThinkerIterator.Create("Actor", Thinker.STAT_DEFAULT);
-				Actor a;
-
-				while(a = Actor(it.Next()))
-					if(a.special == LS_PUZZLE && a.args[0] == puzzle) need = true;
-			}
+			for(int k = 0; key > 0 && k < locks.Size(); k++)
+				if(Opens(key, locks[k])) need = NEED_YES;
 
 			needed.Push(need);
 		}
