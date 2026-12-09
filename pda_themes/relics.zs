@@ -22,9 +22,11 @@ class PDAThemes_Relics : Service
 
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)
 	{
-		// Asked each time the device opens.
+		// Asked each time the device opens. Heretic and Hexen alone have relics.
 		if(request == "pda.tab")
 		{
+			if(!(gameinfo.gametype & GAME_Raven)) return "";
+
 			Fill(true);
 			return found.Size() > 0 ? "RELICS;57;" .. CTX_LEVEL .. ";graphics/grimoire/relics.png" : "";
 		}
@@ -165,9 +167,6 @@ class PDAThemes_Relics : Service
 			if(!c || !(c is base) || c == base) continue;
 			if(c is "WeaponPiece" && !MyPiece(c)) continue;
 
-			// Chex Quest's cards are Doom's under other classes.
-			if(c is "DoomKey" && (c.GetClassName() .. "").Left(4) == "Chex" != !!(gameinfo.gametype & GAME_Chex)) continue;
-
 			if(!Drawn(GetDefaultByType(c).SpawnState)) continue;
 
 			String cn = c.GetClassName();
@@ -228,13 +227,6 @@ class PDAThemes_Relics : Service
 			case 'KeyHorn':    return 9;
 			case 'KeySwamp':   return 10;
 			case 'KeyCastle':  return 11;
-
-			case 'RedCard':     return 1;
-			case 'BlueCard':    return 2;
-			case 'YellowCard':  return 3;
-			case 'RedSkull':    return 4;
-			case 'BlueSkull':   return 5;
-			case 'YellowSkull': return 6;
 		}
 
 		return 0;
@@ -257,12 +249,12 @@ class PDAThemes_Relics : Service
 		return 0;
 	}
 
-	// Locks 129 to 134 are a colour's, and take either Doom key of it, or Heretic's; 100, 101, 228 and
-	// 229 take any key, or all of them (LOCKDEFS).
+	// Locks 129 to 131 are Heretic's three over again; 100, 101, 228 and 229 take any key, or all of
+	// them (LOCKDEFS).
 	private clearscope static bool Opens(int key, int lock)
 	{
 		if(lock == 100 || lock == 101 || lock == 228 || lock == 229) return true;
-		if(lock >= 129 && lock <= 134) return (key - 1) % 3 == (lock - 129) % 3;
+		if(lock >= 129 && lock <= 131) return key == lock - 128;
 
 		return key == lock;
 	}

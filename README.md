@@ -12,7 +12,7 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 | `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
 | `pda_themes/sanctum.zs` | `skin.*` | THE DARK SANCTUM theme, for Doom |
 | `pda_themes/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
-| `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS: keys, puzzle items and weapon pieces, and whether this map needs them |
+| `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
 | `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
 | `pda_themes/skills.zs` | `guide.*`, `VIDEO` | SKILLS pages: the themes, with a clip of each, and the game being played |
 | `pda_themes/handler.zs` | | puts on the theme made for the game once, and uses a puzzle item for RELICS (`event:`) |
@@ -21,7 +21,7 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 |---|---|
 | Heretic | everything, with headings and selections in green; a leaf turns between pages |
 | Hexen | everything, with headings and selections in red; blood runs between pages |
-| BlooM | the themes, their SKILLS pages, the map style and RELICS. Charnel goes on first |
+| BlooM | the themes, their SKILLS pages and the map style. Charnel goes on first |
 | Doom and others | the same, and the theme stays as it is |
 
 ## Use
