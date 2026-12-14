@@ -21,8 +21,11 @@ class PDAThemes_Handler : StaticEventHandler
 	private clearscope static String Own()
 	{
 		if(gameinfo.gametype & GAME_Raven) return PDAThemes_Grimoire.NAME;
+		if(PDAThemes_Charnel.Playing()) return PDAThemes_Charnel.NAME;
+		if(PDAThemes_Castle.Playing()) return PDAThemes_Castle.NAME;
+		if(PDAThemes_Codec.Playing()) return PDAThemes_Codec.NAME;
 
-		return PDAThemes_Charnel.Playing() ? PDAThemes_Charnel.NAME : "";
+		return "";
 	}
 
 	// pda.open answers "event:NAME,a,b,c" to send one here. "pda_themes_use,<number>" from PDAThemes_Relics:

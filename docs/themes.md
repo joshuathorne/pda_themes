@@ -22,7 +22,7 @@ class MyMod_SkinService : Service
 }
 ```
 
-2. Choose the theme on REPLACE UI.
+2. Choose the theme on UI.
 3. Tune it live, without reloading, then paste the same string into `skin.roles`:
 
 ```
@@ -33,50 +33,52 @@ In the order that changes a theme most:
 
 | Step | Roles | Section |
 |---|---|---|
-| Colours | `ground`, `glass`, `accent`, `select`, `rule`, `ink` | [Roles](#roles) |
+| Colors | `ground`, `glass`, `accent`, `select`, `rule`, `ink` | [Roles](#roles) |
 | Typefaces | `face`, `headFace`, `textScale`, `goldText` | [Typeface](#typeface) |
-| Navigation | `nav`, `navEdge`, and the wheel's art | [Roles](#roles), [Art roles](#art-roles) |
+| Navigation | `nav`, `railEdge`, `wheelEdge`, and the rail's, bar's and wheel's art | [Roles](#roles), [Art roles](#art-roles) |
 | The page | `groundArt`, `panelArt`, `emblem` | [Art roles](#art-roles) |
-| Between pages | one of `bleedArt`, `meltArt`, `rotArt`, `shatterArt`, `leafArt`, `decode`; and `cue` | [Transitions](#transitions) |
+| Between pages | one of `bleedArt`, `meltArt`, `rotArt`, `shatterArt`, `leafArt`, `decode`; `turnPace`; and `cue` | [Transitions](#transitions) |
 | The map | `skin.map` | [Map styles](maps.md) |
 
 Examples:
 
 | Theme | File | Shows |
 |---|---|---|
-| GRIMOIRE | [grimoire.zs](../pda_themes/grimoire.zs) | a wheel dressed in art; roles that change with the game being played |
-| CHARNEL | [charnel.zs](../pda_themes/charnel.zs) | a list, a status bar along the foot, and the rot |
-| THE DARK SANCTUM | [sanctum.zs](../pda_themes/sanctum.zs) | a wheel, a heading face in pixels, and the shatter |
+| GRIMOIRE | [grimoire.zs](../pda_themes/grimoire.zs) | a wheel dressed in art; a rail of tabs in a frame (`railCellArt`); a bar of seats on a strip (`barStripArt`); roles that change with the game being played |
+| CHARNEL | [charnel.zs](../pda_themes/charnel.zs) | a list, a bar whose cells run through its seats (`barCellArt`), a status bar along the foot, and the rot |
+| THE DARK SANCTUM | [sanctum.zs](../pda_themes/sanctum.zs) | a wheel, a rail on the right in a frame with a pediment, a heading face in pixels, and the shatter |
+| CASTLE | [castle.zs](../pda_themes/castle.zs) | a list with framed icons, a bar of cells that hang from its strip, its own status legend, and the bleed |
 
 Put one class in a file for each theme. A theme needs its own `skin.name`, since the player's choice is kept by name.
 
 ## Built-in skins
 
-| `pda_palette` | Constructor | `skin.base` |
+| `pda_skin` | Constructor | `skin.base` |
 |---|---|---|
 | | `PDA_Skin.Default()` | `""` or `"default"`: the base of the others, which no player chooses |
-| 2 | `PDA_Skin.Plain()` | `"plain"` |
-| 3 (default) | `PDA_Skin.Station()` | `"station"` |
+| | `PDA_Skin.Plain()` | `"plain"`: plain greys, the base of every theme here, which no player chooses |
+| `UAC STATION` | `PDA_Skin.Station()` | `"station"` |
 
-`PDA_Skin.ByIndex(i)` returns the constructor for index i.
+An empty `pda_skin`, or one naming no loaded theme, wears DOOM 1993, the PDA's default theme, in the engine's own fonts.
 
 ## Resolution order
 
-1. `pda_skin`: a contributed skin chosen by name.
-2. Otherwise the page's `MakeSkin()`, which returns `ByIndex(pda_palette)`.
-3. `pda_skin_roles` applies on top of either.
+1. `pda_skin`: a theme chosen by name, the PDA's own or a contributed one.
+2. Otherwise the page's `MakeSkin()`; it returns null unless a page overrides it.
+3. Otherwise DOOM 1993.
+4. `pda_skin_roles` applies on top of any of them.
 
 ## Requests
 
 | Call | Answer |
 |---|---|
-| `GetStringUI("skin.name")` | display name, 24 characters or fewer; `""` opts out |
+| `GetStringUI("skin.name")` | display name, 24 characters or fewer, other than `PLAIN` and `UAC STATION`; `""` opts out |
 | `GetStringUI("skin.for")` | the game it is made for, shown after its name: `"Hexen"` reads `GRIMOIRE (Hexen)`; `""` shows none |
 | `GetStringUI("skin.base")` | base skin; an unknown value uses Default |
 | `GetStringUI("skin.roles")` | `"role=value\|role=value"` |
 | `GetStringUI("skin.map")` | map roles that apply while this skin is in use, as `map.roles` ([Map styles](maps.md)) |
 
-Unset roles keep the base skin's value. Later roles win. The player selects the skin at REPLACE UI, at Settings, The PDA, Theme, or with `pda_skin "NAME"`; `pda_skin ""` returns to the page's own.
+Unset roles keep the base skin's value. Later roles win. The player selects the skin at UI, at Settings, The PDA, Theme, or with `pda_skin "NAME"`; `pda_skin ""` returns to the page's own.
 
 `pda_skin_roles` applies at once and overrides every other skin (`pda_classes/shell/page.txt`, `Ticker`; `pda_classes/shell/skinservice.txt`, `Resolve`).
 
@@ -104,11 +106,12 @@ Unset roles keep the base skin's value. Later roles win. The player selects the 
 | graticule | `grid`, `gridAlpha`, `gridDiv`, `gridMajor`, `gridSquare`, `regMarks` |
 | wash | `wash`, `washAlpha`, `washFromTop` |
 | header | `header` (0 removes the bar), `headerInk`, `headerSplit`, `markInk`, `deviceName` |
-| status legend | `statusText`, `statusInk`, `statusLive`, `statusLiveInk` (live shows in a level) |
+| status legend | `statusText` (STANDING BY), `statusInk`, `statusLive` (CRISIS IN PROGRESS), `statusLiveInk`: live shows in a level. Every theme shows it, in the header bar or, with `header=0`, beside the map line above the button; an empty `statusText` hides it |
 | panel shape | `panelFill` (0 = outline), `panelScan` (scanlines over it; 0 is none), `cornerCut`, `edgeGround` |
 | frame | `frameRules` (0 removes the side rules, corner brackets and the rules around the content) |
-| navigation | `nav` (`rail`, `wheel`, or `list`: a name to a line, like a game's menu), `navEdge` (`left`, `right`, `top` or `bottom`; the wheel and the list take a side), `wheelShows` (the most destinations on the wheel at once; 0 is all), `railIconsOnly`, `iconSuffix` |
-| type | `face`, `headFace`: FONTDEFS names ([Typeface](#typeface)); `textScale`, the size of all text, and `wheelText`, the navigation's names over that (0.75 to 2); `whiteText`, `grayText`, `dimText`, `goldText`, TEXTCOLO names for the white, grey, dark grey and gold that text is written in; `restText`, one for the navigation's names but the open one, in `headFace`; `typeOn`, headings type themselves out; `textPixel`, font units to one pixel of a face drawn in pixels; `smallCaps`, headings and the navigation as "New Game", for a `headFace` that is hard to read in capitals; `ringScale` |
+| controls | `controlForm`: the shape of switches, chips, slider handles, radio marks, segments and key caps where no `chipArt` dresses them. `flat`, square, the default; `cut`, chamfered as `cornerCut` cuts panels; `pixel`, every corner notched by a pixel step; `bevel`, lit from above in their edge color and shaded below in `well`, a chosen chip pressed in. The state of a switch shows in its knob's side and fill, in every form |
+| navigation | Give the theme a rail, a bar and a wheel: the player's Settings, The PDA, Navigation shows one (Rail, Bar, Wheel), or the one `nav` names (Theme's Own); Bar Position puts the bar along the top or the bottom. `nav` (`rail`, `list`, `bar` or `wheel`; `list` is a rail of names, a line each, like a game's menu, as wide as its widest name) is the form shown by default; `rail` (`rail` or `list`, following `nav` when it is `list`) is the rail's form, `railEdge` and `wheelEdge` (`left` or `right`, the left when unset) the rail's and wheel's sides; `wheelShows` (the most destinations on the wheel at once; 0 is all), `railIconsOnly`, `iconSuffix`, `listIcons` (1: a list puts each destination's icon in a frame before its name, in the cursor's place), `railText` (a list's and a side rail's names over their size; unset follows `wheelText`); for the bar, `barIcons` and `barNames` (1 or 0: icons over names, icons alone, or names alone, which set in `headFace` like a menu bar when they fit), `barText` (its names' size, and the resting ones lifted to grey). Bar cells are as wide as each other while every name fits; else each as wide as its name |
+| type | `face`, `headFace`: FONTDEFS names ([Typeface](#typeface)); `textScale`, the size of all text, and `wheelText`, the navigation's names over that (0.75 to 2); `whiteText`, `grayText`, `dimText`, `goldText`, TEXTCOLO names for the white, grey, dark grey and gold that text is written in; `restText`, one for the navigation's names but the open one, in `headFace`; `typeOn`, headings type themselves out; `textPixel`, font units to one pixel of a face drawn in pixels; `textHalf`, such a face also stands at half steps (2.5 screen pixels to one of its own), for a size between two whole steps; `headLeast`, the raw scale under which headings are set in `face`, for a `headFace` that cannot be read small (column headings are 0.26, page titles 0.41); `smallCaps`, headings and the navigation as "New Game", for a `headFace` that is hard to read in capitals; `ringScale` |
 | sound | `cue`: the SNDINFO name played on a destination change |
 | wireframe | `wireAlpha` (0 is off), `wire`: the explored map, turning behind the page |
 | bar | `barStats`: the player's face, health and armor on `barArt`, under a list |
@@ -116,6 +119,8 @@ Unset roles keep the base skin's value. Later roles win. The player selects the 
 | emblem | `emblemAlpha`, `emblemFrac`, `emblemBiasX`, `emblemSpin` (degrees a second) |
 
 `nav` is the skin's preference. The player's Settings, The PDA, Navigation overrides it. Wheel art is drawn for the left edge and mirrored for the right. With `wheelShows`, the mouse wheel turns the wheel while the pointer is on it.
+
+With more destinations than fit: a list shows as many as fit, with a chevron above and below; the bar first closes up its names and shrinks them a little, then shows as many as fit between two arrows; both keep the open destination in view, and the mouse wheel scrolls them round from the end to the start. A side rail draws its rows closer together, and its cell art with them.
 
 ## Art roles
 
@@ -138,7 +143,15 @@ An art role takes a full image path inside your pk3. An image that does not reso
 | `gaugeArt`, `gaugeArt2` | with `barStats`: health and armor as gauges, filled from the left, in place of percentages |
 | `faceArt` | the frame of the face beside the gauges |
 | `buttonArt`, `buttonOnArt` | nine-slice for a button, and for one that is chosen |
-| `rowArt` | nine-slice under the open name of a list |
+| `chipArt`, `chipOnArt` | nine-slice for a chip, a key cap and a switch's track, and for the chosen chip and a switch's knob. The knob is `chipOnArt` at the track's height, flush to the end it stands at and dimmed when off, so a slanted or framed end lies on the track's. A key cap's label clears the art's wider end inset. Drawn at a chip's height, 34 design pixels; a theme with button art can name the same images |
+| `rowArt` | nine-slice under the open name of a list. Without `cursorArt` it alone marks the open name: the list draws no chevron and its names start nearer the edge |
+| `navArt` | nine-slice behind the whole list, or framing a side rail: its rows stand centred on the edge between its top and bottom bands, inside its side bands, and the rail is as wide as its rows and those bands |
+| `railCellArt`, `railCellOnArt` | nine-slice for each row of a side rail, and for the open one's; half of the open one shows under the pointer |
+| `barStripArt` | nine-slice along the whole bar, drawn for the top edge and mirrored at the bottom. Its top and bottom bands are the room the bar keeps clear of its icons and names, so keep them thin; its destinations stand between its left and right bands. Drawn at the bar's height, its ends keep their pictures |
+| `barCellArt`, `barCellOnArt` | nine-slice for each destination of the bar, the bar's height, and for the open one's; mirrored at the bottom with the bar, whose icons then stand nearest the screen's edge, so a picture lined up with the icons stays lined up |
+| `iconRingArt` | behind each icon of the bar, half as large again as the icon; full when open, faint at rest |
+| `washArt`, `washes` | a light over `groundArt`: the image's alpha, in a color to each destination in turn (`washes` is `rrggbb,rrggbb,...`); it fades to the next destination's color in a third of a second |
+| `iconFrameArt` | nine-slice round each icon of a list with `listIcons`; without it, `well` edged in `rule`, and in `cursor` when open |
 | `cursorArt`, `cursorArt2` | beside that name; it blinks between the two |
 
 Except for `groundArt`, `emblem`, `bleedArt`, `leafArt`, `meltArt`, `shatterArt`, `rotArt`, the gauges, `faceArt`, the cursors and the nine-slices, an image pixel is a design unit.
@@ -147,7 +160,8 @@ Except for `groundArt`, `emblem`, `bleedArt`, `leafArt`, `meltArt`, `shatterArt`
 |---|---|
 | `wheelArt` | the wheel's still part: left edge at the screen's, centred vertically |
 | `wheelHubArt`, `wheelRimArt` | parts that turn with the open destination, centred on the wheel |
-| `seatArt`, `seatOnArt` | under each icon, and under the open destination's |
+| `seatArt`, `seatOnArt` | on the wheel, at their own size: under each icon, and under the open destination's |
+| `barSeatArt`, `barSeatOnArt` | on the bar, at 1.6 times the icon: under each icon, and under the open destination's, which marks it in place of a fill |
 | `pointerArt` | at the open destination, centred 214 units from the wheel's centre |
 
 The wheel's centre is 170 units left of the screen, its names run from 262 to 486 units out, its icons sit at 532 and its rim at 580 (`pda_classes/widgets/wheel.txt`). A skin with no wheel art gets the PDA's own, in `well`, `rule`, `select` and `accent`.
@@ -184,15 +198,17 @@ class MyMod_ArtSkin : Service
 
 ## Typeface
 
-The page draws with `skin.face` when set, otherwise `PDAFACE` (65 units tall), falling back to `BigFont`. Text drawn through `page.PText` is scaled by `PageFont height / face height`, so any height works; include in it the space to leave between two lines, since prose sets one line against the next. `headFace` draws headings and the navigation's names, at `face`'s scale. A taller `headFace` makes larger headings. White and grey headings keep its glyphs' own colours. It needs `face` set. With `textPixel`, sizes round so that each pixel of the letters covers whole screen pixels, and an outline is one of those pixels (`PDA_Text.Snap`); draw both faces at one pixel size. Destination names are capitals, so map A-Z to readable forms. A PNG font with flat white glyphs needs `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS; without them `CR_` colours render dark (the PDA's `fontdefs.txt`, `UACTEXT`).
+The page draws with `skin.face` when set, otherwise `PDAFACE` (65 units tall), falling back to `BigFont`. Text drawn through `page.PText` is scaled by `PageFont height / face height`, so any height works; include in it the space to leave between two lines, since prose sets one line against the next. `headFace` draws headings and the navigation's names, at `face`'s scale. A taller `headFace` makes larger headings. White and grey headings keep its glyphs' own colors. It needs `face` set. With `textPixel`, sizes round so that each pixel of the letters covers whole screen pixels, and an outline is one of those pixels (`PDA_Text.Snap`); draw both faces at one pixel size. Destination names are capitals, so map A-Z to readable forms. A PNG font with flat white glyphs needs `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS; without them `CR_` colors render dark (the PDA's `fontdefs.txt`, `UACTEXT`).
+
+The PDA centres the text of buttons, key caps, chips and rows on a face's capitals. A FONTDEFS face reports its full cell to the engine, so list your faces in a `pda_faceink.txt` at your archive's root: `tools/make_faceink.py <your mod dir>` measures the capitals in the glyph images and writes it (Pillow). Rerun it when a face changes. A face it does not list centres its whole line, which sets capitals high by the depth of the room under them.
 
 ## Drawing a theme
 
 Text:
 
 - Text sits on everything. Keep `groundArt` darkest where the page is read, about 0.6 of the way across, and give the foot of it no bright detail: hints are read there.
-- `CR_` colours come from a glyph's luminance. Shade text glyphs from light at the head to grey at the foot; flat white turns gold text lemon.
-- White and grey headings keep the glyphs' own colours, so paint `headFace` as it should look at rest. A `TEXTCOLO` colour for `goldText` sets how the chosen name and the figures look.
+- `CR_` colors come from a glyph's luminance. Shade text glyphs from light at the head to grey at the foot; flat white turns gold text lemon.
+- White and grey headings keep the glyphs' own colors, so paint `headFace` as it should look at rest. A `TEXTCOLO` color for `goldText` sets how the chosen name and the figures look.
 - Blackletter in capitals cannot be read: map A-Z to small letters, or set `smallCaps`.
 - Names on the wheel and the list are the largest text: try `wheelText` at 1.5 to 2, and `wheelShows` at 9.
 
@@ -214,8 +230,10 @@ A theme takes one. The order they win in: `decode`, `bleedArt`, `meltArt`, `rotA
 | `meltArt` | 0.7 s | is under the sheet that melts off it |
 | `leafArt` | 0.9 s | is under the leaf that turns |
 | `rotArt`, `rotArt2` | 0.9 s | is under the plate, and under what the plate covered |
-| `shatterArt` | 1.0 s | is behind the window; `seek` is the colour of the cracks |
+| `shatterArt` | 1.0 s | is behind the window; `seek` is the color of the cracks |
 | `bleedArt` | 1.1 s | waits until the sheet covers the screen |
+
+`turnPace` plays any of them faster or slower: 2 takes half the time, 0.5 twice the time (0.5 to 2.5; unset is 1).
 
 `cue` plays as it starts. The window breaks 0.2 s in, and the sheet covers the screen at 0.5 s, so a sound can meet them.
 
@@ -223,10 +241,10 @@ A theme takes one. The order they win in: `decode`, `bleedArt`, `meltArt`, `rotA
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| the theme is not listed | the Service is not loaded, or the name is over 24 characters | `pda_dev 1` prints the reason |
+| the theme is not listed | the Service is not loaded, or the name is over 24 characters or is `PLAIN` or `UAC STATION` | `pda_dev 1` prints the reason |
 | a role does nothing | it is misspelt, or a later role replaces it: `emblem` resets `emblemAlpha`, `emblemFrac` and `emblemBiasX` | `pda_dev 1`; set them after `emblem` |
 | an image is missing | a bare lump name, or no extension | the full path inside the pk3 |
-| text is dark in every colour | a flat white face without luminosity | `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS |
+| text is dark in every color | a flat white face without luminosity | `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS |
 | a panel's border runs through its text | `panelArt` reaches more than six units in | keep it outside that |
 
 Look at every tab at 16:9, 21:9 and 4:3, in a level and from the title, with the navigation on each edge the theme allows.

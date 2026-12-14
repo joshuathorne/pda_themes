@@ -49,12 +49,11 @@ class MyMod_PDA : Service
 
 | To add | Guide | Examples |
 |---|---|---|
-| a theme: colours, typefaces, art, sound, navigation | [Themes](docs/themes.md) | [grimoire.zs](pda_themes/grimoire.zs), [charnel.zs](pda_themes/charnel.zs), [sanctum.zs](pda_themes/sanctum.zs) |
+| a theme: colors, typefaces, art, sound, navigation | [Themes](docs/themes.md) | [grimoire.zs](pda_themes/grimoire.zs), [charnel.zs](pda_themes/charnel.zs), [sanctum.zs](pda_themes/sanctum.zs), [castle.zs](pda_themes/castle.zs) |
 | a tab | [Tabs](docs/tabs.md) | [demo.zs](pda_themes/demo.zs), [relics.zs](pda_themes/relics.zs), [chronicle.zs](pda_themes/chronicle.zs) |
 | SKILLS pages | [SKILLS pages](docs/skills.md) | [demoskills.zs](pda_themes/demoskills.zs), [skills.zs](pda_themes/skills.zs) |
-| a map style, and icons or colours for actors on the map | [Map styles](docs/maps.md) | [map.zs](pda_themes/map.zs) |
-| a menu that picks one thing, or a practice mode on the training range | [Pickers](docs/pickers.md) | |
-| a tab you draw yourself, an end-of-level page, a line in the save stamp | [Classes](docs/classes.md), [Widgets](docs/widgets.md) | |
+| a map style, and icons or colors for actors on the map | [Map styles](docs/maps.md) | [map.zs](pda_themes/map.zs) |
+| a tab you draw yourself, an end-of-level page | [Classes](docs/classes.md), [Widgets](docs/widgets.md) | |
 
 All but the last row are Services, which need nothing of the PDA's: the mod loads with it or without it. The last row subclasses the PDA's classes, and such a mod fails to load without `pda.pk3`.
 
@@ -98,7 +97,7 @@ Set `pda_dev 1` in the console. Each protocol then prints every rejected answer 
 PDA  <ServiceClass>  <request> -> "<raw answer>"
 ```
 
-with the reason, and each discovery pass prints a tally: `destinations (pda.*)`, `skins (skin.*)`, `map styles (map.*)`, `guide entries for <role>`, `picker for <opener>`. `0 of 0` means no Service answered; `0 of N` means answers arrived and were refused.
+with the reason, and each discovery pass prints a tally: `destinations (pda.*)`, `skins (skin.*)`, `map styles (map.*)`, `guide entries for <role>`. `0 of 0` means no Service answered; `0 of N` means answers arrived and were refused.
 
 ## Load order
 
@@ -130,6 +129,10 @@ The PDA publishes these for any mod to read; they are `nosave noarchive`.
 - Append the claim as you request the save, or within a second of its write. The PDA binds it to that write and drops a claim no save answers within 3 seconds of play without a menu (`pda_classes/screens/savestamp.txt`, `CLAIM_SLACK` and `CLAIM_TICS`).
 - The note goes when its file is overwritten or deleted.
 
+## Practice maps
+
+A Service that answers `GetIntData("practice.map", mapName)` with 1 marks that map as practice: the PDA records no finds there and never autosaves on it (`pda_classes/shell/bridge.txt`, `PDA_Bridge.Practice`). `mapName` is the lump name, such as `MAP01`.
+
 ## Troubleshooting
 
 Turn on `pda_dev 1` first. A theme's troubles are in [Themes](docs/themes.md#checks).
@@ -145,8 +148,6 @@ Turn on `pda_dev 1` first. A theme's troubles are in [Themes](docs/themes.md#che
 | `Expression must be a modifiable value` on a field write in `GetStringUI` | the field or its class is declared `play`, or the mod's root ZSCRIPT lump has no `version` line (parses as 2.3) | drop `play`, or add `version "2.4"` or later to the root ZSCRIPT lump |
 | `event:` does nothing at an intermission | network events need a level or title map | write a cvar from `pda.open` instead |
 | guide child at top level | PARENT key not in your entries, or child listed before parent | fix the key or the order |
-| picker never opens; `no service answered pick.for` | `pick.for` differs from the opener's class name | return the exact class name |
-| picker aborts on its first frame | picker class held as `class<Menu>` | hold it as `class<GenericMenu>` |
 | tint has no effect | `Color(r, g, b)` has alpha 0 | `Color(a, r, g, b)` or `AARRGGBB` |
 | Enter acts on what the mouse rests on | `Activate()` reads hover state for both inputs | choose with `ActTarget` |
 | `Attempt to redefine` | two members differ only in case | rename one |

@@ -9,13 +9,13 @@ class PDAThemes_Sanctum : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "Doom";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colours() .. Type() .. Page() .. Wheel();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Wheel() .. Rail() .. Bar();
 		if(request == "skin.map")   return Map();
 
 		return "";
 	}
 
-	private clearscope static String Colours()
+	private clearscope static String Colors()
 	{
 		return "ground=060504|dim=1.0"
 			.. "|chassis=1c1914|glass=080706|glassEdge=a89470|well=040303"
@@ -39,6 +39,7 @@ class PDAThemes_Sanctum : Service
 			.. "|groundArt=graphics/sanctum/ground.jpg"
 			.. "|cornerArt=graphics/sanctum/corner.png"
 			.. "|panelArt=graphics/sanctum/panel9.png,18,18,18,18"
+			.. "|controlForm=bevel"
 			.. "|footArt=graphics/sanctum/beads.png"
 			.. "|lifeArt=graphics/sanctum/skull.png"
 			// Between pages a window breaks.
@@ -49,13 +50,31 @@ class PDAThemes_Sanctum : Service
 
 	private clearscope static String Wheel()
 	{
-		return "|nav=wheel|navEdge=left|wheelShows=9|iconSuffix=_s"
+		return "|nav=wheel|wheelShows=9|iconSuffix=_s"
 			.. "|wheelArt=graphics/sanctum/wheel.png"
 			.. "|wheelHubArt=graphics/sanctum/hub.png"
 			.. "|wheelRimArt=graphics/sanctum/rim.png"
 			.. "|seatArt=graphics/sanctum/seat.png"
 			.. "|seatOnArt=graphics/sanctum/seat_on.png"
 			.. "|pointerArt=graphics/sanctum/pointer.png";
+	}
+
+	// The rail, down the right: a hymn board of black marble, each destination in a slot between brass rails,
+	// the open one's lit by candlelight (tools/make_sanctum.py, board, slot).
+	private clearscope static String Rail()
+	{
+		return "|railEdge=right|railText=1.3"
+			.. "|navArt=graphics/sanctum/board9.png,18,120,18,48"
+			.. "|railCellArt=graphics/sanctum/slot9.png,14,35,14,35"
+			.. "|railCellOnArt=graphics/sanctum/slot9_on.png,14,35,14,35";
+	}
+
+	// The bar: a cornice of green marble, each destination in the wheel's quatrefoil, the open one's alight
+	// (tools/make_sanctum.py, cornice).
+	private clearscope static String Bar()
+	{
+		return "|barText=1.15|barStripArt=graphics/sanctum/cornice9.png,44,10,44,12"
+			.. "|barSeatArt=graphics/sanctum/seat.png|barSeatOnArt=graphics/sanctum/seat_on.png";
 	}
 
 	// Marble by candlelight.

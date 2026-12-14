@@ -16,6 +16,7 @@ FONTS = {
     "PirataOne-Regular.ttf": "pirataone/PirataOne-Regular.ttf",
     "Voltaire-Regular.ttf": "voltaire/Voltaire-Regular.ttf",
     "NotoSansSymbols.ttf": "notosanssymbols/NotoSansSymbols%5Bwght%5D.ttf",
+    "VT323-Regular.ttf": "vt323/VT323-Regular.ttf",
 }
 
 if __name__ == "__main__":

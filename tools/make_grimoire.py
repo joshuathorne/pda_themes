@@ -3,7 +3,8 @@
 Run: python tools/make_grimoire.py [name...]     (default: every image)
 Needs numpy and Pillow, and Noto Sans Symbols in FONTS (tools/fetch_fonts.py).
 
-WHEEL repeats the PDA's wheel geometry (pda_classes/widgets/wheel.txt).
+WHEEL repeats the PDA's wheel geometry (pda_classes/widgets/wheel.txt), BAR its bar's (bar.txt), and RAIL its
+rail's (tabs.txt).
 """
 import math
 import os
@@ -691,7 +692,6 @@ ICONS = [
     ("pdaicon/pda_tab_newgame_g", 0xF6D9),     # dungeon
     ("pdaicon/pda_tab_loadout_g", 0xF3ED),     # shield-halved
     ("pdaicon/pda_tab_map_g", 0xF14E),         # compass
-    ("pdaicon/pda_tab_autosave_g", 0xF252),    # hourglass-half
     ("pdaicon/pda_tab_replaceui_g", 0xF630),   # masks-theater
     ("pda_tab_cards_g", 0xF520),               # crow
     ("grimoire/chronicle", 0xF6B7),            # book-skull
@@ -719,7 +719,168 @@ def icons():
     print(len(ICONS), "icons")
 
 
-ALL = (ground, corner, wheel, glass, rim, socket, arrow, chain, panel, seal, blood, leaf, mapart, icons)
+# The bar the PDA draws along the top or bottom (pda_classes/widgets/bar.txt): the strip's bands (BAND, at least
+# PAD), an icon's seat (ICON by SEAT_K), the gap to its name, and the name at LABEL_PX by the theme's barText and
+# its textScale.
+BAR = dict(band=13, icon=30, seat=1.6, gap=4, label=12.35, text=1.15, scale=1.25)
+
+# The rail down the left (pda_classes/widgets/tabs.txt): TAB_W and TAB_H by the theme's railText, inside the
+# frame's side bands; and the rows' height on a 16:9 screen, where thirteen fit between the frame's top and
+# bottom bands.
+RAIL = dict(tab_w=172, text=1.3, left=14, right=10, top=24, bottom=24, row=79)
+
+
+def strip():
+    """Nine-slice strip under the bar: black leather between iron straps, each strap edged in gold; at each end
+    an iron plate of scrollwork round a gold-set gem. The straps are its top and bottom bands, the room the bar
+    keeps clear of its names; it is the bar's height, so its ends draw at their size, and every column between
+    them is one column of straps and leather, stretched across."""
+    global rng
+    shared, rng = rng, np.random.default_rng(1414)
+
+    b = BAR
+    edge = b["band"]
+    h = math.ceil(edge * 2 + b["icon"] * b["seat"] + b["gap"] + b["label"] * b["text"] * b["scale"])
+    cap, w = 112, 512
+
+    # One column of straps and leather, top to bottom: the leather between the bands is one color.
+    yy = np.arange(h, dtype=float)[:, None] * np.ones((1, 8))
+    d = np.minimum(yy, h - 1 - yy)
+    hgt = np.sin(np.clip(d / 9, 0, 1) * math.pi) * 3.0 * (d < 9)
+    li, sp = light(hgt, 1.0, 0.4)
+    steel = SILVER[None, None, :] * 0.5 * li[..., None] + (sp * 40)[..., None]
+    gold = GOLD[None, None, :] * (0.95 + 0.25 * (np.abs(d - 10) < 0.6))[..., None]
+    hide = np.broadcast_to(LEATHER * 1.25, d.shape + (3,))
+    hide = np.where((np.abs(d - 12) < 0.6)[..., None], LEATHER * 0.5, hide)
+    col = np.where((d < 9)[..., None], steel, np.where((d < 11)[..., None], gold, hide))[:, 3:4, :]
+    im = solid(np.repeat(col, w, axis=1), np.full((h, w), 255.0))
+
+    # The end plate: a slab with a boss for the gem and tabs over the straps.
+    S, mid = SS, h / 2
+    plate, p = canvas(cap, h)
+    p.rectangle([0, 0, 80 * S, h * S], fill=255)
+    p.ellipse([(70 - 32) * S, (mid - 32) * S, (70 + 32) * S, (mid + 32) * S], fill=255)
+    for y0 in (0, h - 11):
+        p.rectangle([0, y0 * S, 104 * S, (y0 + 11) * S], fill=255)
+
+    # Raised work on it: a bead down the outer edge, a scroll above and below the gem, a ring round it.
+    raised, r = canvas(cap, h)
+    stroke(r, [(5, 4), (5, h - 4)], 2.4)
+    stroke(r, spiral(28, mid - 21, 12, 2.5, 200, 1.4), 2.2)
+    stroke(r, [(x, h - y) for x, y in spiral(28, mid - 21, 12, 2.5, 200, 1.4)], 2.2)
+    ring(r, 70, mid, 24, 2.2)
+
+    pl = np.asarray(down(plate, cap, h)).astype(float)
+    rz = np.minimum(np.asarray(down(raised, cap, h)).astype(float), pl)
+    hgt = blur(pl, 2.0) / 255 * 4 + blur(rz, 0.9) / 255 * 3.2 + noise(h, cap, 4, 3) * 0.25
+    li, sp = light(hgt, 1.0, 0.36)
+    tarnish = np.clip(0.62 + noise(h, cap, 22, 3) * 0.35 + blur(rz, 0.7) / 255 * 0.55, 0.3, 1.2)
+    end = shadow(solid(SILVER[None, None, :] * (li * tarnish * 0.52)[..., None] + (sp * 46)[..., None], pl), (2, 2), 3)
+
+    # Gilt rivets on the tabs.
+    studs, s = canvas(cap, h)
+    for x in (90, 99):
+        disc(s, x, 5.5, 2.6)
+        disc(s, x, h - 5.5, 2.6)
+    end.alpha_composite(metal(down(studs, cap, h), GOLD * 1.05, 1.0, 1.2, 0.05, 80))
+
+    # The gem in a gold bezel.
+    rr, _ = polar(cap, h, 70, mid)
+    bh = np.sin(np.clip((rr - 12.5) / 5.5, 0, 1) * math.pi) * 3
+    li, sp = light(bh, 1.0, 0.35)
+    end.alpha_composite(solid(GOLD[None, None, :] * li[..., None] + (sp * 110)[..., None], band(rr, 12.5, 18) * 255))
+    dome = np.sqrt(np.clip(1 - (rr / 13) ** 2, 0, 1)) * 6
+    li, sp = light(dome, 1.0, 0.3)
+    red = np.array([150, 14, 10.0])[None, None, :] * (0.45 + li * 0.9)[..., None] + (sp * 210)[..., None]
+    end.alpha_composite(solid(red, np.clip(13.2 - rr, 0, 1) * 255))
+
+    im.alpha_composite(end, (0, 0))
+    im.alpha_composite(end.transpose(Image.FLIP_LEFT_RIGHT), (w - cap, 0))
+
+    # Columns between the ends stretch: each must match (docs/themes.md, Nine-slice art).
+    px = np.asarray(im).astype(int)
+    body = px[:, cap:w - cap]
+    assert abs(body - body[:, :1]).max() <= 2, "the strip varies between its ends"
+    rng = shared
+    save(im, "strip9")
+    print("   barStripArt=graphics/grimoire/strip9.png,%d,%d,%d,%d" % (cap, edge, cap, edge))
+
+
+def index():
+    """The rail as a book's thumb index: the gilt fore-edge of its pages between the covers' edges, gilt corners
+    at the head and tail, and a leather tab cut into the pages for each destination; the open one's tab is
+    pulled out its full length and tooled in gold. The frame is the rail's width, so its page lines stand
+    as drawn; every row between its corners is one row."""
+    global rng
+    shared, rng = rng, np.random.default_rng(1415)
+
+    R = RAIL
+    w = round(R["tab_w"] * R["text"]) + R["left"] + R["right"]
+    h = R["top"] + 1 + R["bottom"]
+    xx = np.arange(w, dtype=float)[None, :] * np.ones((h, 1))
+
+    # The pages: fine gilt lines, worn darker towards the covers; the covers' edges in black leather with a
+    # gold fillet.
+    lines = 0.78 + 0.22 * np.sin(xx * 2.1 + rng.random((1, w)) * 6) * (rng.random((1, w)) * 0.6 + 0.4)
+    worn = 0.55 + 0.45 * np.sin(np.clip((xx - R["left"]) / (w - R["left"] - R["right"]), 0, 1) * math.pi) ** 0.5
+    rgb = GOLD[None, None, :] * 0.62 * (lines * worn)[..., None]
+    cover = (xx < R["left"]) | (xx >= w - R["right"])
+    rgb = np.where(cover[..., None], LEATHER * 1.6, rgb)
+    fillet = (np.abs(xx - (R["left"] - 3)) < 0.8) | (np.abs(xx - (w - R["right"] + 2)) < 0.8)
+    rgb = np.where(fillet[..., None], GOLD * 0.85, rgb)
+    im = solid(rgb, np.full((h, w), 255.0))
+
+    # Gilt corner pieces over the head and tail.
+    for top in (True, False):
+        m, d = canvas(w, R["top"])
+        d.polygon([(0, 0), (w * SS, 0), (w * SS, 7 * SS), ((w - 26) * SS, 7 * SS), ((w - 34) * SS, R["top"] * SS),
+                   (34 * SS, R["top"] * SS), (26 * SS, 7 * SS), (0, 7 * SS)], fill=255)
+        piece = metal(down(m, w, R["top"]), GOLD * 0.9, 1.5, 1.0, 0.06, 70)
+        if not top:
+            piece = piece.transpose(Image.FLIP_TOP_BOTTOM)
+        im.alpha_composite(piece, (0, 0 if top else h - R["bottom"]))
+
+    ins = (R["left"], R["top"], R["right"], R["bottom"])
+    px = np.asarray(im).astype(int)
+    assert abs(px[R["top"]:h - R["bottom"]] - px[R["top"]:R["top"] + 1]).max() <= 2, "the pages vary down the frame"
+    save(im, "index9")
+    print("   navArt=graphics/grimoire/index9.png,%d,%d,%d,%d" % ins)
+
+    # The tabs: dark leather with a gold rule, rounded at the end that stands out of the pages; a resting
+    # tab stops short of the rail's edge, and the open one reaches it, oxblood and tooled.
+    tw, th = round(R["tab_w"] * R["text"]), R["row"]
+    for name, on in (("tab9", False), ("tab9_on", True)):
+        reach = tw - (2 if on else 22)
+        m, d = canvas(tw, th)
+        d.rounded_rectangle([0, 6 * SS, reach * SS, (th - 6) * SS], radius=(th - 12) * SS // 2, fill=255)
+        d.rectangle([0, 6 * SS, 40 * SS, (th - 6) * SS], fill=255)
+        mask = np.asarray(down(m, tw, th)).astype(float)
+        grain = np.repeat(pebble(th, 8, 3.5)[:, 3:4], tw, axis=1)
+        hgt = blur(mask, 2.0) / 255 * 4 + grain * 0.5
+        li, sp = light(hgt, 1.0, 0.45)
+        hide = (np.array([96, 22, 16.0]) if on else np.array([52, 34, 26.0]))
+        rgb = hide[None, None, :] * li[..., None] * (0.9 + grain * 0.2)[..., None] + (sp * 40)[..., None]
+        rule = outline_of(mask, 4) - outline_of(mask, 2.5)
+        rgb = rgb * (1 - rule[..., None]) + GOLD * (1.05 if on else 0.6) * rule[..., None]
+        tab = shadow(solid(rgb, mask), (2, 2), 2.5, 0.7)
+        ins = (46, th // 2, 76, th - th // 2)
+        px = np.asarray(tab).astype(int)
+        mid = px[:, ins[0]:tw - ins[2]]
+        assert abs(mid - mid[:, :1]).max() <= 2, "a tab varies along its length"
+        save(tab, name)
+        print("   %s=graphics/grimoire/%s.png,%d,%d,%d,%d" % (("railCellOnArt" if on else "railCellArt", name) + ins))
+
+    rng = shared
+
+
+def outline_of(mask, t):
+    """The band of a mask within `t` pixels of its edge, 0..1."""
+    m = Image.fromarray(np.clip(mask, 0, 255).astype(np.uint8))
+    inner = np.asarray(m.filter(ImageFilter.MinFilter(int(round(t)) * 2 + 1))).astype(float)
+    return np.clip((mask - inner) / 255, 0, 1)
+
+
+ALL = (ground, corner, wheel, glass, rim, socket, arrow, chain, panel, seal, blood, leaf, mapart, icons, strip, index)
 
 if __name__ == "__main__":
     want = sys.argv[1:]

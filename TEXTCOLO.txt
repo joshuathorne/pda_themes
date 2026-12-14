@@ -1,4 +1,5 @@
-// Text colours of The Dark Sanctum theme (skin roles whiteText, grayText, dimText, goldText).
+// Text colors of the themes (skin roles whiteText, grayText, dimText, goldText, restText).
+// Of The Dark Sanctum theme.
 SanctumBone
 {
 	#8E8264  #F0E6CC
@@ -43,4 +44,46 @@ CharnelGore
 CharnelLead
 {
 	#504E4A  #F0ECE4
+}
+
+// Of the Castle theme.
+CastleChalk
+{
+	#8A8680  #F4F0E8
+}
+
+CastleStone
+{
+	#5C6078  #AEB4CC
+}
+
+CastleSlate
+{
+	#444860  #80869C
+}
+
+CastleGold
+{
+	#B06A08  #FFE860
+}
+
+// Of the Codec theme: green text, and red for what matters.
+CodecSignal
+{
+	#1E3A1C  #70D064
+}
+
+CodecStatic
+{
+	#203A22  #4E8C48
+}
+
+CodecNoise
+{
+	#182818  #34603A
+}
+
+CodecAlert
+{
+	#7A3A10  #F0A040
 }

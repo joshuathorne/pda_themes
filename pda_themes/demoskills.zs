@@ -8,7 +8,7 @@ class PDAThemes_DemoSkills : Service
 
 		// "TITLE;KEY;PARENT"
 		if(request == "guide.entries")
-			return PDAThemes_Demo.On() ? "SKILLS DEMO;d|TEXT;d.text;d|KEYS;d.keys;d|IMAGE;d.image;d|VIDEO;d.video;d|LIVE;d.live;d" : "";
+			return PDAThemes_Demo.On() ? "SKILLS DEMO;d|TEXT;d.text;d|KEYS;d.keys;d|IMAGE;d.image;d|VIDEO;d.video;d|LINK;d.link;d|LIVE;d.live;d" : "";
 
 		if(request != "guide.page") return "";
 
@@ -31,10 +31,14 @@ class PDAThemes_DemoSkills : Service
 				.. "|KEYS;FIRE=+attack,USE=+use,UNBOUND=pda_themes_unbound";
 
 		if(s == "d.image")
-			return "HEAD;IMAGE|TEXT;A picture, under the text.|IMAGE;graphics/sanctum/window.jpg";
+			return "HEAD;IMAGE|TEXT;A picture, under the text.|IMAGE;graphics/charnel/flesh.jpg";
 
 		if(s == "d.video")
-			return "HEAD;VIDEO|TEXT;A clip, looping.|VIDEO;clips/sanctum.ivf";
+			return "HEAD;VIDEO|TEXT;A clip, looping.|VIDEO;clips/charnel.ivf";
+
+		// SoundOptions is a door of the engine's OptionsMenu, so SETTINGS has it as a category.
+		if(s == "d.link")
+			return "HEAD;LINK|TEXT;A button that opens an option menu in SETTINGS.|LINK;Sound=SoundOptions";
 
 		// Read when the entry is chosen.
 		if(s == "d.live")

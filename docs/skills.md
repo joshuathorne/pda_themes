@@ -5,7 +5,7 @@ A Service that answers `guide.*` adds tutorial pages to the SKILLS tab. The tab 
 | Example | Shows |
 |---|---|
 | [demoskills.zs](../pda_themes/demoskills.zs) | a page for each kind of block. Enter `pda_dev 1` in the console and open SKILLS, SKILLS DEMO |
-| [skills.zs](../pda_themes/skills.zs) | groups, video, pages for the game being played, and numbers read from the engine's classes |
+| [skills.zs](../pda_themes/skills.zs) | groups, pages for the game being played, and numbers read from the engine's classes |
 
 ## Verbs
 
@@ -33,6 +33,7 @@ A page is `KIND;PAYLOAD` blocks joined by `|`. A payload cannot contain `|` or `
 | `VIDEO` | `.ivf` path; loops ([Video](#video)) |
 | `KEYS` | `LABEL=command,LABEL=command`; draws the player's binds for each console command, or UNBOUND |
 | `RULE` | divider; empty payload |
+| `LINK` | `LABEL=menu`; a button that opens the MENUDEF option menu `menu` in SETTINGS, on a click or Enter. The menu must be a door of `OptionsMenu`, as a mod's `AddOptionMenu "OptionsMenu"` makes it. One per page |
 
 A page with `IMAGE` or `VIDEO` puts short prose over its media. Prose taller than 45% of the pane scrolls on the left instead, with the media on the right. Media stacks in block order. A page without media uses the full width. A child page does not inherit its group's media. Missing media draws the path it looked for. `TEXT` and `NOTE` draw in the skin face when it has lowercase, otherwise in `NewSmallFont`.
 

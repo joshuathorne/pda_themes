@@ -1,5 +1,4 @@
-// SKILLS pages: guide.* (docs/skills.md). One on each theme, with a clip of it, and
-// a group for the game being played.
+// SKILLS pages: guide.* (docs/skills.md). A group for the game being played.
 // Figures come from the engine's classes as the page is read.
 class PDAThemes_Skills : Service
 {
@@ -12,22 +11,17 @@ class PDAThemes_Skills : Service
 		if(request == "guide.entries")
 		{
 			// "TITLE;KEY" or "TITLE;KEY;PARENT".
-			String own = "THEMES;t|GRIMOIRE;t.grimoire;t|CHARNEL;t.charnel;t|THE DARK SANCTUM;t.sanctum;t";
+			String own = "";
 
-			if(htic)              own = own .. "|HERETIC;h|TOME OF POWER;h.tome;h|ARTIFACTS;h.arti;h";
-			if(PDAThemes_Grimoire.Hexen()) own = own .. "|HEXEN;x|MANA;x.mana;x|FOURTH WEAPON;x.four;x|FLECHETTES;x.bag;x";
+			if(htic) own = "HERETIC;h|TOME OF POWER;h.tome;h|ARTIFACTS;h.arti;h";
+
+			if(PDAThemes_Grimoire.Hexen())
+				own = own .. (own.Length() > 0 ? "|" : "") .. "HEXEN;x|MANA;x.mana;x|FOURTH WEAPON;x.four;x|FLECHETTES;x.bag;x";
 
 			return own;
 		}
 
 		if(request != "guide.page") return "";
-
-		if(s == "t.grimoire")
-			return Theme("GRIMOIRE", "A Heretic and Hexen theme for the PDA.|TEXT;Mouse wheel over the names: turns the wheel.",
-						 PDAThemes_Grimoire.Hexen() ? "grimoire_hexen" : "grimoire_heretic");
-
-		if(s == "t.charnel") return Theme("CHARNEL", "A BlooM theme for the PDA.", "charnel");
-		if(s == "t.sanctum")  return Theme("THE DARK SANCTUM", "A Doom theme for the PDA.", "sanctum");
 
 		if(s == "h" || s == "x") return "HEAD;ARTIFACTS" .. Keys();
 		if(s == "h.tome") return Tome();
@@ -37,11 +31,6 @@ class PDAThemes_Skills : Service
 		if(s == "x.bag")  return Bags();
 
 		return "";
-	}
-
-	private clearscope static String Theme(String title, String text, String clip)
-	{
-		return "HEAD;" .. title .. "|TEXT;" .. text .. "|TEXT;REPLACE UI: changes the theme.|VIDEO;clips/" .. clip .. ".ivf";
 	}
 
 	private clearscope static String Keys()

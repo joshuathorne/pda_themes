@@ -1,4 +1,4 @@
-"""The outline of a skull, for make_charnel.py and make_sanctum.py."""
+"""The outline of a skull, for make_charnel.py."""
 from PIL import Image, ImageDraw, ImageFilter
 
 

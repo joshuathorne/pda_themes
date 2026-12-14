@@ -1,6 +1,6 @@
 # PDA Themes
 
-Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM and Doom, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
+Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM, Doom, Brutal Wolfenstein, Ashes, Doom 64: Unseen Evil, Siren and Total Chaos, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
 
 Everything here is a `Service` answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
 
@@ -8,13 +8,15 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 
 | File | Requests | Contributes |
 |---|---|---|
-| `pda_themes/grimoire.zs` | `skin.*` | the GRIMOIRE theme: colours, typefaces, page art, sound and the wheel |
+| `pda_themes/grimoire.zs` | `skin.*` | the GRIMOIRE theme: colors, typefaces, page art, sound, and the wheel or a bar along the top or bottom |
 | `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
 | `pda_themes/sanctum.zs` | `skin.*` | THE DARK SANCTUM theme, for Doom |
+| `pda_themes/castle.zs` | `skin.*` | the CASTLE theme, for Brutal Wolfenstein |
+| `pda_themes/codec.zs` | `skin.*` | the CODEC theme, for Siren |
 | `pda_themes/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
 | `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
 | `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
-| `pda_themes/skills.zs` | `guide.*`, `VIDEO` | SKILLS pages: the themes, with a clip of each, and the game being played |
+| `pda_themes/skills.zs` | `guide.*` | SKILLS pages for the game being played |
 | `pda_themes/demo.zs` | `pda.*`, every layout | DEMO: an example of everything a tab can do |
 | `pda_themes/demoskills.zs` | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show |
 | `pda_themes/handler.zs` | | puts on the theme made for the game once, and uses a puzzle item for RELICS (`event:`) |
@@ -23,17 +25,19 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 |---|---|
 | Heretic | everything, with headings and selections in green; a leaf turns between pages |
 | Hexen | everything, with headings and selections in red; blood runs between pages |
-| BlooM | the themes, their SKILLS pages and the map style. Charnel goes on first |
+| BlooM | the themes and the map style. Charnel goes on first |
+| Brutal Wolfenstein, Siren | the same. Castle or Codec goes on first |
 | Doom and others | the same, and the theme stays as it is |
 
 ## Use
 
-Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Heretic and Hexen, and Charnel in BlooM.
+Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Heretic and Hexen, Charnel in BlooM, and each total conversion's theme in its game.
 
 | Setting | Place |
 |---|---|
 | Theme | Settings, The PDA, Theme |
-| Wheel or rail | Settings, The PDA, Navigation |
+| Each theme's rail, bar or wheel | Settings, The PDA, Navigation |
+| The bar, at the top or bottom | Settings, The PDA, Bar Position |
 | Map style | MAP, STYLE |
 
 DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game closes.
@@ -43,12 +47,15 @@ DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game close
 | Command | Writes |
 |---|---|
 | `python tools/fetch_fonts.py` | the source typefaces, into `PDA_THEMES_FONTS` (default `E:/tmp/grim/fonts`) |
-| `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`, and the icons in `graphics/pdaicon/` |
+| `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index`), bar (`strip`) and wheel; and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
-| `python tools/make_sanctum.py [name...]` | `graphics/sanctum/`, and its icons. Needs scipy |
-| `python tools/make_fonts.py` | `graphics/themefont/`, `fontdefs.txt` |
+| `python tools/make_sanctum.py [name...]` | `graphics/sanctum/`: its rail (`board`, `slot`), bar (`cornice`; the wheel's `seat`) and wheel; and its icons. Needs scipy |
+| `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `codec/` |
+| `python tools/make_wheels.py [theme...]` | the wheels of Charnel, Castle and Codec, into `graphics/<theme>/wheel*.png`. Needs VT323 |
+| `python tools/make_bars.py [theme...]` | the bars of Charnel and Castle, and Codec's rail, into `graphics/<theme>/` |
+| `python tools/make_fonts.py [FONT...]` | `graphics/themefont/`, `fontdefs.txt`; named faces alone write their glyphs |
 | `python tools/make_sound.py` | `sounds/pda_themes/` |
-| `python ../pda/tools/make_clip.py VIDEO -o clips` | `clips/`, from a recording named `grimoire_heretic`, `grimoire_hexen`, `charnel` or `sanctum` |
+| `python ../pda/tools/make_clip.py VIDEO -o clips` | `clips/charnel.ivf`, the SKILLS DEMO clip |
 | `python ../pda/tools/pack.py . ../../GAMEPLAY/pda_themes.pk3` | the pk3 |
 
 The generators need numpy, Pillow and fontTools.
@@ -59,37 +66,3 @@ Two more checks, from the pda directory:
 python ../joshs_arcade_doom/tools/audit_dependencies.py ../pda_themes
 python tools/engine_matrix.py --after ../pda_themes
 ```
-
-## Design sources
-
-Grimoire:
-
-| Element | After |
-|---|---|
-| leather, silver corners | Heretic's title screen |
-| small blackletter letters for capitals, green or red | the games' menu font, `FONTB` |
-| silver pointer with a red gem | the games' menu cursor |
-| gem on a chain, at the player's health | both games' status bars |
-| stone ring and red glass | Hexen's round portal seal |
-| the wheel | the volvelle, a paper calculating wheel bound into medieval books |
-| dark page, silver text, gold headings | the Black Hours (Morgan Library MS M.493) |
-| the circle behind each page | the pentacles of the Key of Solomon: names written round inside a double circle |
-
-Charnel:
-
-| Element | After |
-|---|---|
-| a steel wall, eaten away to meat and pipes between pages | BlooM's animated walls |
-| tall lettering, low crossbars | BlooM's menu, and the Glasgow School it comes from |
-| grey names, the open one red behind a skull | BlooM's menu |
-| the smear behind it, the splash behind the page | BlooM's class screen |
-| pewter bar with red figures | the status bar of Blood |
-
-The Dark Sanctum:
-
-| Element | After |
-|---|---|
-| green marble, a horned face carved in it, a pentagram scrawled over that | Doom's hell |
-| the hanged | the bodies on chains in Doom's hell |
-| the wheel, and the window that breaks between pages | the rose windows of Gothic cathedrals |
-| blackletter drawn in pixels | Jacquard 24 |

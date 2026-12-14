@@ -9,9 +9,9 @@ class PDAThemes_Grimoire : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "Hexen";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colours() .. Type() .. Page() .. Wheel();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Wheel() .. Rail() .. Bar();
 
-		// The map under this skin, in the same colours.
+		// The map under this skin, in the same colors.
 		if(request == "skin.map")   return PDAThemes_Map.Roles();
 
 		return "";
@@ -20,7 +20,7 @@ class PDAThemes_Grimoire : Service
 	// Hexen's menus are red, Heretic's green; any other game takes Heretic's.
 	clearscope static bool Hexen() { return gameinfo.gametype & GAME_Hexen; }
 
-	private clearscope static String Colours()
+	private clearscope static String Colors()
 	{
 		String own = Hexen() ? "select=4c130e|hover=2a1412" : "select=22401a|hover=1a2416";
 
@@ -47,6 +47,7 @@ class PDAThemes_Grimoire : Service
 			.. "|groundArt=graphics/grimoire/ground.png"
 			.. "|cornerArt=graphics/grimoire/corner.png"
 			.. "|panelArt=graphics/grimoire/panel9.png,16,16,16,16"
+			.. "|controlForm=bevel"
 			.. "|footArt=graphics/grimoire/chain.png"
 			.. "|lifeArt=graphics/grimoire/gem.png"
 			// Between pages: Hexen bleeds, and Heretic's book turns a leaf.
@@ -57,9 +58,29 @@ class PDAThemes_Grimoire : Service
 			.. "|emblemAlpha=0.10|emblemFrac=0.8|emblemBiasX=0.5|emblemSpin=1.5";
 	}
 
+	// The rail: a thumb index, a leather tab cut into the gilt pages for each destination, the open one's
+	// pulled out (tools/make_grimoire.py, index).
+	private clearscope static String Rail()
+	{
+		return "|railText=1.3"
+			.. "|navArt=graphics/grimoire/index9.png,14,24,10,24"
+			.. "|railCellArt=graphics/grimoire/tab9.png,46,39,76,40"
+			.. "|railCellOnArt=graphics/grimoire/tab9_on.png,46,39,76,40";
+	}
+
+	// The bar: a strip of leather between iron straps, iron scrollwork and a gem at each end; each destination
+	// in a socket, the open one's lit (tools/make_grimoire.py, strip).
+	private clearscope static String Bar()
+	{
+		return "|barText=1.15"
+			.. "|barStripArt=graphics/grimoire/strip9.png,112,13,112,13"
+			.. "|barSeatArt=graphics/grimoire/socket.png"
+			.. "|barSeatOnArt=graphics/grimoire/socket_on.png";
+	}
+
 	private clearscope static String Wheel()
 	{
-		return "|nav=wheel|navEdge=left|wheelShows=9|iconSuffix=_g"
+		return "|nav=wheel|wheelShows=9|iconSuffix=_g"
 			.. "|wheelArt=graphics/grimoire/wheel.png"
 			.. "|wheelHubArt=graphics/grimoire/glass.png"
 			.. "|wheelRimArt=graphics/grimoire/rim.png"

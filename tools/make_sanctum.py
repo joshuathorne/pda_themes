@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from scipy.spatial import cKDTree
 
+import make_grimoire
 from make_grimoire import FA, SS, WHEEL, band, blur, canvas, down, light, metal, noise, polar, ring, shadow, solid, stroke
 from skulls import skull_mask
 
@@ -594,7 +595,167 @@ def window():
     save(solid(rgb, np.full((h, w), 255.0)), "window", jpg=90)
 
 
-# Icons drawn in place of the PDA's under iconSuffix=_s: (path under graphics/, Font Awesome codepoint).
+# The rail (PDA_Tabs down the right): a hymn board, its slots and the lit one; and the bar's cornice.
+
+def own(n):
+    """A generator of the image's own for make_grimoire.noise; returns the one it replaces."""
+    was = make_grimoire.rng
+    make_grimoire.rng = np.random.default_rng(n)
+    return was
+
+
+def nine(im, ins, down=True, along=True):
+    """Asserts the stretched cells of a nine-slice are uniform (docs/themes.md, Nine-slice art): along it unless
+    `along` is false, and down it unless `down` is false, for art drawn at the width or height it is shown."""
+    l, t, r, b = ins
+    px = np.asarray(im).astype(int)
+    mid = px[:, l:px.shape[1] - r]
+    assert not along or abs(mid - mid[:, :1]).max() <= 2, "top or bottom edge varies along it"
+    mid = px[t:px.shape[0] - b]
+    assert not down or abs(mid - mid[:1]).max() <= 2, "a side varies down it"
+
+
+def quatrefoil(w, h, cx, cy, s, q, t):
+    """A quatrefoil's outline, `t` pixels wide, as an L canvas w by h at SS: four lobes of radius `q` set `s` out
+    from (cx, cy), as the wheel's seats are cut (seat)."""
+    full, d = canvas(w, h)
+    for ax, ay in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+        x, y = cx + ax * s, cy + ay * s
+        d.ellipse([(x - q) * SS, (y - q) * SS, (x + q) * SS, (y + q) * SS], fill=255)
+    d.rectangle([(cx - s) * SS, (cy - s) * SS, (cx + s) * SS, (cy + s) * SS], fill=255)
+    return ImageChops.subtract(full, full.filter(ImageFilter.MinFilter(int(t * SS) * 2 + 1)))
+
+
+# The rail's geometry (pda_classes/widgets/tabs.txt): TAB_W by railText, inside the board's sides; and the rows'
+# height on a 16:9 screen, where thirteen fit between the pediment and the plinth.
+BOARD = dict(tab_w=172, text=1.3, side=18, top=120, bottom=48, row=70)
+FACE = np.array([12, 14, 10.0])      # the board's face, black marble
+GILT = np.array([196, 150, 72.0])
+
+
+def board():
+    """Behind the rail: a hymn board of black marble: a pointed pediment with a quatrefoil in a gilt
+    roundel, stiles with a gilt bead on their inner edge, and a moulded plinth. The board is the rail's width,
+    so its pediment stands as drawn; every row between pediment and plinth is one row."""
+    was = own(4111)
+    B = BOARD
+    w = round(B["tab_w"] * B["text"]) + B["side"] * 2
+    # PDA_NineSlice clamps an inset to half the image: the face between the bands keeps each band under half.
+    h = max(B["top"], B["bottom"]) * 2 + 1
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+
+    # Stiles: marble veined down their length, so a row of them stretches; the face between them flat.
+    tone, _ = marble(8, w, 0.5)
+    stile = np.repeat(tone[3:4] * 0.45, h, axis=0)
+    side = (xx < B["side"]) | (xx >= w - B["side"])
+    rgb = np.where(side[..., None], stile, FACE)
+    bead = (np.abs(xx - (B["side"] - 2.5)) < 1.2) | (np.abs(xx - (w - B["side"] + 1.5)) < 1.2)
+    rgb = np.where(bead[..., None], GILT * 0.8, rgb)
+    a = np.full((h, w), 255.0)
+
+    # The pediment: a pointed arch over the board, ruled in gilt, its field black.
+    top = Image.new("L", (w * SS, B["top"] * SS), 0)
+    d = ImageDraw.Draw(top)
+    pts = arch(w / 2, B["top"] + 6, w / 2, 1.0, -0.15, -1.55, 0.1)
+    d.polygon([(x * SS, y * SS) for x, y in pts] + [(w * SS, B["top"] * SS), (0, B["top"] * SS)], fill=255)
+    pm = arr(top.resize((w, B["top"]), Image.LANCZOS)) / 255
+    inner = arr(top.filter(ImageFilter.MinFilter(9)).resize((w, B["top"]), Image.LANCZOS)) / 255
+    ptone, _ = marble(B["top"], w, 0.5)
+    prgb = np.where((inner > 0.5)[..., None], FACE, ptone * 0.45)
+    rule = np.clip(pm - inner, 0, 1) * (inner < 0.98)
+    prgb = over(prgb, GILT * 0.8, np.clip(rule * 3 - 1, 0, 1))
+    rgb[:B["top"]] = over(np.zeros((B["top"], w, 3)), prgb, pm)
+    a[:B["top"]] = pm * 255
+    im = solid(rgb, a)
+
+    # The roundel in the pediment: a gilt ring and a quatrefoil, as the wheel's seats are cut.
+    cy, r0 = B["top"] * 0.56, 22
+    m, d = canvas(w, B["top"])
+    ring(d, w / 2, cy, r0, 3.2)
+    m = ImageChops.lighter(m, quatrefoil(w, B["top"], w / 2, cy, 6.0, 7.5, 2.4))
+    im.alpha_composite(shadow(metal(down(m, w, B["top"]), GILT, 1.2, 1.1, 0.06, 90), (1, 2), 2), (0, 0))
+
+    # The plinth: two gilt fillets and a marble ledge.
+    lo = h - B["bottom"]
+    ledge = np.repeat(marble(B["bottom"], 8, 0.5)[0][:, 3:4] * 0.5, w, axis=1)
+    py = np.arange(B["bottom"])[:, None] * np.ones((1, w))
+    ledge = np.where(((np.abs(py - 4) < 1.2) | (np.abs(py - 13) < 1.0))[..., None], GILT * 0.75, ledge)
+    ledge = ledge * np.where(py > 30, 0.75, 1.0)[..., None]
+    im.paste(solid(ledge, np.full((B["bottom"], w), 255.0)), (0, lo))
+
+    ins = (B["side"], B["top"], B["side"], B["bottom"])
+    nine(im, ins, along=False)
+    make_grimoire.rng = was
+    save(im, "board9")
+    print("   navArt=graphics/sanctum/board9.png,%d,%d,%d,%d" % ins)
+
+
+def slot():
+    """Each destination's slot in the board: a black groove between brass rails, a pin at each end; the open
+    one's groove lit by candlelight, its rails bright. Every column between the pins is one column."""
+    B = BOARD
+    w, h = round(B["tab_w"] * B["text"]), B["row"]
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    for name, on in (("slot9", False), ("slot9_on", True)):
+        rgb = np.zeros((h, w, 3))
+        a = np.zeros((h, w))
+        groove = (yy >= 9) & (yy < h - 9) & (xx >= 4) & (xx < w - 4)
+        across = np.clip(1 - np.abs(yy - h / 2) / (h / 2 - 9), 0, 1)
+        fill = (EMBER * 0.35 + FLAME * 0.25 * across[..., None] ** 2) if on else (np.zeros((h, w, 3)) + np.array([4, 4, 3.0]))
+        rgb = np.where(groove[..., None], fill, rgb)
+        a = np.where(groove, 235, a)
+        for y0 in (5, h - 9):
+            rail = (yy >= y0) & (yy < y0 + 4) & (xx >= 2) & (xx < w - 2)
+            tone = GILT * (1.2 if on else 0.55) * (1.15 - 0.25 * (yy - y0) / 4)[..., None]
+            rgb = np.where(rail[..., None], tone, rgb)
+            a = np.where(rail, 255, a)
+        im = solid(rgb, a)
+        m, d = canvas(w, h)
+        for x in (7, w - 7):
+            d.ellipse([(x - 3.2) * SS, (h / 2 - 3.2) * SS, (x + 3.2) * SS, (h / 2 + 3.2) * SS], fill=255)
+        im.alpha_composite(metal(down(m, w, h), GILT * (1.1 if on else 0.7), 1.0, 1.0, 0.05, 80))
+        ins = (14, h // 2, 14, h - h // 2)
+        nine(im, ins, False)
+        save(im, name)
+        print("   %s=graphics/sanctum/%s.png,%d,%d,%d,%d" % (("railCellOnArt" if on else "railCellArt", name) + ins))
+
+
+# The bar's geometry (pda_classes/widgets/bar.txt): the cornice's bands, the seat, the gap and the name at
+# LABEL_PX by barText and textScale.
+CORNICE = dict(top=10, bottom=12, end=44, icon=30, seat=1.6, gap=4, label=12.35, text=1.15, scale=1.25)
+
+
+def cornice():
+    """Under the bar: a cornice of green marble, a gilt fillet along each edge, and at each end a marble block
+    with a gilt quatrefoil. It is the bar's height, so its ends draw at their size; every column between
+    them is one column."""
+    was = own(4112)
+    C = CORNICE
+    h = math.ceil(C["top"] + C["bottom"] + C["icon"] * C["seat"] + C["gap"] + C["label"] * C["text"] * C["scale"])
+    w, e = 256, C["end"]
+    py = np.arange(h, dtype=float)[:, None] * np.ones((1, w))
+    tone = np.repeat(marble(h, 8, 0.5)[0][:, 3:4], w, axis=1)
+    rgb = np.where(((py < C["top"]) | (py >= h - C["bottom"]))[..., None], tone * 0.55, FACE * 1.1)
+    gilt = (np.abs(py - (C["top"] - 2)) < 1.0) | (np.abs(py - (h - C["bottom"] + 2)) < 1.0) | (np.abs(py - (h - 3)) < 0.8)
+    rgb = np.where(gilt[..., None], GILT * 0.8, rgb)
+    im = solid(rgb, np.full((h, w), 228.0))
+
+    # The end blocks, marble, each with its quatrefoil.
+    for x0 in (0, w - e):
+        btone, bh = marble(h, e, 0.4)
+        li, sp = light(bh * 0.6 + np.sin(np.clip(np.minimum(np.arange(e), e - 1 - np.arange(e)) / 5, 0, 1) * math.pi / 2)[None, :] * 3, 1.0, 0.4)
+        block = solid(btone * 0.55 * li[..., None] + (sp * 30)[..., None], np.full((h, e), 255.0))
+        m = quatrefoil(e, h, e / 2, h / 2, 5.5, 7.0, 2.2)
+        block.alpha_composite(shadow(metal(down(m, e, h), GILT, 1.0, 1.0, 0.05, 90), (1, 1), 1.5))
+        im.paste(block, (x0, 0))
+
+    ins = (e, C["top"], e, C["bottom"])
+    nine(im, ins, False)
+    make_grimoire.rng = was
+    save(im, "cornice9")
+    print("   barStripArt=graphics/sanctum/cornice9.png,%d,%d,%d,%d" % ins)
+
+
 ICONS = [
     ("pdaicon/csh_tab_results_s", 0xF043),     # droplet
     ("pdaicon/csh_tab_progress_s", 0xF06D),    # fire
@@ -636,7 +797,7 @@ def icons():
     print(len(ICONS), "icons")
 
 
-ALL = (ground, wheel, hub, rim, seat, pointer, corner, panel, rosary, emblem, window, icons)
+ALL = (ground, wheel, hub, rim, seat, pointer, corner, panel, rosary, emblem, window, icons, board, slot, cornice)
 
 if __name__ == "__main__":
     want = sys.argv[1:]

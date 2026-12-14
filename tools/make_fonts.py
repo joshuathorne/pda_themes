@@ -1,6 +1,7 @@
-"""Generate the Grimoire's typefaces into graphics/themefont/ and fontdefs.txt.
+"""Generate the themes' typefaces into graphics/themefont/ and fontdefs.txt.
 
-Run: python tools/make_fonts.py
+Run: python tools/make_fonts.py [FONT...]     (default: every face; named faces alone write their glyphs,
+                                               and fontdefs.txt always holds every face)
 Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). All are SIL OFL 1.1
 (credits.txt).
 
@@ -9,9 +10,12 @@ Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). A
 | GRIMHTIC | Manufacturing Consent | headings, carved green, in Heretic (`headFace`) |
 | GRIMHEXN | Manufacturing Consent | the same, carved red, in Hexen                  |
 | SANTEXT  | Grenze SemiBold       | The Dark Sanctum's text                         |
+| SANHEAD  | Jacquard 24           | The Dark Sanctum's headings: blackletter in pixels |
 | CHATEXT  | Voltaire              | Charnel's text                                  |
 | CHAHEAD  | LETTERS below         | Charnel's headings, drawn after the Glasgow School |
-| SANHEAD  | Jacquard 24           | The Dark Sanctum's headings: blackletter in pixels |
+| CASTEXT, CASHEAD | BLOCK (blockface.py) | Castle: a pixel face drawn here after Wolfenstein's menus, flat; white text, yellow headings |
+| CODTEXT  | VT323                 | Codec's text: Siren's codec green, in pixels    |
+| CODHEAD  | VT323 at twice its grid, a pixel heavier | Codec's headings: the orange of its speaker names |
 
 Capitals alone are unreadable in blackletter, so a heading's A-Z are small letters, as in the
 games' own FONTB. The text is 65 units tall, as the PDA's layouts expect
@@ -50,12 +54,15 @@ def names(prefix):
     return out
 
 
-def load(path, weight=None):
-    f = ImageFont.truetype(os.path.join(FONTS, path), PT * SS)
+def load(path, weight=None, size=None):
+    f = ImageFont.truetype(os.path.join(FONTS, path), size or PT * SS)
     if weight:
         axes = f.get_variation_axes()
-        f.set_variation_by_axes([weight if b"eight" in (a["name"] if isinstance(a["name"], bytes)
-                                                        else a["name"].encode()) else a["minimum"] + 6
+        def named(a):
+            return a["name"] if isinstance(a["name"], bytes) else a["name"].encode()
+        # Weight as asked; a width axis at its default, so a face keeps its normal proportions.
+        f.set_variation_by_axes([weight if b"eight" in named(a) else
+                                 a["default"] if b"idth" in named(a) else a["minimum"] + 6
                                  for a in axes])
     return f
 
@@ -104,11 +111,13 @@ def masks(font, chars, shape, gap, tall):
     return out, int(round(font.getlength(" ") * k))
 
 
-# Jacquard 24 at one pixel of the design to one of the image; the image's pixels to one of those; and
-# the room round a letter for its edge.
+# The room round a letter for its edge.
+EDGE = 4
+
+
+# Jacquard 24 at one pixel of the design to one of the image, and the image's pixels to one of those.
 JACQUARD_PX = 43
 JACQUARD_K = 3
-EDGE = 4
 
 # Capitals that read as others in Jacquard, taken from Pirata One at this size.
 PIRATA, PIRATA_PX = "AEOQUVXY", 36
@@ -156,6 +165,62 @@ def ember(m):
     out = solid(np.broadcast_to(np.array([16, 3, 1.0]), (h, w, 3)), edge)
     out.alpha_composite(solid(rgb, a))
     return out
+
+
+def pixel(path, chars, px, k, weight=None, thick=1, track=1):
+    """Glyphs of a pixel font set on its own grid: each pixel `k` units square, strokes `thick` pixels
+    heavier to the right, and `track` pixels after each letter. The face's textPixel is `k`."""
+    font = load(path, weight, px)
+    raw = {}
+    x0, base = px, px * 2
+    for c in chars:
+        im = Image.new("1", (px * 5, px * 3), 0)
+        d = ImageDraw.Draw(im)
+        d.fontmode = "1"
+        d.text((x0, base), c, font=font, fill=1, anchor="ls")
+        a = np.asarray(im.convert("L")) > 0
+        for _ in range(thick):
+            a = a | np.roll(a, 1, axis=1)
+        raw[c] = Image.fromarray((a * 255).astype(np.uint8))
+    main = [raw[c].getbbox() for c in chars if c.isalnum() and raw[c].getbbox()]
+    top, bot = min(b[1] for b in main), max(b[3] for b in main)
+    out = {}
+    for c, im in raw.items():
+        b = im.getbbox() or (x0, top, x0, bot)
+        x1 = max(b[2], x0 + int(round(font.getlength(c))) + thick) + track
+        g = im.crop((min(b[0], x0), top, x1, bot))
+        g = g.resize((g.width * k, g.height * k), Image.NEAREST)
+        cell = Image.new("L", (g.width + EDGE * 2, g.height + EDGE * 2), 0)
+        cell.paste(g, (EDGE, EDGE))
+        out[c] = cell
+    return out, int(round(font.getlength(" "))) * k + track * k
+
+
+def blocked(chars, k):
+    """Glyphs of BLOCK (blockface.py), each pixel `k` units square, with two rows of air above for the
+    line's leading and one below. The face's textPixel is `k`."""
+    import blockface
+    rows_all = blockface.ROWS + 3
+    out = {}
+    for c in chars:
+        top, rows = blockface.GLYPHS[c]
+        w = len(rows[0]) + blockface.TRACK
+        im = Image.new("L", (w, rows_all), 0)
+        px = im.load()
+        for y, r in enumerate(rows):
+            for x, v in enumerate(r):
+                if v == "#":
+                    px[x, top + y + 2] = 255
+        g = im.resize((w * k, rows_all * k), Image.NEAREST)
+        cell = Image.new("L", (g.width + EDGE * 2, g.height + EDGE * 2), 0)
+        cell.paste(g, (EDGE, EDGE))
+        out[c] = cell
+    return out, (blockface.SPACE + blockface.TRACK) * k
+
+
+def flat(rgb):
+    """A paint of one color, as a pixel font's letters are."""
+    return lambda m: solid(np.broadcast_to(np.array(rgb, float), (m.height, m.width, 3)), np.asarray(m).astype(float))
 
 
 def arc(cx, cy, rx, ry, a0, a1, n=20):
@@ -259,7 +324,7 @@ def dash(c):
 
 
 def text_glyph(m):
-    """White, dimming towards the foot: CR_ colours follow the luminance, so gold and silver both
+    """White, dimming towards the foot: CR_ colors follow the luminance, so gold and silver both
     take a leaf's sheen."""
     a = np.asarray(m).astype(float)
     y = np.linspace(0, 1, a.shape[0])[:, None]
@@ -292,6 +357,12 @@ def carved(m, base, hi):
     return under
 
 
+def pad(m, l, t, r, b):
+    out = Image.new("L", (m.width + l + r, m.height + t + b), 0)
+    out.paste(m, (l, t))
+    return out
+
+
 FACES = [
     ("GRIMTEXT", "GRT", "Texturina.ttf", 680, dash, text_glyph, 2, TALL),
     ("GRIMHTIC", "GRH", "ManufacturingConsent-Regular.ttf", None, str.lower,
@@ -299,16 +370,31 @@ FACES = [
     ("GRIMHEXN", "GRX", "ManufacturingConsent-Regular.ttf", None, str.lower,
      lambda m: carved(m, (150, 26, 20), (190, 70, 50)), 4, HEAD_TALL),
     ("SANTEXT", "SNT", "Grenze.ttf", 620, dash, text_glyph, 2, TALL),
-    ("SANHEAD", "SNH", "Jacquard24-Regular.ttf", None, None, ember, EDGE * 2, None),
+    ("SANHEAD", "SNH", "Jacquard24-Regular.ttf", None, "drawn", ember, EDGE * 2, None),
     ("CHATEXT", "BLT", "Voltaire-Regular.ttf", None, dash, lambda m: text_glyph(heavier(m)), 3, TALL),
     ("CHAHEAD", "BLH", "Voltaire-Regular.ttf", None, "pen", gore, 0, HEAD_TALL),
+    ("CASTEXT", "XCT", None, None, "block", flat((236, 236, 236)), EDGE * 2, 3),
+    ("CASHEAD", "XCH", None, None, "block", flat((249, 233, 0)), EDGE * 2, 3),
+    ("CODTEXT", "XST", "VT323-Regular.ttf", None, "pixel", flat((236, 236, 236)), EDGE * 2, (20, 3, 0)),
+    ("CODHEAD", "XSH", "VT323-Regular.ttf", None, "pixel", flat((232, 150, 52)), EDGE * 2, (40, 2, 1)),
 ]
+
+# Glyph sets reshaped before they are painted.
+RESHAPE = {}
+
+# Kerning of the faces whose paint pads a glyph for its edge or drop: the pad overlaps the next letter.
+KERN = {}
+
+# Space widths that outlast their kerning: the engine kerns either side of a space as well.
+SPACE = {}
 
 
 def main():
+    only = set(a.upper() for a in sys.argv[1:])
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        os.remove(os.path.join(OUT, f))
+        if not only:
+            os.remove(os.path.join(OUT, f))
 
     block = ["// Generated by tools/make_fonts.py."]
 
@@ -316,19 +402,27 @@ def main():
         chars = names(prefix)
         if shape == "pen":
             glyphs, space = penned(chars, path, tall)
-        elif tall:
-            font = load(lining(path) if weight else path, weight)
-            glyphs, space = masks(font, chars, shape, gap, tall)
-        else:
+        elif shape == "pixel":
+            glyphs, space = pixel(path, chars, *tall[:2], weight=weight, thick=tall[2] if len(tall) > 2 else 1)
+        elif shape == "block":
+            glyphs, space = blocked(chars, tall)
+        elif shape == "drawn":
             glyphs, space = drawn(path, chars)
             space += gap
+        else:
+            font = load(lining(path) if weight else path, weight)
+            glyphs, space = masks(font, chars, shape, gap, tall)
 
+        if font_name in RESHAPE:
+            glyphs = RESHAPE[font_name](glyphs)
         for c, m in glyphs.items():
-            paint(m).save(os.path.join(OUT, chars[c] + ".png"), optimize=True)
+            im = paint(m)
+            if not only or font_name in only:
+                im.save(os.path.join(OUT, chars[c] + ".png"), optimize=True)
 
         block += ["", font_name, "{"]
         block += ["\t%s %s" % (c, chars[c]) for c in sorted(chars)]
-        block += ["\tSPACEWIDTH %d" % max(space, 14), "\tKERNING -%d" % gap if gap > 2 else "\tKERNING 0",
+        block += ["\tSPACEWIDTH %d" % SPACE.get(font_name, max(space, 14)),"\tKERNING %d" % -KERN.get(font_name, gap if gap > 2 else 0),
                   "\tMinLuminosity 0", "\tMaxLuminosity 255", "}"]
         print(font_name, len(chars), "glyphs, space", space)
 

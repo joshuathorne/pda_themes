@@ -2,7 +2,7 @@
 
 A map style sets how the MAP tab and the automap overlay draw. The player picks one with the STYLE button, M on the MAP tab, or the Map: Style key.
 
-Example: [map.zs](../pda_themes/map.zs), the TORCHLIGHT style and its marks. A theme sets the same roles in `skin.map`: [sanctum.zs](../pda_themes/sanctum.zs).
+Example: [map.zs](../pda_themes/map.zs), the TORCHLIGHT style and its marks. A theme sets the same roles in `skin.map`: [charnel.zs](../pda_themes/charnel.zs).
 
 ## Map requests
 
@@ -36,17 +36,17 @@ Roles apply in this order: the skin's `skin.map`, the style's `map.roles`, then 
 
 ## Map roles
 
-Colours are `RRGGBB`. A number outside its range takes the nearest limit.
+Colors are `RRGGBB`. A number outside its range takes the nearest limit.
 
 | Role | Value | Sets |
 |---|---|---|
-| `wall`, `edge` | colour | walls and inner edges; unset, the skin's `rule` and `inkDim` |
-| `secret`, `missed` | colour | found and missed secrets |
-| `key` | colour | a key or lock that LOCKDEFS gives no colour |
-| `awake`, `asleep` | colour | monsters; Classic draws both in `asleep` |
-| `friend` | colour | friendly monsters; unset, the skin's `accent` |
-| `item` | colour | items |
-| `you` | colour | the player, their light and view cone |
+| `wall`, `edge` | color | walls and inner edges; unset, the skin's `rule` and `inkDim` |
+| `secret`, `missed` | color | found and missed secrets |
+| `key` | color | a key or lock that LOCKDEFS gives no color |
+| `awake`, `asleep` | color | monsters; Classic draws both in `asleep` |
+| `friend` | color | friendly monsters; unset, the skin's `accent` |
+| `item` | color | items |
+| `you` | color | the player, their light and view cone |
 | `cone` | 0 to 0.95 | view cone opacity at the player; 0 hides it. Lights and Diorama |
 | `coneReach` | 0 to 2048 map units | view cone length |
 | `dark` | 0 to 1 | opacity of an unlit wall over a lit one. Lights |

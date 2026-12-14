@@ -49,7 +49,7 @@ class PDAThemes_Demo : Service
 	static const String ACTIONS[] =
 	{
 		"A PAGE;>enter/inside;Opens a page of this tab.",
-		"A TAB;tab:CSH_TabSkills;Opens another tab.",
+		"A TAB;tab:PDA_TabSkills;Opens another tab.",
 		"AN EVENT;event:pda_themes_demo;Reaches the mod's EventHandler.",
 		"A MAP;map:;Starts a map, after asking."
 	};
@@ -121,8 +121,10 @@ class PDAThemes_Demo : Service
 		Array<String> p;
 		THEMES[i].Split(p, ";");
 
+		// The PDA's own theme is stored as "" or by its name, UAC STATION.
 		let skin = CVar.FindCVar('pda_skin');
-		bool worn = skin && skin.GetString() ~== p[0];
+		String now = skin ? skin.GetString() : "";
+		bool worn = skin && (now ~== p[0] || (p[0] == "" && now ~== "UAC STATION"));
 
 		// With no CLASS the cell draws pda.art.
 		if(request == "pda.row")  return ";" .. p[1] .. ";" .. (worn ? "ON" : "");

@@ -1,12 +1,16 @@
 """Generate sounds/pda_themes/: what each theme plays between destinations (skin role `cue`).
 
-Run: python tools/make_sound.py   (needs numpy)
+Run: python tools/make_sound.py [name...]   (needs numpy; no names makes all)
 
 | Sound  | For                  | Is                                             |
-| page   | Grimoire, Heretic    | a stiff leaf lifting, turning and settling     |
+| page   | Grimoire, Heretic    | a dry leaf flicked over: crackle in bursts, a flap |
 | splash | Grimoire, Hexen      | a wet mass slapping down, gurgling and dripping |
 | bell   | The Dark Sanctum     | one toll, and a window breaking                |
 | rot    | Charnel              | steel groaning, and something wet behind it giving way |
+| pour   | Castle               | blood running down thick, and a thud under it  |
+| signal | Codec                | a call coming in: chirps, then static clearing |
+
+Each sound seeds its own generator from its name, so one made alone matches a full run.
 """
 import os
 import wave
@@ -66,26 +70,43 @@ def write(name, x, rms):
     print("%-7s %.2f s" % (name, len(x) / RATE))
 
 
+def grain(lo, gain):
+    """One crackle of dry paper: a millisecond or two of bright noise, struck and gone. Never a tone,
+    which reads as a drop of water."""
+    u = span(0.0006 + 0.0024 * rng.random())
+    return air(u, lo, 12000) * np.exp(-u * (900 + 1800 * rng.random())) * gain
+
+
 def page():
-    t = span(0.75)
-    # The sheet through the air: a hiss that brightens as it comes over, then falls.
-    x = air(t, 700, 3000) * bump(t, 0.26, 0.15, 0.10) * 0.5
-    x += air(t, 2500, 9000) * bump(t, 0.34, 0.12, 0.07) * 0.5
-    # Fibres: crackle, thickest as it bends.
-    for _ in range(190):
-        at = rng.normal(0.27, 0.12)
-        if not 0.02 < at < 0.6:
+    seed("page")
+    t = span(0.6)
+    x = np.zeros(len(t))
+    # The leaf leaves the stack: a dry flick.
+    u = span(0.012)
+    add(x, 0.03, air(u, 1500, 8000) * np.exp(-u * 380) * 1.4)
+    # Crackle in bursts, crowding as the leaf bends over: each burst a run of grains a few milliseconds
+    # apart, loudness heavy-tailed so a few snap.
+    bends = bump(t, 0.20, 0.08, 0.11)
+    for _ in range(70):
+        at = 0.04 + 0.46 * rng.random()
+        if rng.random() > bends[int(at * RATE)]:
             continue
-        u = span(0.002 + 0.006 * rng.random())
-        hz = 1500 + 5500 * rng.random()
-        add(x, at, np.sin(2 * np.pi * hz * u + rng.random() * 6) * np.exp(-u * 900) * rng.random() ** 2 * 3.0)
-    # It lands on the others.
-    u = span(0.12)
-    add(x, 0.47, air(u, 150, 900) * np.exp(-u * 42) * 0.9 + air(u, 1500, 6000) * np.exp(-u * 70) * 0.45)
+        for _ in range(3 + int(rng.random() * 12)):
+            at += 0.0008 + 0.004 * rng.random()
+            add(x, at, grain(1200 + 2800 * rng.random(), min(3.0, 0.25 * rng.pareto(2.2) + 0.15)))
+    # Air over the sheet: faint, bright, and ragged.
+    rough = np.abs(band(rng.standard_normal(len(t)), 0, 40))
+    x += air(t, 2500, 9000) * bends * rough / rough.max() * 0.35
+    # It lands flat: a short bright flap and the last few crackles. No thud: a page weighs nothing.
+    u = span(0.035)
+    add(x, 0.40, air(u, 500, 5000) * np.exp(-u * 120) * 0.7)
+    for at in 0.405 + 0.06 * rng.random(6):
+        add(x, at, grain(1800, 0.5))
     write("page", x, 0.16)
 
 
 def splash():
+    seed("splash")
     t = span(1.25)
     # The slap, and the weight under it.
     x = air(t, 120, 1400) * bump(t, 0.10, 0.05, 0.10) * 0.9
@@ -108,6 +129,7 @@ def splash():
 
 
 def bell():
+    seed("bell")
     t = span(2.0)
     # The bell: hum, prime, tierce, quint, nominal, as a church bell's partials fall, cracked.
     x = np.zeros(len(t))
@@ -133,6 +155,7 @@ def bell():
 
 
 def rot():
+    seed("rot")
     t = span(1.3)
     # The plate: a long groan, its partials uneven, bending as it goes.
     bend = 1 + 0.10 * np.sin(2 * np.pi * 1.7 * t) - 0.16 * t
@@ -159,8 +182,53 @@ def rot():
     write("rot", x, 0.19)
 
 
+def seed(name):
+    """A generator of the sound's own, from its name."""
+    global rng
+    rng = np.random.default_rng(sum(ord(c) * 131 ** i for i, c in enumerate(name)) % (2 ** 32))
+
+
+def pour():
+    seed("pour")
+    t = span(1.1)
+    # The run: low, thick noise that swells as the sheet covers the screen (0.5 s), then drains.
+    x = air(t, 90, 700) * bump(t, 0.45, 0.25, 0.30) * 0.8
+    x += air(t, 700, 2600) * bump(t, 0.40, 0.20, 0.25) * 0.25
+    # Clots: short low gulps riding on it.
+    for _ in range(28):
+        at = abs(rng.normal(0.45, 0.2))
+        u = span(0.04 + 0.05 * rng.random())
+        hz = 70 + 160 * rng.random()
+        add(x, at, np.sin(2 * np.pi * np.cumsum(hz * (1 + 0.8 * u / u[-1])) / RATE) * np.clip(np.sin(np.pi * u / u[-1]), 0, 1) * (0.2 + 0.4 * rng.random()))
+    # The thud as it covers.
+    u = span(0.25)
+    add(x, 0.5, np.sin(2 * np.pi * (48 + 30 * np.exp(-u * 30)) * u) * np.exp(-u * 14) * 1.2 + air(u, 80, 500) * np.exp(-u * 30) * 0.5)
+    write("pour", x, 0.19)
+
+
+def signal():
+    seed("signal")
+    t = span(0.6)
+    x = np.zeros(len(t))
+    # Two chirps, then a burst of data, inside the decode's 0.5 s.
+    for at, f0, f1 in ((0.0, 1400, 2200), (0.07, 1400, 2200)):
+        u = span(0.05)
+        add(x, at, np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * u / u[-1]) / RATE) * np.clip(np.sin(np.pi * u / u[-1]), 0, 1) * 0.6)
+    for k in range(26):
+        at = 0.15 + k * 0.012
+        u = span(0.011)
+        hz = (900, 1300, 1700, 2100, 2500)[int(rng.random() * 5)]
+        add(x, at, np.sin(2 * np.pi * hz * u) * np.clip(np.sin(np.pi * u / u[-1]), 0, 1) * 0.35)
+    # Static that clears.
+    x += air(t, 1500, 8000) * bump(t, 0.2, 0.05, 0.15) * 0.2
+    write("signal", x, 0.15)
+
+
+ALL = (page, splash, bell, rot, pour, signal)
+
 if __name__ == "__main__":
-    page()
-    splash()
-    bell()
-    rot()
+    import sys
+    want = set(sys.argv[1:])
+    for f in ALL:
+        if not want or f.__name__ in want:
+            f()

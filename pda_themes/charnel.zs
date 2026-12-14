@@ -7,9 +7,9 @@ class PDAThemes_Charnel : Service
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)
 	{
 		if(request == "skin.name")  return NAME;
-		if(request == "skin.for")   return "Bloom";
+		if(request == "skin.for")   return "BlooM";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colours() .. Type() .. Page() .. List();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. List() .. Bar() .. Wheel();
 		if(request == "skin.map")   return Map();
 
 		return "";
@@ -24,7 +24,7 @@ class PDAThemes_Charnel : Service
 		return c != null;
 	}
 
-	private clearscope static String Colours()
+	private clearscope static String Colors()
 	{
 		return "ground=080808|dim=1.0"
 			.. "|chassis=1c1c1c|glass=080808|glassEdge=8e8e90|well=030303"
@@ -49,21 +49,38 @@ class PDAThemes_Charnel : Service
 			.. "|panelArt=graphics/charnel/panel9.png,20,20,20,20"
 			.. "|buttonArt=graphics/charnel/button9.png,20,20,20,20"
 			.. "|buttonOnArt=graphics/charnel/button9_on.png,20,20,20,20"
+			.. "|controlForm=bevel|chipArt=graphics/charnel/button9.png,20,20,20,20|chipOnArt=graphics/charnel/button9_on.png,20,20,20,20"
 			.. "|barArt=graphics/charnel/bar.png|barStats=1"
-			// Between pages the wall rots through.
-			.. "|rotArt=graphics/charnel/plate.jpg|rotArt2=graphics/charnel/flesh.jpg|cue=pda_themes/rot"
+			// Between pages the wall rots through, in half a second.
+			.. "|rotArt=graphics/charnel/plate.jpg|rotArt2=graphics/charnel/flesh.jpg|turnPace=1.8|cue=pda_themes/rot"
 			.. "|emblem=graphics/charnel/splat.png"
 			.. "|emblemAlpha=0.30|emblemFrac=1.05|emblemBiasX=0.5";
 	}
 
 	private clearscope static String List()
 	{
-		return "|nav=list|navEdge=left|iconSuffix=_r"
+		return "|nav=list|iconSuffix=_r"
 			.. "|rowArt=graphics/charnel/row9.png,90,10,130,10"
 			.. "|cursorArt=graphics/charnel/skull1.png|cursorArt2=graphics/charnel/skull2.png";
 	}
 
-	// Steel walls, and whatever is in them red.
+	// The bar: a spine, a vertebra for each destination on a cord of sinew in a rusted iron strip, the open one
+	// soaked (tools/make_bars.py, charnel).
+	private clearscope static String Bar()
+	{
+		return "|barText=1.15|barStripArt=graphics/charnel/strip9.png,64,9,64,9"
+			.. "|barCellArt=graphics/charnel/cord9.png,8,44,8,44|barCellOnArt=graphics/charnel/cord9_on.png,8,44,8,44"
+			.. "|barSeatArt=graphics/charnel/vertebra.png|barSeatOnArt=graphics/charnel/vertebra_on.png";
+	}
+
+	// The wheel, on the right: a flesh gear: a ring of meat in rusted plate, saw teeth that turn, bolt seats, a meat hook (tools/make_wheels.py).
+	private clearscope static String Wheel()
+	{
+		return "|wheelEdge=right|wheelShows=9|wheelArt=graphics/charnel/wheel.png|wheelRimArt=graphics/charnel/wheel_rim.png"
+			.. "|seatArt=graphics/charnel/wheel_seat.png|seatOnArt=graphics/charnel/wheel_seat_on.png"
+			.. "|pointerArt=graphics/charnel/wheel_pointer.png";
+	}
+
 	private clearscope static String Map()
 	{
 		return "wall=b4b0a8|edge=4a4844|secret=d8a860|missed=7a5a30"

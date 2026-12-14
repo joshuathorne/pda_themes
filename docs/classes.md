@@ -39,7 +39,7 @@ Do not make a destination class abstract; discovery instantiates every candidate
 - The device is a menu, so the game is paused while it is open. Animate from `page.pageTic`, which counts page tics and advances while paused.
 - The page calls `OnLeave()` on every tab when it closes.
 - Take video frames from `PDA_ClipShelf`: call `Show(path)` each frame for the current one. The clip loops, and restarts once it has been off screen for a second.
-- A clip with a same-named `.ogg`, `.flac`, `.mp3`, `.opus` or `.wav` beside it gets that file as a soundtrack, which stops the game music (`movieplayer.cpp:531-535`, `:915-917`). The shelf refuses such a clip; `Fault(path)` gives the text the guide and picker show in its place.
+- A clip with a same-named `.ogg`, `.flac`, `.mp3`, `.opus` or `.wav` beside it gets that file as a soundtrack, which stops the game music (`movieplayer.cpp:531-535`, `:915-917`). The shelf refuses such a clip; `Fault(path)` gives the text the guide shows in its place.
 
 ### Input
 
@@ -74,13 +74,15 @@ In `Hover`, move a cursor only when `moved` is true, so a resting pointer leaves
 
 Run a console command with `page.DeferCommand(cmd)`; the page runs it where the engine allows one. The last call before that wins.
 
+Draw the destination's keys with `page.DrawLegend(f, what, keys, left)`: Action - Key pairs on the hint line under the page, ending before the footer button (`PDA_Legend`, widgets.md).
+
 Ask text and yes/no questions through `page.OpenEntry(seed)` and `page.Confirm(question)`; both draw inside the device. An entry holds `PDA_Page.ENTRY_MAX` characters; pass a second argument for another limit, `PDA_Page.ENTRY_FREE` for none. An entry is modal; Esc, a click or a destination change aborts it with `TextAborted()`.
 
 ### Sizes
 
 `u = min(H / 1080, W / 1920)`: the design canvas is 1920x1080. Write every size as `n * u`, pads included. Size text with `PDA_Text.Scale(f, designPx, u)` and draw it with `PDA_Text.Draw`. `Scale` never returns less than the `PDA_Text.MIN_TEXT_PX` screen-pixel floor, so measure the layout with the scale it returns. Derive a smaller or multiplied scale with `PDA_Text.Resize(f, scl, k)`, which keeps the floor; a room that holds text grows with the floored text.
 
-`page.PText` takes a raw scale tuned to the 65-unit face and applies the face factor and the floor itself; do not pass it a `PDA_Text.Scale` result. Measure PText text with `page.PWidth(f, s, scl)` and `page.PHeight(f, scl)`, and hand `page.PScale(f, scl)` to anything that draws or fits with `PDA_Text` (`Fit`, `Segments`, `ValueWell`, `BreakLines` widths).
+`page.PText` takes a raw scale tuned to the 65-unit face and applies the face factor and the floor itself; do not pass it a `PDA_Text.Scale` result. Measure PText text with `page.PWidth(f, s, scl)` and `page.PHeight(f, scl)`, centre it in a box with `page.PMidTop(f, scl, top, h)`, and hand `page.PScale(f, scl)` to anything that draws or fits with `PDA_Text` (`Fit`, `Segments`, `ValueWell`, `BreakLines` widths).
 
 ### Art paths
 
@@ -140,7 +142,7 @@ class MyMod_TabRelics : PDA_SharedTab
 }
 ```
 
-Worked tabs, inside `pda.pk3`: `pda_classes/integrations/arcade/tabs/` (THIS MAP, PROGRESS, BESTIARY, ARMORY, EQUIPMENT, SKILLS, QUIT) and `pda_classes/screens/`. Of these, THIS MAP and PROGRESS are listed only with Arcade Doom.
+Worked tabs, inside `pda.pk3`: `pda_classes/screens/` (BESTIARY, ARMORY, EQUIPMENT, SKILLS, QUIT and the rest) and `pda_classes/integrations/arcade/tabs/` (THIS MAP, PROGRESS, listed only with Arcade Doom).
 
 ### Stable members
 
@@ -149,11 +151,11 @@ A drawn destination can rely on these. Changing one is a breaking change.
 | Class | Members |
 |---|---|
 | `PDA_SharedTab` | every virtual in Identity, Lifecycle and drawing, and Input; `page`, `ActTarget`, `ByPointer` |
-| `PDA_Page` | `CTX_*`, `PAGE_TRAVEL` (a `Nav` dy this large is PgUp or PgDn), `TITLE_SCL`; `skin`, `cx`, `PText`, `PScale`, `PWidth`, `PHeight` |
+| `PDA_Page` | `CTX_*`, `PAGE_TRAVEL` (a `Nav` dy this large is PgUp or PgDn), `TITLE_SCL`; `skin`, `cx`, `PText`, `PScale`, `PWidth`, `PHeight`, `PMidTop`, `DrawLegend` |
 | `PDA_Skin` | `accent`, `glass`, `glassEdge`, `hover`, `ink`, `select`, `well` |
 | `PDA_Chrome` | `RuleT`, `Edges`, `Panel`, `Plate` |
 | `PDA_Input` | `Get()`, `live`, `curX`, `curY`: the pointer in screen pixels, valid while `live` |
-| `PDA_Declared` | `Has(cvar)`, `Find(cvar)`: whether a loaded mod declares a numeric or colour cvar |
+| `PDA_Declared` | `Has(cvar)`, `Find(cvar)`: whether a loaded mod declares a numeric or color cvar |
 | `PDA_Report` | `On()`, `Note(text)`: a console line under `pda_dev 1` |
 | `PDA_TitleQuiet` | `ShowAll()`: shows the HUDs the PDA hides on the title map, until the title map ends |
 
@@ -165,7 +167,7 @@ A mod with its own `PDA_Page` subclass can override:
 |---|---|
 | `class<PDA_Tab> TabBase()` | which subclasses count as this page's destinations |
 | `bool Accepts(PDA_Tab t)` | veto any destination, Service destinations included |
-| `PDA_Skin MakeSkin()` | default skin, under a contributed one |
+| `PDA_Skin MakeSkin()` | default skin, under a contributed one; null, the default, wears DOOM 1993 |
 | `String IconFor(PDA_Tab t)` | rail icon for any tab; non-empty wins over the tab's `Icon()` and `pda.tab` ICON |
 | `PDA_Layout MakeLayout()` | region placement |
 | `bool Chrome()` / `bool Animate()` | frame and count-up; default `pda_chrome_on` / `pda_reveal` |
@@ -175,21 +177,6 @@ A mod with its own `PDA_Page` subclass can override:
 | `PDA_Tabs MakeRail()` | a `PDA_Tabs` subclass as the rail |
 | `String HeaderText()` | title bar line |
 | `String FooterLabel()` / `bool FooterAct()` | bottom-corner button; `""` draws none; false from `FooterAct` leaves the device |
-
-## Save stamps
-
-The LOAD list marks a save made with a different set of mods. On UZDoom 5 it compares the list of loaded files and any contributed lines; elsewhere, contributed lines alone. Contribute a line to that stamp by declaring a class; the PDA instantiates every subclass.
-
-```zscript
-class MyMod_StampSource : PDA_StampSource
-{
-	override String Stamp() const { return "MYMOD2"; }
-}
-```
-
-- `Stamp()` is `clearscope`.
-- `Stamp()` is compared verbatim. Return only facts about what is loaded; a value that changes in play, such as score, time or map, mismatches every save.
-- To tag another mod, test `Wads.CheckNumForFullName` for a lump only that mod ships, on a path under its own directory. A root lump two mods carry tags the wrong one. `pda_classes/integrations/arcade/stamp.txt`, inside `pda.pk3`, is a live reference.
 
 ## End-of-level page
 
