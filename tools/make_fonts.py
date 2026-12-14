@@ -339,7 +339,7 @@ def heavier(m):
 
 
 def carved(m, base, hi):
-    """A letter cut in relief: bevelled, lit from the upper left, with a dark lip."""
+    """A letter cut in relief: beveled, lit from the upper left, with a dark lip."""
     m = heavier(m)
     a = np.asarray(m).astype(float)
     h, w = a.shape

@@ -139,7 +139,7 @@ Turn on `pda_dev 1` first. A theme's troubles are in [Themes](docs/themes.md#che
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Service destination missing, tally `0 of 0` | Service not loaded, or the request string is misspelt | check the pk3 is in the stack and the verb is `pda.tab` |
+| Service destination missing, tally `0 of 0` | Service not loaded, or the request string is misspelled | check the pk3 is in the stack and the verb is `pda.tab` |
 | tally `0 of N` | answer refused | read the reason line above the tally |
 | `PDA_SharedTab` subclass missing | `Label()` is `""`, `Contexts()` excludes the current context, or `Listed()` is false | fix the override |
 | `PDA_Tab` subclass missing | direct `PDA_Tab` subclass | extend `PDA_SharedTab` |

@@ -82,7 +82,7 @@ Ask text and yes/no questions through `page.OpenEntry(seed)` and `page.Confirm(q
 
 `u = min(H / 1080, W / 1920)`: the design canvas is 1920x1080. Write every size as `n * u`, pads included. Size text with `PDA_Text.Scale(f, designPx, u)` and draw it with `PDA_Text.Draw`. `Scale` never returns less than the `PDA_Text.MIN_TEXT_PX` screen-pixel floor, so measure the layout with the scale it returns. Derive a smaller or multiplied scale with `PDA_Text.Resize(f, scl, k)`, which keeps the floor; a room that holds text grows with the floored text.
 
-`page.PText` takes a raw scale tuned to the 65-unit face and applies the face factor and the floor itself; do not pass it a `PDA_Text.Scale` result. Measure PText text with `page.PWidth(f, s, scl)` and `page.PHeight(f, scl)`, centre it in a box with `page.PMidTop(f, scl, top, h)`, and hand `page.PScale(f, scl)` to anything that draws or fits with `PDA_Text` (`Fit`, `Segments`, `ValueWell`, `BreakLines` widths).
+`page.PText` takes a raw scale tuned to the 65-unit face and applies the face factor and the floor itself; do not pass it a `PDA_Text.Scale` result. Measure PText text with `page.PWidth(f, s, scl)` and `page.PHeight(f, scl)`, center it in a box with `page.PMidTop(f, scl, top, h)`, and hand `page.PScale(f, scl)` to anything that draws or fits with `PDA_Text` (`Fit`, `Segments`, `ValueWell`, `BreakLines` widths).
 
 ### Art paths
 

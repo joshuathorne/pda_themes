@@ -168,7 +168,7 @@ def ground():
             heat = np.array([46, 40, 26.0]) * (1 - far) + np.array([150, 52, 16.0]) * far
             rgb += heat[None, None] * (edge * a * np.clip(0.25 + 0.75 * (yy - cy + s * 1.6) / (s * 2.3), 0.2, 1))[..., None]
 
-    # The floor: flags running to the altar, and what has been spilt down the middle.
+    # The floor: flags running to the altar, and what has been spilled down the middle.
     v = np.clip((yy - cy - 26) / (h - cy), 0, 1)
     depth = np.where(yy > cy + 26, 1.0 / np.maximum(0.02, v), 0)
     u = (xx - cx) / np.maximum(1, (yy - cy)) * 0.62
@@ -635,7 +635,7 @@ GILT = np.array([196, 150, 72.0])
 
 def board():
     """Behind the rail: a hymn board of black marble: a pointed pediment with a quatrefoil in a gilt
-    roundel, stiles with a gilt bead on their inner edge, and a moulded plinth. The board is the rail's width,
+    roundel, stiles with a gilt bead on their inner edge, and a molded plinth. The board is the rail's width,
     so its pediment stands as drawn; every row between pediment and plinth is one row."""
     was = own(4111)
     B = BOARD

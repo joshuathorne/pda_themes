@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "graphics", "grimoire")
 FONTS = os.environ.get("PDA_THEMES_FONTS", "E:/tmp/grim/fonts")
 
-# The wheel, design units: its centre, and the radii its rings meet at.
+# The wheel, design units: its center, and the radii its rings meet at.
 WHEEL = dict(cx=-170, rim=580, ring=566, stone=498, field=222, glass=178, strip=410)
 
 SS = 2              # supersample of drawn shapes

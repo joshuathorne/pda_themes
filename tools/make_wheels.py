@@ -9,7 +9,7 @@ Needs numpy and Pillow, and VT323 in FONTS (tools/fetch_fonts.py).
 | codec   | left  | a radio tuner: navy field, an LCD strip, a frequency scale by the hub that turns, a needle |
 
 One pixel is a design unit. The wheel's geometry is the PDA's (make_grimoire.py, WHEEL): still art starts at
-the screen's edge with the centre off it; turning art centres on the centre. Each theme draws from a
+the screen's edge with the center off it; turning art centers on the center. Each theme draws from a
 generator of its own, so one made alone matches a full run.
 """
 import math
@@ -189,7 +189,7 @@ def castle():
     r, th = polar(W, H, CX, H / 2)
     lit = np.clip(1 - np.abs(th) / 60, 0, 1) ** 1.4
 
-    # Blue stone laid in courses round the centre, each course's joints staggered; dark enough to read on.
+    # Blue stone laid in courses round the center, each course's joints staggered; dark enough to read on.
     course = np.floor((r - HUB) / 66)
     joint = spokes(th, r, 7.5, 1.4, course * 3.75) + line(r, HUB, 2) + sum(line(r, HUB + 66 * k, 2.2) for k in range(1, 5))
     block = np.floor((th + course * 3.75 + 3.75) / 7.5) + course * 31

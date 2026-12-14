@@ -88,16 +88,16 @@ def steel(h, w):
 
 
 def meat(h, w):
-    """Muscle, wet: warped fibres, fat, veins. RGB."""
+    """Muscle, wet: warped fibers, fat, veins. RGB."""
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
     wx, wy = noise(h, w, 260, 4) * 130, noise(h, w, 260, 4) * 130
     u, v = xx + wx, yy * 1.0 + wy
     ang = u * 0.55 + v * 0.83
-    fibre = np.sin(ang / 7.5 + noise(h, w, 46, 3) * 4) * 0.5 + np.sin(ang / 19.0 + noise(h, w, 90, 3) * 5) * 0.9
+    fiber = np.sin(ang / 7.5 + noise(h, w, 46, 3) * 4) * 0.5 + np.sin(ang / 19.0 + noise(h, w, 90, 3) * 5) * 0.9
     bulge = noise(h, w, 130, 4)
-    hgt = fibre * 2.2 + bulge * 16 + noise(h, w, 8, 3) * 1.2
+    hgt = fiber * 2.2 + bulge * 16 + noise(h, w, 8, 3) * 1.2
     li, sp = light(hgt, 0.75, 0.30)
-    t = np.clip(0.5 + fibre * 0.16 + bulge * 0.55, 0, 1)[..., None]
+    t = np.clip(0.5 + fiber * 0.16 + bulge * 0.55, 0, 1)[..., None]
     rgb = (np.array([40, 12, 8.0]) * (1 - t) + np.array([118, 60, 40.0]) * t) * (li * 0.95)[..., None]
     fat = np.clip(noise(h, w, 50, 4) * 2.4 - 0.95, 0, 1)
     rgb = over(rgb, np.array([150, 112, 82.0])[None, None] * li[..., None], fat * 0.5)
@@ -297,7 +297,7 @@ def relief(hgt, base, spec=46, depth=0.9, ambient=0.28):
 
 
 def bar():
-    """The foot of the screen: cast pewter, moulded along its head and foot, round a black well that
+    """The foot of the screen: cast pewter, molded along its head and foot, round a black well that
     the figures stand in, with scrollwork just showing."""
     w, h = 372, FOOT_BAND
     S = SS

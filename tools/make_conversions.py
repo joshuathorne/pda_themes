@@ -71,8 +71,8 @@ def stretchable(im, ins):
 
 
 def edges_even(im, ins):
-    """Nine-slice whose centre keeps its texture: only the edge strips are made alike along their stretch,
-    so the centre stretches with the box. Draw it near the size it shows at."""
+    """Nine-slice whose center keeps its texture: only the edge strips are made alike along their stretch,
+    so the center stretches with the box. Draw it near the size it shows at."""
     px = np.asarray(im).copy()
     l, t, r, b = ins
     w, h = im.size

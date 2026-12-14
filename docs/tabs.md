@@ -51,7 +51,7 @@ Rail orders in use (ties sort by label, then class name):
 | 71-76, 820 | other mods |
 | 790, 800, 900-990 | CARDS, SETTINGS, SAVE, LOAD, UI, QUIT |
 
-Pick an order that no other mod uses: 60 to 799 for a Service, 60 to 990 for a [tab you draw yourself](classes.md). The rail shows 17 labelled rows (`TAB_H` 62 in a 1080 design height) or 31 with the skin role `railIconsOnly` at full height; with more, every row shrinks to fit (`pda_classes/widgets/tabs.txt`, `Layout`).
+Pick an order that no other mod uses: 60 to 799 for a Service, 60 to 990 for a [tab you draw yourself](classes.md). The rail shows 17 labeled rows (`TAB_H` 62 in a 1080 design height) or 31 with the skin role `railIconsOnly` at full height; with more, every row shrinks to fit (`pda_classes/widgets/tabs.txt`, `Layout`).
 
 ## Rows
 
@@ -137,7 +137,7 @@ class MyMod_RelicService : Service
 ## Cache
 
 ```zscript
-class MyMod_CatalogueService : Service
+class MyMod_CatalogService : Service
 {
 	ui Array<String> rows;
 
@@ -152,7 +152,7 @@ class MyMod_CatalogueService : Service
 	ui void Fill()
 	{
 		rows.Clear();
-		Wads.ReadLump(Wads.CheckNumForFullName("mymod_catalogue.txt")).Split(rows, "\n");
+		Wads.ReadLump(Wads.CheckNumForFullName("mymod_catalog.txt")).Split(rows, "\n");
 	}
 }
 ```

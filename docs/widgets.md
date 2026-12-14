@@ -14,7 +14,7 @@ All widgets are ui scope and take the skin or font as an argument. They require 
 | `page.PWidth(f, s, scl, head = false)`, `page.PHeight(f, scl, head = false)` | width and line height as PText draws them |
 | `page.PShrink(f, s, scl, room, head = false)` | `scl`, reduced until PText draws `s` inside `room` pixels or reaches the floor |
 | `PDA_Text.Draw(f, s, x, y, int col, scl, bool center, alpha, Color tint = 0, double ringScl = 1.0)` | outlined text; `ringScl` 0 removes the outline |
-| `PDA_Text.MidTop(f, scl, top, h)` | the `y` to draw a line of `f` at `scl` so its capitals centre in a box from `top`, `h` tall: a button's or a row's label |
+| `PDA_Text.MidTop(f, scl, top, h)` | the `y` to draw a line of `f` at `scl` so its capitals center in a box from `top`, `h` tall: a button's or a row's label |
 | `PDA_Text.Para(f, s, x, y, w, int col, scl, alpha, u)` | `s` wrapped to `w` pixels; returns the next paragraph's y |
 | `PDA_Text.Ring(scl, glyphH = 0)` | outline width: `max(2, 2.5 / scl)`, capped at 10% of glyph height |
 | `PDA_Page.ReadFace(Font f)` | f if it has lowercase, else `NewSmallFont` |
@@ -65,13 +65,13 @@ if (scroll.Inside(mx, my)) { }
 | `PDA_Chrome.Meter(x, y, w, h, sk, frac, Color fill, alpha = 1)` | fill bar |
 | `PDA_Chrome.Header(f, x, y, w, u, context, sk, alpha = 1, textScl = 0, live = false)` | header bar; `live` selects the live status legend; returns its height |
 | `PDA_Chrome.Plate(f, sk, label, x, y, w, h, u, hot, scl, alpha = 1)` | button plate; `scl` is the draw scale, from `PDA_Text.Scale` |
-| `PDA_Chrome.Toggle(x, y, w, h, sk, on, grey, alpha = 1, u = 0)` | on/off switch; the knob's side and fill show the state, never a hue. Pass `u`; 0 takes it from the height |
-| `PDA_Chrome.Radio(x, y, d, sk, on, grey, alpha = 1, u = 0)` | radio mark |
+| `PDA_Chrome.Toggle(x, y, w, h, sk, on, gray, alpha = 1, u = 0)` | on/off switch; the knob's side and fill show the state, never a hue. Pass `u`; 0 takes it from the height |
+| `PDA_Chrome.Radio(x, y, d, sk, on, gray, alpha = 1, u = 0)` | radio mark |
 | `PDA_Chrome.Body(x, y, w, h, u, sk, Color fill, fillA, Color edge, edgeA, sunk = false, t = 0)` | a control's body in the theme's `controlForm`: `fill` at `fillA` (0 for none), edges `t` pixels thick (0 for one design unit); `sunk` for a track or a chosen state. Draw your own controls with it to wear the theme |
-| `PDA_Chrome.Segments(f, x, y, w, h, sk, labels, active, grey, scl, u, alpha = 1)` | a few named values; `scl` is the draw scale `SegmentsFit` tested |
+| `PDA_Chrome.Segments(f, x, y, w, h, sk, labels, active, gray, scl, u, alpha = 1)` | a few named values; `scl` is the draw scale `SegmentsFit` tested |
 | `PDA_Chrome.SegmentAt(x, w, n, mx)` | segment under the pointer, -1 outside |
-| `PDA_Chrome.ValueWell(f, x, y, w, h, sk, value, grey, scl, u, alpha = 1)` | one value from a long list |
-| `PDA_Chrome.Chip(f, x, y, w, h, sk, label, on, grey, scl, u, alpha = 1)` | one value of a list that shows every value; the caller lays chips out and hit-tests them |
+| `PDA_Chrome.ValueWell(f, x, y, w, h, sk, value, gray, scl, u, alpha = 1)` | one value from a long list |
+| `PDA_Chrome.Chip(f, x, y, w, h, sk, label, on, gray, scl, u, alpha = 1)` | one value of a list that shows every value; the caller lays chips out and hit-tests them |
 | `PDA_Chrome.XMark(x, y, d, Color col, alpha, u)` | an x as two strokes in a d by d box |
 | `PDA_Chrome.Chevron(x, y, h, Color col, alpha, u, back, down = false)` | arrow mark |
 | `PDA_Keycap.DrawCommand(f, sk, command, x, y, u, alpha = 1)` | the player's binds for a console command; returns width |
@@ -130,11 +130,11 @@ PDA_Clip.Pop(ox, oy, ow, oh);
 
 | Call | Purpose |
 |---|---|
-| `PDA_SpriteView.Create()`, `Show(class<Actor>)`, `Tick()`, `Live()`, `FitHeight(w, h, rotation = 0)`, `Draw(x, y, w, h, alpha, rotation = 0)`, `PhaseName()` | a live animated actor, anchored centre-bottom |
+| `PDA_SpriteView.Create()`, `Show(class<Actor>)`, `Tick()`, `Live()`, `FitHeight(w, h, rotation = 0)`, `Draw(x, y, w, h, alpha, rotation = 0)`, `PhaseName()` | a live animated actor, anchored center-bottom |
 | `PDA_SpriteView.CreateWeapon()` | `PDA_WeaponView` for weapon states |
 | `PDA_LabelView.CreateLabels(spec)` | a view playing a CHAINS spec |
 | `PDA_Viewport.DrawView(PDA_Rect box, view, PDA_Rect crop, alpha, rotation = 0)` | a view drawn cropped |
-| `PDA_Viewport.DrawFitted(PDA_Rect box, tex, alpha, masked = true, anchor = 0)` | a texture fitted inside a box, centred unless `anchor` adds `FIT_TOP`, `FIT_BOTTOM` or `FIT_RIGHT` |
+| `PDA_Viewport.DrawFitted(PDA_Rect box, tex, alpha, masked = true, anchor = 0)` | a texture fitted inside a box, centered unless `anchor` adds `FIT_TOP`, `FIT_BOTTOM` or `FIT_RIGHT` |
 | `PDA_NineSlice.Make(path, l, t, r, b)`, `Draw(x, y, w, h, u, alpha = 1)` | nine-slice art |
 | `PDA_SpriteFrame.FromClass(cls)`, `FromState(s)`, `Pickup(cls)`, `FromLive(mo)` | sprite name an actor draws (clearscope) |
 | `PDA_Table.Parse(packed, columns, from = "")`, `Open(cvarName, columns)`, `Get(row, col)`, `ColOf(name)`, `Find(col, value)`, `PackRows()` | packed string tables |
