@@ -807,68 +807,81 @@ def strip():
 
 
 def index():
-    """The rail as a book's thumb index: the gilt fore-edge of its pages between the covers' edges, gilt corners
-    at the head and tail, and a leather tab cut into the pages for each destination; the open one's tab is
-    pulled out its full length and tooled in gold. The frame is the rail's width, so its page lines stand
-    as drawn; every row between its corners is one row."""
+    """The rail as the bar stood on end: a well of black leather between steel straps, each edged in gold, under
+    an iron cap at the head and tail; and a leather tab for each destination, rounded where it stands out. A
+    resting tab stops short of the rail's edge, the one under the pointer stands further out and lighter, and
+    the open one reaches the edge in oxblood, ruled in bright gold. Every stretched surface is smooth: the
+    frame's middle row runs down the whole rail and a tab's middle row down its height, so any grain would draw
+    as streaks."""
     global rng
     shared, rng = rng, np.random.default_rng(1415)
 
     R = RAIL
     w = round(R["tab_w"] * R["text"]) + R["left"] + R["right"]
     h = R["top"] + 1 + R["bottom"]
-    xx = np.arange(w, dtype=float)[None, :] * np.ones((h, 1))
 
-    # The pages: fine gilt lines, worn darker towards the covers; the covers' edges in black leather with a
-    # gold fillet.
-    lines = 0.78 + 0.22 * np.sin(xx * 2.1 + rng.random((1, w)) * 6) * (rng.random((1, w)) * 0.6 + 0.4)
-    worn = 0.55 + 0.45 * np.sin(np.clip((xx - R["left"]) / (w - R["left"] - R["right"]), 0, 1) * math.pi) ** 0.5
-    rgb = GOLD[None, None, :] * 0.62 * (lines * worn)[..., None]
-    cover = (xx < R["left"]) | (xx >= w - R["right"])
-    rgb = np.where(cover[..., None], LEATHER * 1.6, rgb)
-    fillet = (np.abs(xx - (R["left"] - 3)) < 0.8) | (np.abs(xx - (w - R["right"] + 2)) < 0.8)
-    rgb = np.where(fillet[..., None], GOLD * 0.85, rgb)
+    # One row of the frame, the strip's straps (strip) turned on end: steel to 9 from each side, gold at 10,
+    # then the well, shaded darker towards the straps.
+    xx = np.arange(w, dtype=float)[None, :] * np.ones((h, 1))
+    d = np.minimum(xx, w - 1 - xx)
+    hgt = np.sin(np.clip(d / 9, 0, 1) * math.pi) * 3.0 * (d < 9)
+    li, sp = light(hgt, 1.0, 0.4)
+    steel = SILVER[None, None, :] * 0.5 * li[..., None] + (sp * 40)[..., None]
+    gold = GOLD[None, None, :] * (0.95 + 0.25 * (np.abs(d - 10) < 0.6))[..., None]
+    well = LEATHER[None, None, :] * (0.75 + 0.5 * np.clip((d - 11) / 14, 0, 1))[..., None]
+    rgb = np.where((d < 9)[..., None], steel, np.where((d < 11)[..., None], gold, well))
     im = solid(rgb, np.full((h, w), 255.0))
 
-    # Gilt corner pieces over the head and tail.
+    # The caps: an iron plate across the head and tail with a tongue down the middle, gilt rivets at its ends.
     for top in (True, False):
-        m, d = canvas(w, R["top"])
-        d.polygon([(0, 0), (w * SS, 0), (w * SS, 7 * SS), ((w - 26) * SS, 7 * SS), ((w - 34) * SS, R["top"] * SS),
-                   (34 * SS, R["top"] * SS), (26 * SS, 7 * SS), (0, 7 * SS)], fill=255)
-        piece = metal(down(m, w, R["top"]), GOLD * 0.9, 1.5, 1.0, 0.06, 70)
+        m, dr = canvas(w, R["top"])
+        dr.polygon([(0, 0), (w * SS, 0), (w * SS, 9 * SS), ((w - 30) * SS, 9 * SS), ((w - 40) * SS, 20 * SS),
+                    (40 * SS, 20 * SS), (30 * SS, 9 * SS), (0, 9 * SS)], fill=255)
+        pl = np.asarray(down(m, w, R["top"])).astype(float)
+        cap_h = blur(pl, 1.6) / 255 * 3.5 + noise(R["top"], w, 4, 3) * 0.25
+        li, sp = light(cap_h, 1.0, 0.36)
+        tarnish = np.clip(0.66 + noise(R["top"], w, 22, 3) * 0.3, 0.35, 1.1)
+        piece = shadow(solid(SILVER[None, None, :] * (li * tarnish * 0.55)[..., None] + (sp * 46)[..., None], pl),
+                       (2, 2), 2.5)
+        studs, s = canvas(w, R["top"])
+        for x in (16, w - 16, w / 2 - 22, w / 2 + 22):
+            disc(s, x, 4.6 if x in (16, w - 16) else 14.2, 2.6)
+        piece.alpha_composite(metal(down(studs, w, R["top"]), GOLD * 1.05, 1.0, 1.2, 0.05, 80))
         if not top:
             piece = piece.transpose(Image.FLIP_TOP_BOTTOM)
         im.alpha_composite(piece, (0, 0 if top else h - R["bottom"]))
 
     ins = (R["left"], R["top"], R["right"], R["bottom"])
     px = np.asarray(im).astype(int)
-    assert abs(px[R["top"]:h - R["bottom"]] - px[R["top"]:R["top"] + 1]).max() <= 2, "the pages vary down the frame"
+    assert abs(px[R["top"]:h - R["bottom"]] - px[R["top"]:R["top"] + 1]).max() <= 2, "the frame varies down the rail"
     save(im, "index9")
     print("   navArt=graphics/grimoire/index9.png,%d,%d,%d,%d" % ins)
 
-    # The tabs: dark leather with a gold rule, rounded at the end that stands out of the pages; a resting
-    # tab stops short of the rail's edge, and the open one reaches it, oxblood and tooled.
+    # The tabs: smooth leather, lit from the upper left and a shade darker at the foot, with a gold rule inside
+    # the edge. Resting: black and dim; under the pointer: lifted and lighter; open: oxblood, full reach.
     tw, th = round(R["tab_w"] * R["text"]), R["row"]
-    for name, on in (("tab9", False), ("tab9_on", True)):
-        reach = tw - (2 if on else 22)
-        m, d = canvas(tw, th)
-        d.rounded_rectangle([0, 6 * SS, reach * SS, (th - 6) * SS], radius=(th - 12) * SS // 2, fill=255)
-        d.rectangle([0, 6 * SS, 40 * SS, (th - 6) * SS], fill=255)
+    yy = np.arange(th, dtype=float)[:, None] * np.ones((1, tw))
+    foot = 1.12 - 0.26 * np.clip((yy - 6) / (th - 12), 0, 1)
+    looks = (("tab9", "railCellArt", 22, np.array([34, 27, 24.0]), 0.55),
+             ("tab9_hot", "railCellHotArt", 12, np.array([58, 44, 36.0]), 0.9),
+             ("tab9_on", "railCellOnArt", 2, np.array([104, 24, 17.0]), 1.1))
+    for name, role, short, hide, gilt in looks:
+        reach = tw - short
+        m, dr = canvas(tw, th)
+        dr.rounded_rectangle([0, 6 * SS, reach * SS, (th - 6) * SS], radius=(th - 12) * SS // 2, fill=255)
+        dr.rectangle([0, 6 * SS, 40 * SS, (th - 6) * SS], fill=255)
         mask = np.asarray(down(m, tw, th)).astype(float)
-        grain = np.repeat(pebble(th, 8, 3.5)[:, 3:4], tw, axis=1)
-        hgt = blur(mask, 2.0) / 255 * 4 + grain * 0.5
-        li, sp = light(hgt, 1.0, 0.45)
-        hide = (np.array([96, 22, 16.0]) if on else np.array([52, 34, 26.0]))
-        rgb = hide[None, None, :] * li[..., None] * (0.9 + grain * 0.2)[..., None] + (sp * 40)[..., None]
+        li, sp = light(blur(mask, 2.4) / 255 * 4, 1.0, 0.5)
+        rgb = hide[None, None, :] * (li * foot)[..., None] + (sp * 34)[..., None]
         rule = outline_of(mask, 4) - outline_of(mask, 2.5)
-        rgb = rgb * (1 - rule[..., None]) + GOLD * (1.05 if on else 0.6) * rule[..., None]
+        rgb = rgb * (1 - rule[..., None]) + GOLD * gilt * rule[..., None]
         tab = shadow(solid(rgb, mask), (2, 2), 2.5, 0.7)
         ins = (46, th // 2, 76, th - th // 2)
         px = np.asarray(tab).astype(int)
         mid = px[:, ins[0]:tw - ins[2]]
         assert abs(mid - mid[:, :1]).max() <= 2, "a tab varies along its length"
         save(tab, name)
-        print("   %s=graphics/grimoire/%s.png,%d,%d,%d,%d" % (("railCellOnArt" if on else "railCellArt", name) + ins))
+        print("   %s=graphics/grimoire/%s.png,%d,%d,%d,%d" % ((role, name) + ins))
 
     rng = shared
 

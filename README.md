@@ -36,8 +36,8 @@ Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Hereti
 | Setting | Place |
 |---|---|
 | Theme | Settings, The PDA, Theme |
-| Each theme's rail, bar or wheel | Settings, The PDA, Navigation |
-| The bar, at the top or bottom | Settings, The PDA, Bar Position |
+| Each theme's rail, bar or wheel | UI, Navigation; or Settings, The PDA, Navigation |
+| The bar, at the top or bottom | UI, Bar Position; or Settings, The PDA, Bar Position |
 | Map style | MAP, STYLE |
 
 DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game closes.

@@ -106,16 +106,19 @@ def charnel():
         save(im, "charnel", name)
         report("charnel", "barCellOnArt" if on else "barCellArt", name, ins)
 
-    # Vertebrae: bone, seen from the front, a hole for the cord over the body; the open one soaked and lit.
+    # Vertebrae: bone seen down the spine, a transverse process to each side and the spinous one below, the
+    # canal open and dark in the middle where the icon sits (PDA_Bar seats it at 1/SEAT_K of the seat, 45 of 72
+    # here); the open one soaked and lit, its canal full of blood.
     s = 72
-    pts = [(4, 30), (20, 24), (26, 16), (46, 16), (52, 24), (68, 30), (52, 36), (50, 50), (40, 58), (36, 68),
-           (32, 58), (22, 50), (20, 36)]
+    pts = [(1, 36), (9, 30), (15, 14), (27, 8), (45, 8), (57, 14), (63, 30), (71, 36), (63, 42), (57, 58),
+           (44, 64), (36, 71), (28, 64), (15, 58), (9, 42)]
     bone = shape((s, s), pts)
     yy, xx = np.mgrid[0:s, 0:s].astype(float)
-    body = np.clip(1 - np.hypot((xx - 36) / 15, (yy - 40) / 12), 0, 1)
-    hole = np.clip((1 - np.hypot((xx - 36) / 7, (yy - 25) / 5)) * 3, 0, 1)
+    d = np.hypot((xx - 36) / 23, (yy - 36) / 21)
+    canal = np.clip((1 - d) * 12, 0, 1)
+    lip = np.clip(1 - np.abs(d - 1.02) * 14, 0, 1)
     for name, on in (("vertebra", False), ("vertebra_on", True)):
-        hgt = blur(bone * 255, 3) / 255 * 5 + body * 4 - hole * 4 + noise(s, s, 5) * 0.6
+        hgt = blur(bone * 255, 3) / 255 * 5 - canal * 5 + noise(s, s, 5) * 0.6
         li, sp = light(hgt, 1.0, 0.35)
         grime = np.clip(noise(s, s, 8) * 1.4 + 0.3, 0, 1)
         base = FAT * 0.95 * (1 - grime[..., None] * 0.5) + RUST * 0.4 * grime[..., None]
@@ -123,7 +126,9 @@ def charnel():
             soak = np.clip(noise(s, s, 6) * 1.5 + 0.6, 0, 1)
             base = base * (1 - soak[..., None]) + GORE * 2.0 * soak[..., None]
         rgb = base * li[..., None] + (sp * (170 if on else 60))[..., None]
-        rgb = rgb * (1 - hole[..., None] * 0.92)
+        hollow = GORE * (0.55 if on else 0.12) + np.array([6, 4, 4.0])
+        rgb = rgb * (1 - canal[..., None]) + hollow * canal[..., None]
+        rgb = rgb * (1 - lip[..., None] * 0.45)
         im = drop(solid(rgb, bone * 255), (1, 2), 2)
         save(glow(im, 5, 0.7) if on else im, "charnel", name)
 

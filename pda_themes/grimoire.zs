@@ -58,21 +58,23 @@ class PDAThemes_Grimoire : Service
 			.. "|emblemAlpha=0.10|emblemFrac=0.8|emblemBiasX=0.5|emblemSpin=1.5";
 	}
 
-	// The rail: a thumb index, a leather tab cut into the gilt pages for each destination, the open one's
-	// pulled out (tools/make_grimoire.py, index).
+	// The rail: the bar's steel, gold and black leather stood on end, a leather tab for each destination; the
+	// one under the pointer stands further out, the open one all the way (tools/make_grimoire.py, index).
 	private clearscope static String Rail()
 	{
 		return "|railText=1.3"
 			.. "|navArt=graphics/grimoire/index9.png,14,24,10,24"
 			.. "|railCellArt=graphics/grimoire/tab9.png,46,39,76,40"
+			.. "|railCellHotArt=graphics/grimoire/tab9_hot.png,46,39,76,40"
 			.. "|railCellOnArt=graphics/grimoire/tab9_on.png,46,39,76,40";
 	}
 
 	// The bar: a strip of leather between iron straps, iron scrollwork and a gem at each end; each destination
-	// in a socket, the open one's lit (tools/make_grimoire.py, strip).
+	// in a socket, the open one's lit (tools/make_grimoire.py, strip). At the foot, where Heretic's and Hexen's
+	// inventory bar stands.
 	private clearscope static String Bar()
 	{
-		return "|barText=1.15"
+		return "|barEdge=bottom|barText=1.15"
 			.. "|barStripArt=graphics/grimoire/strip9.png,112,13,112,13"
 			.. "|barSeatArt=graphics/grimoire/socket.png"
 			.. "|barSeatOnArt=graphics/grimoire/socket_on.png";

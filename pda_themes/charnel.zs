@@ -59,7 +59,9 @@ class PDAThemes_Charnel : Service
 
 	private clearscope static String List()
 	{
-		return "|nav=list|iconSuffix=_r"
+		// The 1-bit icons in the menu's red on the wheel's steel bolts and in the bar's dark spinal canals, and
+		// bone on the blood-soaked open seat.
+		return "|nav=list|iconSuffix=_r|iconInk=d81810|iconInkOn=ece8e0"
 			.. "|rowArt=graphics/charnel/row9.png,90,10,130,10"
 			.. "|cursorArt=graphics/charnel/skull1.png|cursorArt2=graphics/charnel/skull2.png";
 	}

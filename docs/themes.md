@@ -59,7 +59,7 @@ Put one class in a file for each theme. A theme needs its own `skin.name`, since
 | | `PDA_Skin.Plain()` | `"plain"`: plain grays, the base of every theme here, which no player chooses |
 | `UAC STATION` | `PDA_Skin.Station()` | `"station"` |
 
-An empty `pda_skin`, or one naming no loaded theme, wears DOOM 1993, the PDA's default theme, in the engine's own fonts.
+An empty `pda_skin`, or one naming a theme no loaded mod offers, wears DOOM 1993, the PDA's default theme, in the engine's own fonts: NewSmallFont, and the IWAD's big font (`OriginalBigFont`), which a game's own fonts never replace. The name stays in `pda_skin`, so the theme comes back when its mod loads again.
 
 ## Resolution order
 
@@ -72,7 +72,7 @@ An empty `pda_skin`, or one naming no loaded theme, wears DOOM 1993, the PDA's d
 
 | Call | Answer |
 |---|---|
-| `GetStringUI("skin.name")` | display name, 24 characters or fewer, other than `PLAIN` and `UAC STATION`; `""` opts out |
+| `GetStringUI("skin.name")` | display name, 24 characters or fewer, other than `UAC STATION`; `""` opts out |
 | `GetStringUI("skin.for")` | the game it is made for, shown after its name: `"Hexen"` reads `GRIMOIRE (Hexen)`; `""` shows none |
 | `GetStringUI("skin.base")` | base skin; an unknown value uses Default |
 | `GetStringUI("skin.roles")` | `"role=value\|role=value"` |
@@ -110,7 +110,7 @@ Unset roles keep the base skin's value. Later roles win. The player selects the 
 | panel shape | `panelFill` (0 = outline), `panelScan` (scanlines over it; 0 is none), `cornerCut`, `edgeGround` |
 | frame | `frameRules` (0 removes the side rules, corner brackets and the rules around the content) |
 | controls | `controlForm`: the shape of switches, chips, slider handles, radio marks, segments and key caps where no `chipArt` dresses them. `flat`, square, the default; `cut`, chamfered as `cornerCut` cuts panels; `pixel`, every corner notched by a pixel step; `bevel`, lit from above in their edge color and shaded below in `well`, a chosen chip pressed in. The state of a switch shows in its knob's side and fill, in every form |
-| navigation | Give the theme a rail, a bar and a wheel: the player's Settings, The PDA, Navigation shows one (Rail, Bar, Wheel), or the one `nav` names (Theme's Own); Bar Position puts the bar along the top or the bottom. `nav` (`rail`, `list`, `bar` or `wheel`; `list` is a rail of names, a line each, like a game's menu, as wide as its widest name) is the form shown by default; `rail` (`rail` or `list`, following `nav` when it is `list`) is the rail's form, `railEdge` and `wheelEdge` (`left` or `right`, the left when unset) the rail's and wheel's sides; `wheelShows` (the most destinations on the wheel at once; 0 is all), `railIconsOnly`, `iconSuffix`, `listIcons` (1: a list puts each destination's icon in a frame before its name, in the cursor's place), `railText` (a list's and a side rail's names over their size; unset follows `wheelText`); for the bar, `barIcons` and `barNames` (1 or 0: icons over names, icons alone, or names alone, which set in `headFace` like a menu bar when they fit), `barText` (its names' size, and the resting ones lifted to gray). Bar cells are as wide as each other while every name fits; else each as wide as its name |
+| navigation | Give the theme a rail, a bar and a wheel: the player's Settings, The PDA, Navigation shows one (Rail, Bar, Wheel), or the one `nav` names (Auto); Bar Position puts the bar along the top or the bottom, or on Auto at `barEdge`. `nav` (`rail`, `list`, `bar` or `wheel`; `list` is a rail of names, a line each, like a game's menu, as wide as its widest name) is the form shown by default; `rail` (`rail` or `list`, following `nav` when it is `list`) is the rail's form, `railEdge` and `wheelEdge` (`left` or `right`, the left when unset) the rail's and wheel's sides, `barEdge` (`top` or `bottom`, the top when unset) the bar's edge; `iconInk` and `iconInkOn` (colors: the rail's, bar's and wheel's icons drawn as stencils in `iconInk`, the open destination's in `iconInkOn`, for icons that vanish on the theme's seats); `wheelShows` (the most destinations on the wheel at once; 0 is all), `railIconsOnly`, `iconSuffix`, `listIcons` (1: a list puts each destination's icon in a frame before its name, in the cursor's place), `railText` (a list's and a side rail's names over their size; unset follows `wheelText`); for the bar, `barIcons` and `barNames` (1 or 0: icons over names, icons alone, or names alone, which set in `headFace` like a menu bar when they fit), `barText` (its names' size, and the resting ones lifted to gray). Bar cells are as wide as each other while every name fits; else each as wide as its name |
 | type | `face`, `headFace`: FONTDEFS names ([Typeface](#typeface)); `textScale`, the size of all text, and `wheelText`, the navigation's names over that (0.75 to 2); `whiteText`, `grayText`, `dimText`, `goldText`, TEXTCOLO names for the white, gray, dark gray and gold that text is written in; `restText`, one for the navigation's names but the open one, in `headFace`; `typeOn`, headings type themselves out; `textPixel`, font units to one pixel of a face drawn in pixels; `textHalf`, such a face also stands at half steps (2.5 screen pixels to one of its own), for a size between two whole steps; `headLeast`, the raw scale under which headings are set in `face`, for a `headFace` that cannot be read small (column headings are 0.26, page titles 0.41); `smallCaps`, headings and the navigation as "New Game", for a `headFace` that is hard to read in capitals; `ringScale` |
 | sound | `cue`: the SNDINFO name played on a destination change |
 | wireframe | `wireAlpha` (0 is off), `wire`: the explored map, turning behind the page |
@@ -118,7 +118,7 @@ Unset roles keep the base skin's value. Later roles win. The player selects the 
 | decode | `decode`: between destinations, figures clear off the page in `seek`, and its text turns from figures into letters |
 | emblem | `emblemAlpha`, `emblemFrac`, `emblemBiasX`, `emblemSpin` (degrees a second) |
 
-`nav` is the skin's preference. The player's Settings, The PDA, Navigation overrides it. Wheel art is drawn for the left edge and mirrored for the right. With `wheelShows`, the mouse wheel turns the wheel while the pointer is on it.
+`nav` is the skin's preference. The player's Settings, The PDA, Navigation overrides it, Rail And Wheel Position overrides `railEdge` and `wheelEdge`, and Bar Position `barEdge`. Rail and wheel art are drawn for the left edge and mirrored for the right: a rail's frame, cells and row art, and its rows' icons and names, a list's names and cursor too. With `wheelShows`, the mouse wheel turns the wheel while the pointer is on it.
 
 With more destinations than fit: a list shows as many as fit, with a chevron above and below; the bar first closes up its names and shrinks them a little, then shows as many as fit between two arrows; both keep the open destination in view, and the mouse wheel scrolls them round from the end to the start. A side rail draws its rows closer together, and its cell art with them.
 
@@ -146,7 +146,7 @@ An art role takes a full image path inside your pk3. An image that does not reso
 | `chipArt`, `chipOnArt` | nine-slice for a chip, a key cap and a switch's track, and for the chosen chip and a switch's knob. The knob is `chipOnArt` at the track's height, flush to the end it stands at and dimmed when off, so a slanted or framed end lies on the track's. A key cap's label clears the art's wider end inset. Drawn at a chip's height, 34 design pixels; a theme with button art can name the same images |
 | `rowArt` | nine-slice under the open name of a list. Without `cursorArt` it alone marks the open name: the list draws no chevron and its names start nearer the edge |
 | `navArt` | nine-slice behind the whole list, or framing a side rail: its rows stand centered on the edge between its top and bottom bands, inside its side bands, and the rail is as wide as its rows and those bands |
-| `railCellArt`, `railCellOnArt` | nine-slice for each row of a side rail, and for the open one's; half of the open one shows under the pointer |
+| `railCellArt`, `railCellOnArt`, `railCellHotArt` | nine-slice for each row of a side rail, for the open one's, and for the one under the pointer; without `railCellHotArt`, half of the open one shows under the pointer |
 | `barStripArt` | nine-slice along the whole bar, drawn for the top edge and mirrored at the bottom. Its top and bottom bands are the room the bar keeps clear of its icons and names, so keep them thin; its destinations stand between its left and right bands. Drawn at the bar's height, its ends keep their pictures |
 | `barCellArt`, `barCellOnArt` | nine-slice for each destination of the bar, the bar's height, and for the open one's; mirrored at the bottom with the bar, whose icons then stand nearest the screen's edge, so a picture lined up with the icons stays lined up |
 | `iconRingArt` | behind each icon of the bar, half as large again as the icon; full when open, faint at rest |
@@ -241,7 +241,8 @@ A theme takes one. The order they win in: `decode`, `bleedArt`, `meltArt`, `rotA
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| the theme is not listed | the Service is not loaded, or the name is over 24 characters or is `PLAIN` or `UAC STATION` | `pda_dev 1` prints the reason |
+| the theme is not listed | the Service is not loaded, or the name is over 24 characters or is `UAC STATION` | `pda_dev 1` prints the reason |
+| the device wears DOOM 1993, not the theme chosen | `pda_skin` names a theme no loaded mod offers: its mod is not loaded, or the name is spelled differently | `pda_dev 1` prints the name it looked for |
 | a role does nothing | it is misspelled, or a later role replaces it: `emblem` resets `emblemAlpha`, `emblemFrac` and `emblemBiasX` | `pda_dev 1`; set them after `emblem` |
 | an image is missing | a bare lump name, or no extension | the full path inside the pk3 |
 | text is dark in every color | a flat white face without luminosity | `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS |
