@@ -1,12 +1,11 @@
-"""Generate the wheels of Charnel, Castle and Codec (the PDA's wheel art slots) into graphics/<theme>/.
+"""Generate the wheels of Charnel and Codec (the PDA's wheel art slots) into graphics/<theme>/.
 
 Run: python tools/make_wheels.py [theme...]     (default: every theme)
 Needs numpy and Pillow, and VT323 in FONTS (tools/fetch_fonts.py).
 
-| Theme   | Edge  | The wheel                                                                        |
-| charnel | right | a flesh gear: rusted plate, a ring of meat, saw teeth that turn, bolt seats, a meat hook |
-| castle  | right | a war table: blue stone, an iron band with rivets that turn, shield seats, a sword |
-| codec   | left  | a radio tuner: navy field, an LCD strip, a frequency scale by the hub that turns, a needle |
+| Theme   | The wheel                                                                                |
+| charnel | a flesh gear: rusted plate, a ring of meat, saw teeth that turn, bolt seats, a meat hook  |
+| codec   | a radio tuner: navy field, an LCD strip, a frequency scale by the hub that turns, a needle |
 
 One pixel is a design unit. The wheel's geometry is the PDA's (make_grimoire.py, WHEEL): still art starts at
 the screen's edge with the center off it; turning art centers on the center. Each theme draws from a
@@ -184,69 +183,6 @@ RED = np.array([170, 22, 18.0])
 YELLOW = np.array([249, 233, 0.0])
 
 
-def castle():
-    seed(3102)
-    r, th = polar(W, H, CX, H / 2)
-    lit = np.clip(1 - np.abs(th) / 60, 0, 1) ** 1.4
-
-    # Blue stone laid in courses round the center, each course's joints staggered; dark enough to read on.
-    course = np.floor((r - HUB) / 66)
-    joint = spokes(th, r, 7.5, 1.4, course * 3.75) + line(r, HUB, 2) + sum(line(r, HUB + 66 * k, 2.2) for k in range(1, 5))
-    block = np.floor((th + course * 3.75 + 3.75) / 7.5) + course * 31
-    tone = 0.75 + 0.3 * ((np.sin(block * 12.9898) * 43758.5) % 1)
-    hgt = noise(H, W, 20, 4) * 3 + np.clip(joint, 0, 1) * -3
-    li, sp = light(hgt, 0.7, 0.4)
-    stone = BLUE * (tone * li * (0.42 + 0.25 * lit))[..., None]
-    rgb = np.where((np.clip(joint, 0, 1) > 0.5)[..., None], MORTAR, stone)
-
-    # An iron band for the seats, and the rim.
-    hgt = np.sin(np.clip((r - TROUGH[0]) / (RIM - TROUGH[0]), 0, 1) * math.pi) * 5 + noise(H, W, 5, 2) * 0.4
-    li, sp = light(hgt, 1.0, 0.35)
-    k = band(r, TROUGH[0], RIM)[..., None]
-    rgb = rgb * (1 - k) + (IRON * 0.8 * li[..., None] + (sp * 70)[..., None]) * k
-    save(drop(solid(ends(rgb, th), still_alpha(r))), "castle", "wheel")
-
-    # What turns: square rivets on the band, either side of the seats.
-    n = RIM * 2
-    r, th = polar(n, n, n / 2, n / 2)
-    a = np.zeros_like(r)
-    for at in (TROUGH[0] + 7, TROUGH[1] + 7):
-        tang = np.abs((th + 3.75) % 7.5 - 3.75) * math.pi / 180 * r
-        a = np.maximum(a, (tang < 3.2) * (np.abs(r - at) < 3.2))
-    hgt = blur(a * 255, 1.2) / 255 * 3
-    li, sp = light(hgt, 1.0, 0.35)
-    save(solid(IRON * 1.2 * li[..., None] + (sp * 90)[..., None], a * 255), "castle", "wheel_rim")
-
-    # Seats: a red shield in iron, and the open one edged in yellow.
-    w, h = 56, 64
-    pts = [(6, 6), (50, 6), (50, 30)] + [(28 + 22 * math.cos(math.radians(a)), 30 + 28 * math.sin(math.radians(a)))
-                                           for a in range(0, 181, 15)] + [(6, 30)]
-    sh = shape((w, h), pts)
-    for name, on in (("wheel_seat", False), ("wheel_seat_on", True)):
-        edge = outline(sh, 3)
-        hgt = blur(sh * 255, 2) / 255 * 3 + edge * 2
-        li, sp = light(hgt, 1.0, 0.4)
-        field = RED * (1.25 if on else 0.8)
-        rgb = field * li[..., None] * (1 - edge[..., None]) + (YELLOW if on else IRON * 1.1) * li[..., None] * edge[..., None]
-        rgb = rgb + (sp * 80)[..., None]
-        im = drop(solid(rgb, sh * 255), (1, 2), 2)
-        save(glow(im, 4, 0.5) if on else im, "castle", name)
-
-    # The pointer: a sword, its point at the open destination.
-    w, h = 124, 40
-    blade = shape((w, h), [(36, 17), (112, 17), (122, 20), (112, 23), (36, 23)])
-    guard = shape((w, h), [(28, 6), (36, 6), (36, 34), (28, 34)])
-    grip = shape((w, h), [(8, 16), (28, 16), (28, 24), (8, 24)])
-    pommel = shape((w, h), [(2, 14), (8, 14), (8, 26), (2, 26)])
-    m = np.clip(blade + guard + grip + pommel, 0, 1)
-    hgt = blur(m * 255, 1.5) / 255 * 3
-    li, sp = light(hgt, 1.0, 0.4)
-    rgb = np.where((grip > 0.5)[..., None], RED * 0.7, IRON * 1.6) * li[..., None] + (sp * 120)[..., None]
-    save(drop(solid(rgb, m * 255)), "castle", "wheel_pointer")
-
-
-# Codec: a radio tuner.
-
 NAVY = np.array([24, 22, 44.0])
 LCD = np.array([6, 16, 9.0])
 GREEN = np.array([84, 224, 104.0])
@@ -311,7 +247,7 @@ def codec():
     save(glow(solid(rgb, m * 255), 3, 0.9), "codec", "wheel_pointer")
 
 
-THEMES = {"charnel": charnel, "castle": castle, "codec": codec}
+THEMES = {"charnel": charnel, "codec": codec}
 
 if __name__ == "__main__":
     for t in sys.argv[1:] or list(THEMES):

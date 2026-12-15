@@ -22,7 +22,8 @@ The device the player opens is `CSH_ResultsPage`. Its discovery keeps subclasses
 | `bool LandsWhenDead()` | false | true: the device opens here while the player is dead |
 | `bool IsTitleExit()` | false | true: at the title the footer names this tab and focuses it |
 | `PDA_Skin Sk()` | page skin | palette for this tab |
-| `bool Bare()` | false | true hides the ground, rail, header and footer and gives the tab the whole screen; meanwhile the page sets the cvar `pda_watching`, which a mod whose overlays hide under a menu can read by name to draw them |
+| `bool Bare()` | false | true hides the ground, rail, header and footer and gives the tab the whole screen; meanwhile the page sets the cvar `pda_watching`, which a mod whose overlays hide under a menu can read by name to draw them. The device never reopens on a bare tab; give it a way back to the device, such as a plate that steps `PDA_Input.viewSeq` |
+| `double BareUnit(double W, double H, double u)` | `u` | A bare tab's unit: the page sizes text, picks faces and passes `u` to `Draw` by it. Return more than the device's `u` for a panel that should keep its proportions on a narrow screen |
 
 Do not make a destination class abstract; discovery instantiates every candidate.
 

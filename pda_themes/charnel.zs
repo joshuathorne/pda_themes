@@ -61,13 +61,13 @@ class PDAThemes_Charnel : Service
 	{
 		// The 1-bit icons in the menu's red on the wheel's steel bolts and in the bar's dark spinal canals, and
 		// bone on the blood-soaked open seat.
-		return "|nav=list|iconSuffix=_r|iconInk=d81810|iconInkOn=ece8e0"
+		return "|nav=menu|iconSuffix=_r|iconInk=d81810|iconInkOn=ece8e0"
 			.. "|rowArt=graphics/charnel/row9.png,90,10,130,10"
 			.. "|cursorArt=graphics/charnel/skull1.png|cursorArt2=graphics/charnel/skull2.png";
 	}
 
-	// The bar: a spine, a vertebra for each destination on a cord of sinew in a rusted iron strip, the open one
-	// soaked (tools/make_bars.py, charnel).
+	// Along the top or bottom: a spine, a vertebra for each destination on a cord of sinew in a rusted iron strip,
+	// the open one soaked (tools/make_bars.py, charnel).
 	private clearscope static String Bar()
 	{
 		return "|barText=1.15|barStripArt=graphics/charnel/strip9.png,64,9,64,9"
@@ -75,10 +75,10 @@ class PDAThemes_Charnel : Service
 			.. "|barSeatArt=graphics/charnel/vertebra.png|barSeatOnArt=graphics/charnel/vertebra_on.png";
 	}
 
-	// The wheel, on the right: a flesh gear: a ring of meat in rusted plate, saw teeth that turn, bolt seats, a meat hook (tools/make_wheels.py).
+	// The wheel: a flesh gear: a ring of meat in rusted plate, saw teeth that turn, bolt seats, a meat hook (tools/make_wheels.py).
 	private clearscope static String Wheel()
 	{
-		return "|wheelEdge=right|wheelShows=9|wheelArt=graphics/charnel/wheel.png|wheelRimArt=graphics/charnel/wheel_rim.png"
+		return "|wheelShows=9|wheelArt=graphics/charnel/wheel.png|wheelRimArt=graphics/charnel/wheel_rim.png"
 			.. "|seatArt=graphics/charnel/wheel_seat.png|seatOnArt=graphics/charnel/wheel_seat_on.png"
 			.. "|pointerArt=graphics/charnel/wheel_pointer.png";
 	}

@@ -9,7 +9,7 @@ class PDAThemes_Castle : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "Wolfenstein";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colors() .. Type() .. Page() .. List() .. Bar() .. Wheel();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. List() .. Bar();
 		if(request == "skin.map")   return Map();
 
 		return "";
@@ -38,7 +38,7 @@ class PDAThemes_Castle : Service
 
 	private clearscope static String Type()
 	{
-		return "|face=CASTEXT|headFace=CASHEAD|textScale=0.9|wheelText=1.4|textPixel=3|smallCaps=1"
+		return "|face=CASTEXT|headFace=CASHEAD|textScale=0.9|railText=1.4|textPixel=3|smallCaps=1"
 			.. "|whiteText=CastleChalk|grayText=CastleStone|dimText=CastleSlate|goldText=CastleGold";
 	}
 
@@ -57,26 +57,18 @@ class PDAThemes_Castle : Service
 
 	private clearscope static String List()
 	{
-		return "|nav=list|listIcons=1"
+		return "|nav=menu|listIcons=1"
 			.. "|navArt=graphics/castle/nav9.png,14,14,14,14"
 			.. "|iconFrameArt=graphics/castle/icon9.png,6,6,6,6"
 			.. "|rowArt=graphics/castle/row9.png,6,6,6,6";
 	}
 
-	// The bar: red banners hung from a lintel of blue stone, the open one let down its full length
+	// Along the top or bottom: red banners hung from a lintel of blue stone, the open one let down its full length
 	// (tools/make_bars.py, castle).
 	private clearscope static String Bar()
 	{
 		return "|barText=1.0|barStripArt=graphics/castle/lintel9.png,40,10,40,10"
 			.. "|barCellArt=graphics/castle/banner9.png,14,35,14,36|barCellOnArt=graphics/castle/banner9_on.png,14,35,14,36";
-	}
-
-	// The wheel, on the right: a war table: blue stone, an iron band with rivets that turn, shield seats, a sword (tools/make_wheels.py).
-	private clearscope static String Wheel()
-	{
-		return "|wheelEdge=right|wheelShows=7|wheelArt=graphics/castle/wheel.png|wheelRimArt=graphics/castle/wheel_rim.png"
-			.. "|seatArt=graphics/castle/wheel_seat.png|seatOnArt=graphics/castle/wheel_seat_on.png"
-			.. "|pointerArt=graphics/castle/wheel_pointer.png";
 	}
 
 	private clearscope static String Map()

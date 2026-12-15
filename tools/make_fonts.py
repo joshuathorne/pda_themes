@@ -16,6 +16,8 @@ Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). A
 | CASTEXT, CASHEAD | BLOCK (blockface.py) | Castle: a pixel face drawn here after Wolfenstein's menus, flat; white text, yellow headings |
 | CODTEXT  | VT323                 | Codec's text: Siren's codec green, in pixels    |
 | CODHEAD  | VT323 at twice its grid, a pixel heavier | Codec's headings: the orange of its speaker names |
+| PRATEXT  | Saira Medium, semi-expanded | PRAETOR's text                                |
+| PRAHEAD  | Michroma              | PRAETOR's headings: wide, square capitals, white to steel |
 
 Capitals alone are unreadable in blackletter, so a heading's A-Z are small letters, as in the
 games' own FONTB. The text is 65 units tall, as the PDA's layouts expect
@@ -60,9 +62,11 @@ def load(path, weight=None, size=None):
         axes = f.get_variation_axes()
         def named(a):
             return a["name"] if isinstance(a["name"], bytes) else a["name"].encode()
-        # Weight as asked; a width axis at its default, so a face keeps its normal proportions.
-        f.set_variation_by_axes([weight if b"eight" in named(a) else
-                                 a["default"] if b"idth" in named(a) else a["minimum"] + 6
+        # Weight as asked, and the width when `weight` is (weight, width); else the width axis at its default,
+        # so a face keeps its normal proportions.
+        wght, wdth = weight if isinstance(weight, tuple) else (weight, None)
+        f.set_variation_by_axes([wght if b"eight" in named(a) else
+                                 (wdth or a["default"]) if b"idth" in named(a) else a["minimum"] + 6
                                  for a in axes])
     return f
 
@@ -332,6 +336,15 @@ def text_glyph(m):
     return solid(np.repeat(np.broadcast_to(lum, a.shape)[..., None], 3, 2), a)
 
 
+def steel_glyph(m):
+    """White at the head to steel at the foot, a little cool, as headings stand at rest."""
+    a = np.asarray(m).astype(float)
+    y = np.linspace(0, 1, a.shape[0])[:, None]
+    lum = 248 - 70 * np.clip((y - 0.30) / 0.70, 0, 1) ** 1.2
+    rgb = np.broadcast_to(lum, a.shape)[..., None] * np.array([0.95, 0.98, 1.0])
+    return solid(rgb, a)
+
+
 def heavier(m):
     """The letter with its thin strokes thickened."""
     return m.resize((m.width * 3, m.height * 3), Image.BICUBIC).filter(ImageFilter.MaxFilter(3)).resize(
@@ -377,6 +390,8 @@ FACES = [
     ("CASHEAD", "XCH", None, None, "block", flat((249, 233, 0)), EDGE * 2, 3),
     ("CODTEXT", "XST", "VT323-Regular.ttf", None, "pixel", flat((236, 236, 236)), EDGE * 2, (20, 3, 0)),
     ("CODHEAD", "XSH", "VT323-Regular.ttf", None, "pixel", flat((232, 150, 52)), EDGE * 2, (40, 2, 1)),
+    ("PRATEXT", "PRT", "Saira.ttf", (500, 112), dash, text_glyph, 2, TALL),
+    ("PRAHEAD", "PRH", "Michroma-Regular.ttf", None, dash, steel_glyph, 2, TALL),
 ]
 
 # Glyph sets reshaped before they are painted.

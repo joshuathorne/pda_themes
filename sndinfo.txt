@@ -5,9 +5,11 @@ pda_themes/splash "sounds/pda_themes/splash.wav"
 pda_themes/rot "sounds/pda_themes/rot.wav"
 pda_themes/pour "sounds/pda_themes/pour.wav"
 pda_themes/signal "sounds/pda_themes/signal.wav"
+pda_themes/burn "sounds/pda_themes/burn.wav"
 $limit pda_themes/page 1
 $limit pda_themes/bell 1
 $limit pda_themes/splash 1
 $limit pda_themes/rot 1
 $limit pda_themes/pour 1
 $limit pda_themes/signal 1
+$limit pda_themes/burn 1

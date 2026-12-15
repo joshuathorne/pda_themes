@@ -10,7 +10,7 @@ class PDAThemes_Codec : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "Siren";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Bar() .. Rail() .. Wheel();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Rail() .. List() .. Wheel();
 		if(request == "skin.map")   return Map();
 
 		return "";
@@ -55,26 +55,26 @@ class PDAThemes_Codec : Service
 			.. "|decode=1|cue=pda_themes/signal";
 	}
 
-	// Its own: the bar, each destination in a portrait's glowing ring.
-	private clearscope static String Bar()
+	// Its own: a rail along the top, each destination in a portrait's glowing ring.
+	private clearscope static String Rail()
 	{
-		return "|nav=bar|iconSuffix=_r|barText=1.3"
+		return "|nav=rail|railEdge=top|iconSuffix=_r|barText=1.3"
 			.. "|iconRingArt=graphics/codec/ring.png";
 	}
 
-	// The rail, down the right: a radio's channel list on an LCD panel, the open channel lit, a cursor blinking
+	// The menu, down the right: a radio's channel list on an LCD panel, the open channel lit, a cursor blinking
 	// at it (tools/make_bars.py, codec).
-	private clearscope static String Rail()
+	private clearscope static String List()
 	{
-		return "|rail=list|railEdge=right|navArt=graphics/codec/lcd9.png,16,16,16,16"
+		return "|menuEdge=right|navArt=graphics/codec/lcd9.png,16,16,16,16"
 			.. "|rowArt=graphics/codec/lcdrow9.png,6,3,3,3"
 			.. "|cursorArt=graphics/codec/lcdcursor0.png|cursorArt2=graphics/codec/lcdcursor1.png";
 	}
 
-	// The wheel, on the left: a radio tuner: an LCD strip of seats, a frequency scale that turns, a needle (tools/make_wheels.py).
+	// The wheel: a radio tuner: an LCD strip of seats, a frequency scale that turns, a needle (tools/make_wheels.py).
 	private clearscope static String Wheel()
 	{
-		return "|wheelEdge=left|wheelShows=11|wheelArt=graphics/codec/wheel.png|wheelRimArt=graphics/codec/wheel_rim.png"
+		return "|wheelShows=11|wheelArt=graphics/codec/wheel.png|wheelRimArt=graphics/codec/wheel_rim.png"
 			.. "|seatArt=graphics/codec/wheel_seat.png|seatOnArt=graphics/codec/wheel_seat_on.png"
 			.. "|pointerArt=graphics/codec/wheel_pointer.png";
 	}

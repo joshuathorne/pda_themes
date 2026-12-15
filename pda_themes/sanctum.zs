@@ -9,7 +9,7 @@ class PDAThemes_Sanctum : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "Doom";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Wheel() .. Rail() .. Bar();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Rail() .. Bar();
 		if(request == "skin.map")   return Map();
 
 		return "";
@@ -29,7 +29,7 @@ class PDAThemes_Sanctum : Service
 
 	private clearscope static String Type()
 	{
-		return "|face=SANTEXT|headFace=SANHEAD|textScale=1.25|wheelText=2.0|smallCaps=1"
+		return "|face=SANTEXT|headFace=SANHEAD|textScale=1.25|smallCaps=1"
 			.. "|whiteText=SanctumBone|grayText=SanctumAsh|dimText=SanctumSoot|goldText=SanctumEmber";
 	}
 
@@ -48,22 +48,11 @@ class PDAThemes_Sanctum : Service
 			.. "|emblemAlpha=0.16|emblemFrac=0.86|emblemBiasX=0.5";
 	}
 
-	private clearscope static String Wheel()
-	{
-		return "|nav=wheel|wheelShows=9|iconSuffix=_s"
-			.. "|wheelArt=graphics/sanctum/wheel.png"
-			.. "|wheelHubArt=graphics/sanctum/hub.png"
-			.. "|wheelRimArt=graphics/sanctum/rim.png"
-			.. "|seatArt=graphics/sanctum/seat.png"
-			.. "|seatOnArt=graphics/sanctum/seat_on.png"
-			.. "|pointerArt=graphics/sanctum/pointer.png";
-	}
-
 	// The rail, down the right: a hymn board of black marble, each destination in a slot between brass rails,
 	// the open one's lit by candlelight (tools/make_sanctum.py, board, slot).
 	private clearscope static String Rail()
 	{
-		return "|railEdge=right|railText=1.3"
+		return "|nav=rail|railEdge=right|railText=1.3|iconSuffix=_s"
 			.. "|navArt=graphics/sanctum/board9.png,18,120,18,48"
 			.. "|railCellArt=graphics/sanctum/slot9.png,14,35,14,35"
 			.. "|railCellOnArt=graphics/sanctum/slot9_on.png,14,35,14,35";

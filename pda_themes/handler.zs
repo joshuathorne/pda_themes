@@ -24,6 +24,7 @@ class PDAThemes_Handler : StaticEventHandler
 		if(PDAThemes_Charnel.Playing()) return PDAThemes_Charnel.NAME;
 		if(PDAThemes_Castle.Playing()) return PDAThemes_Castle.NAME;
 		if(PDAThemes_Codec.Playing()) return PDAThemes_Codec.NAME;
+		if(PDAThemes_Praetor.Playing()) return PDAThemes_Praetor.NAME;
 
 		return "";
 	}

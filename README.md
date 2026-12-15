@@ -1,6 +1,6 @@
 # PDA Themes
 
-Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM, Doom, Brutal Wolfenstein, Ashes, Doom 64: Unseen Evil, Siren and Total Chaos, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
+Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM, Doom, Brutal Wolfenstein, Ashes, Doom 64: Unseen Evil, Siren, Total Chaos and the Doom 4 conversions, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
 
 Everything here is a `Service` answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
 
@@ -8,11 +8,12 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 
 | File | Requests | Contributes |
 |---|---|---|
-| `pda_themes/grimoire.zs` | `skin.*` | the GRIMOIRE theme: colors, typefaces, page art, sound, and the wheel or a bar along the top or bottom |
+| `pda_themes/grimoire.zs` | `skin.*` | the GRIMOIRE theme: colors, typefaces, page art, sound, its wheel, rail and bar |
 | `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
 | `pda_themes/sanctum.zs` | `skin.*` | THE DARK SANCTUM theme, for Doom |
 | `pda_themes/castle.zs` | `skin.*` | the CASTLE theme, for Brutal Wolfenstein |
 | `pda_themes/codec.zs` | `skin.*` | the CODEC theme, for Siren |
+| `pda_themes/praetor.zs` | `skin.*` | the PRAETOR theme, for the Doom 4 conversions |
 | `pda_themes/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
 | `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
 | `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
@@ -27,6 +28,7 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 | Hexen | everything, with headings and selections in red; blood runs between pages |
 | BlooM | the themes and the map style. Charnel goes on first |
 | Brutal Wolfenstein, Siren | the same. Castle or Codec goes on first |
+| The Doom 4 conversions | the same. Praetor goes on first |
 | Doom and others | the same, and the theme stays as it is |
 
 ## Use
@@ -36,8 +38,9 @@ Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Hereti
 | Setting | Place |
 |---|---|
 | Theme | Settings, The PDA, Theme |
-| Each theme's rail, bar or wheel | UI, Navigation; or Settings, The PDA, Navigation |
-| The bar, at the top or bottom | UI, Bar Position; or Settings, The PDA, Bar Position |
+| Each theme's menu, rail or wheel | UI, Navigation; or Settings, The PDA, Navigation |
+| Where the menu or the rail stands | UI, Position; or Settings, The PDA, Position |
+| A rail's icons alone or with names | UI, Rail Shows; or Settings, The PDA, Rail Shows |
 | Map style | MAP, STYLE |
 
 DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game closes.
@@ -49,9 +52,10 @@ DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game close
 | `python tools/fetch_fonts.py` | the source typefaces, into `PDA_THEMES_FONTS` (default `E:/tmp/grim/fonts`) |
 | `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index`), bar (`strip`) and wheel; and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
-| `python tools/make_sanctum.py [name...]` | `graphics/sanctum/`: its rail (`board`, `slot`), bar (`cornice`; the wheel's `seat`) and wheel; and its icons. Needs scipy |
+| `python tools/make_sanctum.py [name...]` | `graphics/sanctum/`: its rail (`board`, `slot`) and bar (`cornice`, `seat`); and its icons. Needs scipy |
 | `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `codec/` |
-| `python tools/make_wheels.py [theme...]` | the wheels of Charnel, Castle and Codec, into `graphics/<theme>/wheel*.png`. Needs VT323 |
+| `python tools/make_praetor.py [part...]` | `graphics/praetor/` |
+| `python tools/make_wheels.py [theme...]` | the wheels of Charnel and Codec, into `graphics/<theme>/wheel*.png`. Needs VT323 |
 | `python tools/make_bars.py [theme...]` | the bars of Charnel and Castle, and Codec's rail, into `graphics/<theme>/` |
 | `python tools/make_fonts.py [FONT...]` | `graphics/themefont/`, `fontdefs.txt`; named faces alone write their glyphs |
 | `python tools/make_sound.py` | `sounds/pda_themes/` |

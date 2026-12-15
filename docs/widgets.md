@@ -74,9 +74,11 @@ if (scroll.Inside(mx, my)) { }
 | `PDA_Chrome.Chip(f, x, y, w, h, sk, label, on, gray, scl, u, alpha = 1)` | one value of a list that shows every value; the caller lays chips out and hit-tests them |
 | `PDA_Chrome.XMark(x, y, d, Color col, alpha, u)` | an x as two strokes in a d by d box |
 | `PDA_Chrome.Chevron(x, y, h, Color col, alpha, u, back, down = false)` | arrow mark |
-| `PDA_Keycap.DrawCommand(f, sk, command, x, y, u, alpha = 1)` | the player's binds for a console command; returns width |
+| `PDA_Keycap.DrawCommand(f, sk, command, x, y, u, alpha = 1)` | the player's binds for a console command, on the device the player uses: the controller's buttons or the keyboard's keys (the Key Prompts setting); returns width |
 | `PDA_Keycap.WidthForCommand(f, command, u, sk = null)` | width of the above; pass the `sk` you draw with, whose chip art can widen a cap |
-| `PDA_Legend.Draw(f, sk, what, keys, x, y, right, u, alpha = 1)` | a key legend of Action - Key pairs; a key `"<>"` draws one cap with left and right chevrons, `"<"` and `">"` one chevron, `"Shift+Enter"` two caps, and a key name ending in `+` (`"KP+"`) one cap; pairs past `right` are left out; returns the width drawn |
+| `PDA_Keycap.ShownFor(command, out names)` | the engine names of those binds, for a legend key |
+| `PDA_Keycap.Draw(f, sk, key, x, y, u, alpha = 1)` | one key by its engine name; a controller key (`Pad_A`, `LTrigger`, `DPadUp`, `LStickUp`) draws as that button in the Controller Buttons style: Xbox, PlayStation or Nintendo; returns width |
+| `PDA_Legend.Draw(f, sk, what, keys, x, y, right, u, alpha = 1)` | a key legend of Action - Key pairs; a key `"<>"` draws one cap with left and right chevrons, `"<"` and `">"` one chevron, `"Shift+Enter"` two caps, and a key name ending in `+` (`"KP+"`) one cap; pairs past `right` are left out; returns the width drawn. On a controller, `Enter`, `Esc`, `Del`, `Shift+Enter`, `PgUp/PgDn` and the arrow forms draw as the buttons the PDA reads for them; `"P|Pad_Y"` names a key and the controller button that does the same; any other key stays a keyboard key |
 | `PDA_Legend.Width(f, what, keys, u, sk = null)`, `PDA_Legend.Height(u)` | the whole legend's width, for the `sk` you draw with; its band height |
 | `PDA_Keycap.Blank(sk, x, y, w, u, alpha = 1)` | a key cap with no glyph, for a mark of your own |
 | `PDA_Mark.Draw(cx, cy, size, Color ink, alpha = 1)` | the UAC badge from PB's frames; returns the width drawn, 0 without PB (draw a fallback on 0) |

@@ -53,6 +53,7 @@ class MyMod_PDA : Service
 | a tab | [Tabs](docs/tabs.md) | [demo.zs](pda_themes/demo.zs), [relics.zs](pda_themes/relics.zs), [chronicle.zs](pda_themes/chronicle.zs) |
 | SKILLS pages | [SKILLS pages](docs/skills.md) | [demoskills.zs](pda_themes/demoskills.zs), [skills.zs](pda_themes/skills.zs) |
 | a map style, and icons or colors for actors on the map | [Map styles](docs/maps.md) | [map.zs](pda_themes/map.zs) |
+| HUD elements and picture settings for LAYOUT | [LAYOUT](docs/layout.md) | [layout.zs](pda_themes/layout.zs) |
 | a tab you draw yourself, an end-of-level page | [Classes](docs/classes.md), [Widgets](docs/widgets.md) | |
 
 All but the last row are Services, which need nothing of the PDA's: the mod loads with it or without it. The last row subclasses the PDA's classes, and such a mod fails to load without `pda.pk3`.
@@ -97,7 +98,7 @@ Set `pda_dev 1` in the console. Each protocol then prints every rejected answer 
 PDA  <ServiceClass>  <request> -> "<raw answer>"
 ```
 
-with the reason, and each discovery pass prints a tally: `destinations (pda.*)`, `skins (skin.*)`, `map styles (map.*)`, `guide entries for <role>`. `0 of 0` means no Service answered; `0 of N` means answers arrived and were refused.
+with the reason, and each discovery pass prints a tally: `destinations (pda.*)`, `skins (skin.*)`, `map styles (map.*)`, `guide entries for <role>`, `layout elements (layout.hud)`, `picture settings (layout.picture)`, `settings felt in play (layout.play)`. `0 of 0` means no Service answered; `0 of N` means answers arrived and were refused.
 
 ## Load order
 

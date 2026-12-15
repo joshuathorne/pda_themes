@@ -69,12 +69,11 @@ class PDAThemes_Grimoire : Service
 			.. "|railCellOnArt=graphics/grimoire/tab9_on.png,46,39,76,40";
 	}
 
-	// The bar: a strip of leather between iron straps, iron scrollwork and a gem at each end; each destination
-	// in a socket, the open one's lit (tools/make_grimoire.py, strip). At the foot, where Heretic's and Hexen's
-	// inventory bar stands.
+	// Along the top or bottom: a strip of leather between iron straps, iron scrollwork and a gem at each end; each
+	// destination in a socket, the open one's lit (tools/make_grimoire.py, strip).
 	private clearscope static String Bar()
 	{
-		return "|barEdge=bottom|barText=1.15"
+		return "|barText=1.15"
 			.. "|barStripArt=graphics/grimoire/strip9.png,112,13,112,13"
 			.. "|barSeatArt=graphics/grimoire/socket.png"
 			.. "|barSeatOnArt=graphics/grimoire/socket_on.png";

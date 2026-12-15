@@ -1,7 +1,7 @@
 """Generate The Dark Sanctum theme's images into graphics/sanctum/, and its icons.
 
 Run: python tools/make_sanctum.py [name...]     (default: every image)
-Needs numpy, scipy and Pillow. WHEEL repeats the PDA's wheel geometry (pda_classes/widgets/wheel.txt).
+Needs numpy, scipy and Pillow.
 """
 import math
 import os
@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from scipy.spatial import cKDTree
 
 import make_grimoire
-from make_grimoire import FA, SS, WHEEL, band, blur, canvas, down, light, metal, noise, polar, ring, shadow, solid, stroke
+from make_grimoire import FA, SS, blur, canvas, down, light, metal, noise, ring, shadow, solid, stroke
 from skulls import skull_mask
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,9 +25,6 @@ BONE = np.array([178, 154, 112.0])
 BLOOD = np.array([118, 8, 5.0])
 FLAME = np.array([255, 150, 46.0])
 EMBER = np.array([222, 62, 14.0])
-
-# Degrees between two destinations at rest: 2 * PDA_Wheel.SPREAD / wheelShows.
-STEP = 2 * 57.0 / 9
 
 rnd = np.random.default_rng(1666)
 
@@ -217,123 +214,12 @@ def ground():
     # The page's hints are read over them.
     rgb *= (1 - 0.50 * np.clip((yy - h * 0.84) / (h * 0.05), 0, 1))[..., None]
 
-    # Dark where the page is read and where the wheel stands.
+    # Dark where the page is read and down the left.
     read = np.exp(-(((xx - w * 0.60) / (w * 0.36)) ** 2 + ((yy - h * 0.40) / (h * 0.46)) ** 2))
     rgb *= (0.92 - 0.30 * read)[..., None]
     rgb *= np.clip((xx - 200) / 420, 0.35, 1)[..., None]
     rgb += rnd.normal(0, 0.8, (h, w, 1))
     save(solid(rgb, np.full((h, w), 255.0)), "ground", jpg=91)
-
-
-# The wheel: a rose window in the same marble
-
-def wheel():
-    """What stands still: black glass for the names, a marble arcade for the icons, and the seam of
-    heat round it."""
-    W = WHEEL
-    glow = 46
-    w, h = W["strip"] + glow, W["rim"] * 2 + glow * 2
-    r, th = polar(w, h, W["cx"], h / 2)
-
-    lit = np.clip(1 - abs(th) / 58, 0, 1) ** 1.5
-    rgb = np.array([7, 6, 5.0])[None, None] + np.array([46, 10, 5.0])[None, None] * (0.10 + 0.35 * lit * np.clip((r - 240) / 260, 0, 1))[..., None]
-    rgb *= (1 + noise(h, w, 5, 3) * 0.16)[..., None]
-
-    st, rel = marble(h, w, 0.8)
-    hgt = rel * 1.6
-    hgt += np.sin(np.clip((r - W["stone"]) / 9, 0, 1) * math.pi) * 6 + np.sin(np.clip((W["ring"] + 2 - r) / 9, 0, 1) * math.pi) * 6
-    k = ((th + STEP / 2) % STEP - STEP / 2) / (STEP / 2)
-    rise = np.clip(1 - abs(k) / 0.95, 0, 1) ** 0.5
-    lip = W["stone"] + 8 + (W["ring"] - W["stone"] - 14) * rise
-    inside = np.clip((lip - r) / 1.2, 0, 1) * np.clip((r - W["stone"] - 8) / 1.2, 0, 1) * (abs(k) < 0.93)
-    edge = np.exp(-((r - lip) / 2.6) ** 2) * (abs(k) < 0.97) * (r > W["stone"] + 6)
-    hgt += edge * 7 - inside * 4
-    li, sp = light(hgt, 0.95, 0.30)
-    stone = st * 0.86 * li[..., None] + (sp * 26)[..., None]
-    stone *= (1 - inside * 0.82)[..., None]
-    stone *= np.clip(0.55 + edge * 0.5 + (1 - inside) * 0.5, 0, 1.15)[..., None]
-    rgb = over(rgb, stone, band(r, W["stone"], W["ring"] + 4))
-    rgb *= np.where(r < W["stone"], np.clip((W["stone"] - r) / 14, 0.2, 1), 1)[..., None]
-    for at in (W["stone"] - 5, W["field"] + 6):
-        rgb = over(rgb, (BONE * 0.45)[None, None], np.exp(-((r - at) / 1.2) ** 2) * (0.4 + 0.5 * lit))
-
-    # Blood down from the top of the ring.
-    run = np.clip(noise(h, w, 18, 4) * 1.6 + np.clip((-th - 34) / 30, -1, 1) * 0.7 - 0.25, 0, 1) * band(r, W["stone"], W["ring"])
-    rgb = over(rgb, BLOOD[None, None] * (0.4 + 0.5 * li)[..., None], run * 0.8)
-
-    rgb *= np.clip(1.2 - (abs(th) / 72) ** 3, 0.3, 1)[..., None]
-
-    # A seam that has opened all the way round, hotter here than there.
-    wander = noise(h, w, 26, 3) * 3.4
-    at = W["rim"] - 7
-    d = r - at + wander
-    heat = np.clip(0.55 + noise(h, w, 90, 3) * 0.75, 0.12, 1.1) * (0.6 + 0.4 * np.clip(1 - abs(th) / 70, 0, 1))
-    core = np.exp(-(d / 1.5) ** 2) * heat
-    near = np.exp(-abs(d) / 5.0) * heat
-    iron_h = np.sin(np.clip((r - W["ring"]) / (W["rim"] - W["ring"]), 0, 1) * math.pi) * 6 + noise(h, w, 4, 3) * 1.2
-    ii, isp = light(iron_h, 1.0, 0.3)
-    rim_ = IRON[None, None] * ii[..., None] + (isp * 40)[..., None]
-    rgb = over(rgb, rim_, band(r, W["ring"] + 2, W["rim"]))
-    rgb += EMBER[None, None] * (near * 0.6)[..., None] + np.array([255, 190, 90.0])[None, None] * (core * 0.95)[..., None]
-
-    body = np.clip(W["rim"] - r + 0.5, 0, 1)
-    out = np.clip(r - W["rim"], 0, glow)
-    cast = np.exp(-out / 9.0) * heat * 0.45 * np.clip(1 - out / glow, 0, 1)
-    dark = np.exp(-out / 16.0) * 0.75 * np.clip(1 - out / glow, 0, 1)
-    a = np.where(body > 0.5, 1.0, np.maximum(cast, dark))
-    rgb = np.where((body > 0.5)[..., None], rgb, EMBER[None, None] * (cast / np.maximum(0.01, np.maximum(cast, dark)))[..., None])
-    save(solid(rgb, a * 255), "wheel")
-
-
-def hub():
-    """What turns inside it: the heart of the rose, leaded red and amber."""
-    W = WHEEL
-    R = W["field"] + 2
-    n = R * 2
-    r, th = polar(n, n, R, R)
-    count = 28
-    seg = 360 / count
-    k = np.floor((th + 180) / seg)
-    tint = (k % 2)[..., None]
-    col = np.array([150, 12, 6.0]) * (1 - tint) + np.array([150, 84, 18.0]) * tint
-    q = np.clip((r - W["glass"] + 8) / (W["field"] - W["glass"] + 8), 0, 1)
-    rgb = col * ((0.7 + noise(n, n, 14, 4) * 0.5) * (0.28 + 0.6 * q))[..., None]
-    rgb *= np.clip((r - W["glass"] + 10) / 8, 0, 1)[..., None]
-    rgb += np.array([5, 4, 4.0])
-    im, d = canvas(n, n)
-    for i in range(count):
-        a0 = (i + 0.5) / count * 2 * math.pi
-        for t, off in ((3.0, 0.0), (1.4, 0.24)):
-            pts = []
-            for u in np.linspace(-1, 1, 41):
-                rad = W["glass"] - 4 + (W["field"] - W["glass"] - 1) * ((1 - abs(u) ** 1.7) ** 0.62 * (1 - off * 0.7))
-                a = a0 + u * math.pi / count * (0.94 - off)
-                pts.append((R + rad * math.cos(a), R + rad * math.sin(a)))
-            stroke(d, pts, t)
-    lead = down(im, n, n)
-    out = solid(rgb, np.clip(W["field"] + 0.5 - r, 0, 1) * 255)
-    out.alpha_composite(shadow(metal(lead, IRON * 1.5, 1.2, 1.1, 0.1, 70), (1, 1), 1.5))
-    save(out, "hub")
-
-
-def rim():
-    """What turns around it: nails in the iron, a spike at each quarter hour."""
-    R = WHEEL["rim"]
-    n = R * 2
-    im, d = canvas(n, n)
-
-    def at(deg, rad):
-        a = math.radians(deg)
-        return R + rad * math.cos(a), R + rad * math.sin(a)
-
-    for i in range(0, 360, 3):
-        if i % 15 == 0:
-            d.polygon([(x * SS, y * SS) for x, y in (at(i, R - 28), at(i - 0.28, R - 13), at(i + 0.28, R - 13))], fill=255)
-        else:
-            x, y = at(i, R - 13.5)
-            d.ellipse([(x - 1.7) * SS, (y - 1.7) * SS, (x + 1.7) * SS, (y + 1.7) * SS], fill=255)
-    m = arr(down(im, n, n))
-    save(solid(np.broadcast_to(BONE * 0.7, m.shape + (3,)), m * 0.85), "rim")
 
 
 def seat():
@@ -363,31 +249,6 @@ def seat():
             out = shadow(out, (1, 2), 2)
         save(out, name)
 
-
-def pointer():
-    """The wheel's pointer: the spike of a railing, used."""
-    w, h = 108, 60
-    c = h / 2
-    im, d = canvas(w, h)
-
-    def poly(pts):
-        d.polygon([(x * SS, y * SS) for x, y in pts], fill=255)
-
-    poly([(2, c - 3.5), (40, c - 3.5), (40, c + 3.5), (2, c + 3.5)])
-    poly([(40, c), (52, c - 12), (66, c - 9), (104, c), (66, c + 9), (52, c + 12)])
-    for q in (-1, 1):
-        stroke(d, [(50 - 18 * math.sin(t), c + q * (8 + 15 * math.sin(t * 0.9))) for t in np.linspace(0.1, 2.4, 24)], 4.2)
-    d.ellipse([36 * SS, (c - 7) * SS, 48 * SS, (c + 7) * SS], fill=255)
-    m = down(im, w, h)
-    out = metal(m, IRON * 1.9, 2.0, 1.2, 0.2, 110)
-    xx = np.arange(w)[None, :].repeat(h, 0).astype(float)
-    wet = np.clip((xx - 56 + noise(h, w, 14, 3) * 16) / 10, 0, 1) * arr(m) / 255
-    li, sp = light(blur(arr(m), 3) / 255 * 8, 1.0, 0.4)
-    out.alpha_composite(solid(np.array([150, 8, 5.0])[None, None] * li[..., None] + (sp * 120)[..., None], wet * 235))
-    save(shadow(out, (2, 3), 2), "pointer")
-
-
-# The page
 
 def corner():
     """A bracket of cast-iron tracery, top left, with a boss where its arms meet: the other corners mirror
@@ -617,7 +478,7 @@ def nine(im, ins, down=True, along=True):
 
 def quatrefoil(w, h, cx, cy, s, q, t):
     """A quatrefoil's outline, `t` pixels wide, as an L canvas w by h at SS: four lobes of radius `q` set `s` out
-    from (cx, cy), as the wheel's seats are cut (seat)."""
+    from (cx, cy), as the bar's seats are cut (seat)."""
     full, d = canvas(w, h)
     for ax, ay in ((0, -1), (1, 0), (0, 1), (-1, 0)):
         x, y = cx + ax * s, cy + ay * s
@@ -668,7 +529,7 @@ def board():
     a[:B["top"]] = pm * 255
     im = solid(rgb, a)
 
-    # The roundel in the pediment: a gilt ring and a quatrefoil, as the wheel's seats are cut.
+    # The roundel in the pediment: a gilt ring and a quatrefoil, as the bar's seats are cut.
     cy, r0 = B["top"] * 0.56, 22
     m, d = canvas(w, B["top"])
     ring(d, w / 2, cy, r0, 3.2)
@@ -797,7 +658,7 @@ def icons():
     print(len(ICONS), "icons")
 
 
-ALL = (ground, wheel, hub, rim, seat, pointer, corner, panel, rosary, emblem, window, icons, board, slot, cornice)
+ALL = (ground, seat, corner, panel, rosary, emblem, window, icons, board, slot, cornice)
 
 if __name__ == "__main__":
     want = sys.argv[1:]
