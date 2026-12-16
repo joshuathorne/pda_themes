@@ -9,8 +9,6 @@ Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). A
 | GRIMTEXT | Texturina SemiBold    | the device's text (skin role `face`)            |
 | GRIMHTIC | Manufacturing Consent | headings, carved green, in Heretic (`headFace`) |
 | GRIMHEXN | Manufacturing Consent | the same, carved red, in Hexen                  |
-| SANTEXT  | IM Fell English       | The Dark Sanctum's text; figures from Cinzel     |
-| SANHEAD  | IM Fell English SC    | The Dark Sanctum's headings; figures from Cinzel |
 | CHATEXT  | Voltaire              | Charnel's text                                  |
 | CHAHEAD  | LETTERS below         | Charnel's headings, drawn after the Glasgow School |
 | CASTEXT, CASHEAD | BLOCK (blockface.py) | Castle: a pixel face drawn here after Wolfenstein's menus, flat; white text, yellow headings |
@@ -332,8 +330,6 @@ FACES = [
      lambda m: carved(m, (58, 112, 46), (96, 150, 70)), 4, HEAD_TALL),
     ("GRIMHEXN", "GRX", "ManufacturingConsent-Regular.ttf", None, str.lower,
      lambda m: carved(m, (150, 26, 20), (190, 70, 50)), 4, HEAD_TALL),
-    ("SANTEXT", "SNT", "IMFellEnglish-Regular.ttf", None, dash, text_glyph, 2, TALL),
-    ("SANHEAD", "SNH", "IMFellEnglishSC-Regular.ttf", None, dash, text_glyph, 2, HEAD_TALL),
     ("CHATEXT", "BLT", "Voltaire-Regular.ttf", None, dash, lambda m: text_glyph(heavier(m)), 3, TALL),
     ("CHAHEAD", "BLH", "Voltaire-Regular.ttf", None, "pen", gore, 0, HEAD_TALL),
     ("CASTEXT", "XCT", None, None, "block", flat((236, 236, 236)), EDGE * 2, 3),
@@ -345,31 +341,6 @@ FACES = [
     ("FACTEXT", "FCT", "IBMPlexSansCondensed-Regular.ttf", None, dash, text_glyph, 2, TALL),
     ("FACHEAD", "FCH", "ChakraPetch-Regular.ttf", None, dash, steel_glyph, 2, TALL),
 ]
-
-# Glyph sets reshaped before they are painted.
-def fell(glyphs):
-    """IM Fell's figures are old-style, where 0 reads as an o, and it has no lining set: Cinzel's figures stand in,
-    at IM Fell's capital height on its baseline. Its Q and small q sweep a tail under the next letter, which reads as
-    a rule after them: each ends at its O's width."""
-    ref = glyphs["H"]
-    cap = ref.getbbox()
-    cz, _ = masks(load("Cinzel.ttf"), string.digits + "H", dash, 2, ref.height)
-    zh = cz["H"].getbbox()
-    k = (cap[3] - cap[1]) / (zh[3] - zh[1]) * 0.96
-    side = max(2, int(ref.width * 0.07))
-    for d in string.digits:
-        ink = cz[d].crop(cz[d].getbbox())
-        ink = ink.resize((max(1, int(ink.width * k)), max(1, int(ink.height * k))), Image.LANCZOS)
-        cell = Image.new("L", (ink.width + side * 2, ref.height), 0)
-        cell.paste(ink, (side, cap[3] - ink.height))
-        glyphs[d] = cell
-    for q, o in (("Q", "O"), ("q", "o")):
-        if q in glyphs and o in glyphs and glyphs[q].width > glyphs[o].width:
-            glyphs[q] = glyphs[q].crop((0, 0, glyphs[o].width, glyphs[q].height))
-    return glyphs
-
-
-RESHAPE = {"SANTEXT": fell, "SANHEAD": fell}
 
 # Kerning of the faces whose paint pads a glyph for its edge or drop: the pad overlaps the next letter.
 KERN = {}
@@ -400,8 +371,6 @@ def main():
             font = load(lining(path) if weight else path, weight)
             glyphs, space = masks(font, chars, shape, gap, tall)
 
-        if font_name in RESHAPE:
-            glyphs = RESHAPE[font_name](glyphs)
         for c, m in glyphs.items():
             im = paint(m)
             if not only or font_name in only:

@@ -46,10 +46,9 @@ Examples:
 |---|---|---|
 | GRIMOIRE | [grimoire.zs](../pda_themes/grimoire.zs) | a wheel dressed in art; a rail of tabs in a frame (`railCellArt`); a bar of seats on a strip (`barStripArt`); roles that change with the game being played |
 | CHARNEL | [charnel.zs](../pda_themes/charnel.zs) | a list, a bar whose cells run through its seats (`barCellArt`), a status bar along the foot, and the rot |
-| THE DARK SANCTUM | [sanctum.zs](../pda_themes/sanctum.zs) | a `groundArt` that carries the theme alone (the page and rail unframed), headings in red through `goldText`, and the bleed as a shadow (`bleedArt` with no texture in its body) |
 | CASTLE | [castle.zs](../pda_themes/castle.zs) | a list with framed icons, a bar of cells that hang from its strip, its own status legend, and the bleed |
 | PRAETOR | [praetor.zs](../pda_themes/praetor.zs) | a list boxed by `rowArt` with a blinking `cursorArt`; panels that carry their own glass (`panelFill=0`), so their cut corners stay cut; a `groundArt` with transparency over the dimmed game; the rot drawn as a burn |
-| FACET | [facet.zs](../pda_themes/facet.zs) | a `groundArt` of triangles, blue in the top-right corner and copper along the foot, the middle left to the dimmed game; panels cut at the top-right and bottom-left corners (`panelFill=0`); a list marked by `rowArt` alone; copper kept to `statusLiveInk` and the map's keys |
+| FACET | [facet.zs](../pda_themes/facet.zs) | a `groundArt` of triangles, blue in the top-right corner and copper along the foot, the middle left to the dimmed game; panels cut at the top-right and bottom-left corners (`panelFill=0`); a list marked by `rowArt` alone; copper kept to `statusLiveInk` and the map's keys; the seeker lines make one pass from a corner (`seekPass`), lighting a lattice of triangles behind them |
 
 Put one class in a file for each theme. A theme needs its own `skin.name`, since the player's choice is kept by name.
 
@@ -105,6 +104,7 @@ Unset roles keep the base skin's value. Later roles win. The player selects the 
 | selection | `accent`, `accentDim`, `select`, `hover`, `cursor` |
 | ink | `ink`, `inkDim`, `inkHover`, `absent` |
 | transitions | `glow`, `seek`, `flash`, `flare` |
+| seeker lines | `seekPass` (the lines make one pass from a corner to the opposite one, another corner at each change, finishing at 0.85 of the change), `seekWake` (a glow behind each line, a share of the span, 0 to 0.5), `seekFacet` (the width of `seekFacetArt`'s triangles in design units, 16 to 400) |
 | graticule | `grid`, `gridAlpha`, `gridDiv`, `gridMajor`, `gridSquare`, `regMarks` |
 | wash | `wash`, `washAlpha`, `washFromTop` |
 | header | `header` (0 removes the bar), `headerInk`, `headerSplit`, `markInk`, `deviceName` |
@@ -139,6 +139,8 @@ An art role takes a full image path inside your pk3. An image that does not reso
 | `bleedArt` | between destinations: a sheet that runs down the screen and off it. As wide as the screen and 2.6 times its height, opaque from 22% to 74% of the way down |
 | `leafArt` | between destinations: the underside of a page that lifts and turns over, its free edge on the left and its fold on the right. `groundArt` is the page's face |
 | `meltArt` | between destinations: a sheet as large as the screen, whose columns slide off it as Doom's screen does |
+| `seekFacetArt` | white art of an upright triangle, edge and body in its alpha: with `seekPass`, laid as a lattice of triangles up and down in turn, tinted in `seek`, lit behind the lines and faintly at the cut |
+| `seekNodeArt` | where the seeker lines cross, centered, in place of the square; drawn in its own colors |
 | `shatterArt` | between destinations: a window as large as the screen that lights, cracks from one point, `seek` showing in the cracks, and falls in pieces |
 | `rotArt`, `rotArt2` | between destinations: a plate as large as the screen that is eaten through in patches, and what shows under it before that goes too |
 | `barArt` | repeated along the foot of the screen, behind the hints and the button: 124 pixels tall |
@@ -156,7 +158,7 @@ An art role takes a full image path inside your pk3. An image that does not reso
 | `iconFrameArt` | nine-slice round each icon of a list with `listIcons`; without it, `well` edged in `rule`, and in `cursor` when open |
 | `cursorArt`, `cursorArt2` | beside that name; it blinks between the two |
 
-Except for `groundArt`, `emblem`, `bleedArt`, `leafArt`, `meltArt`, `shatterArt`, `rotArt`, the gauges, `faceArt`, the cursors and the nine-slices, an image pixel is a design unit.
+Except for `groundArt`, `emblem`, `bleedArt`, `leafArt`, `meltArt`, `shatterArt`, `rotArt`, `seekFacetArt`, the gauges, `faceArt`, the cursors and the nine-slices, an image pixel is a design unit.
 
 | Wheel role | Draws |
 |---|---|

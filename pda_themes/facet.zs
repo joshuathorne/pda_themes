@@ -57,7 +57,9 @@ class PDAThemes_Facet : Service
 			.. "|panelArt=graphics/facet/panel9.png,48,48,48,48"
 			.. "|buttonArt=graphics/facet/button9.png,12,12,12,12"
 			.. "|buttonOnArt=graphics/facet/button9_on.png,12,12,12,12"
-			.. "|controlForm=cut|chipArt=graphics/facet/button9.png,12,12,12,12|chipOnArt=graphics/facet/button9_on.png,12,12,12,12";
+			.. "|controlForm=cut|chipArt=graphics/facet/button9.png,12,12,12,12|chipOnArt=graphics/facet/button9_on.png,12,12,12,12"
+			// Between pages the seeker lines make one pass from a corner, lighting the triangles behind them.
+			.. "|seekPass=1|seekWake=0.12|seekFacet=96|seekFacetArt=graphics/facet/facet.png|seekNodeArt=graphics/facet/node.png";
 	}
 
 	// The list: the open name on a faint blue band with a solid bar down its left edge.

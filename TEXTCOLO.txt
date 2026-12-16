@@ -1,25 +1,4 @@
 // Text colors of the themes (skin roles whiteText, grayText, dimText, goldText, restText).
-// Of The Dark Sanctum theme.
-SanctumBone
-{
-	#8E8264  #F0E6CC
-}
-
-SanctumAsh
-{
-	#625A48  #B4A88C
-}
-
-SanctumSoot
-{
-	#524A3A  #8E8468
-}
-
-SanctumRubric
-{
-	#3E0C08  #B4402E
-}
-
 // Of the Charnel theme, with restText.
 CharnelChalk
 {

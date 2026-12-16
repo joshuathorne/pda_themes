@@ -5,7 +5,6 @@ Run: python tools/make_sound.py [name...]   (needs numpy; no names makes all)
 | Sound  | For                  | Is                                             |
 | page   | Grimoire, Heretic    | a dry leaf flicked over: crackle in bursts, a flap |
 | splash | Grimoire, Hexen      | a wet mass slapping down, gurgling and dripping |
-| bell   | The Dark Sanctum     | one toll, and a window breaking                |
 | rot    | Charnel              | steel groaning, and something wet behind it giving way |
 | pour   | Castle               | blood running down thick, and a thud under it  |
 | signal | Wasteland            | a call coming in: chirps, then static clearing |
@@ -129,32 +128,6 @@ def splash():
     write("splash", x, 0.20)
 
 
-def bell():
-    seed("bell")
-    t = span(2.0)
-    # The bell: hum, prime, tierce, quint, nominal, as a church bell's partials fall, cracked.
-    x = np.zeros(len(t))
-    for k, a, fall in ((0.5, 0.7, 1.3), (1.0, 0.8, 1.9), (1.19, 0.8, 2.3), (1.5, 0.35, 2.8), (2.0, 0.9, 3.0), (2.52, 0.4, 4.2), (3.01, 0.35, 5.0), (4.1, 0.25, 7.0), (5.43, 0.14, 10.0)):
-        x += np.sin(2 * np.pi * 138 * k * t) * np.exp(-t * fall) * a + np.sin(2 * np.pi * 138 * k * 1.006 * t) * np.exp(-t * fall) * a * 0.6
-    x = x * np.minimum(1, t / 0.002) * 0.20
-    u = span(0.03)
-    add(x, 0.0, air(u, 900, 5000) * np.exp(-u * 160) * 0.35)
-    # The break: a crack, and a body under it.
-    at = 0.2
-    u = span(0.5)
-    add(x, at, air(u, 900, 12000) * np.exp(-u * 26) * 0.95 + air(u, 200, 900) * np.exp(-u * 20) * 0.6)
-    # Shards ring, each its own uneven partials; fewer and smaller as they land.
-    for _ in range(120):
-        when = at + rng.exponential(0.20) + 0.01
-        if when > 1.25:
-            continue
-        u = span(0.28)
-        base = 1900 + 5200 * rng.random() ** 1.3
-        y = sum(np.sin(2 * np.pi * base * k * u + rng.random() * 6) * a for k, a in ((1, 1), (1.53, 0.6), (2.31, 0.35)) if base * k < 15000)
-        add(x, when, y * np.exp(-u * (16 + 50 * rng.random())) * rng.random() ** 2 * 0.5 * np.exp(-(when - at) * 0.9))
-    write("bell", x, 0.18)
-
-
 def rot():
     seed("rot")
     t = span(1.3)
@@ -240,7 +213,7 @@ def burn():
     write("burn", x, 0.16)
 
 
-ALL = (page, splash, bell, rot, pour, signal, burn)
+ALL = (page, splash, rot, pour, signal, burn)
 
 if __name__ == "__main__":
     import sys

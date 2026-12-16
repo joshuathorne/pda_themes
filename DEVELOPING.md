@@ -49,7 +49,7 @@ class MyMod_PDA : Service
 
 | To add | Guide | Examples |
 |---|---|---|
-| a theme: colors, typefaces, art, sound, navigation | [Themes](docs/themes.md) | [grimoire.zs](pda_themes/grimoire.zs), [charnel.zs](pda_themes/charnel.zs), [sanctum.zs](pda_themes/sanctum.zs), [castle.zs](pda_themes/castle.zs) |
+| a theme: colors, typefaces, art, sound, navigation | [Themes](docs/themes.md) | [grimoire.zs](pda_themes/grimoire.zs), [charnel.zs](pda_themes/charnel.zs), [castle.zs](pda_themes/castle.zs) |
 | a tab | [Tabs](docs/tabs.md) | [demo.zs](pda_themes/demo.zs), [relics.zs](pda_themes/relics.zs), [chronicle.zs](pda_themes/chronicle.zs) |
 | SKILLS pages | [SKILLS pages](docs/skills.md) | [demoskills.zs](pda_themes/demoskills.zs), [skills.zs](pda_themes/skills.zs) |
 | a map style, and icons or colors for actors on the map | [Map styles](docs/maps.md) | [map.zs](pda_themes/map.zs) |

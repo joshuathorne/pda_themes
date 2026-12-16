@@ -10,7 +10,6 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 |---|---|---|
 | `pda_themes/grimoire.zs` | `skin.*` | the GRIMOIRE theme: colors, typefaces, page art, sound, its wheel, rail and bar |
 | `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
-| `pda_themes/sanctum.zs` | `skin.*` | THE DARK SANCTUM theme, for Doom |
 | `pda_themes/castle.zs` | `skin.*` | the CASTLE theme, for Brutal Wolfenstein |
 | `pda_themes/wasteland.zs` | `skin.*` | the WASTELAND theme, for Ashes |
 | `pda_themes/praetor.zs` | `skin.*` | the PRAETOR theme, for the Doom 4 conversions |
@@ -53,7 +52,6 @@ DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game close
 | `python tools/fetch_fonts.py` | the source typefaces, into `PDA_THEMES_FONTS` (default `E:/tmp/grim/fonts`) |
 | `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index`), bar (`strip`) and wheel; and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
-| `python tools/make_sanctum.py [name...]` | `graphics/sanctum/`: its rail (`board`, `slot`) and bar (`cornice`, `seat`); and its icons. Needs scipy |
 | `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `wasteland/` |
 | `python tools/make_praetor.py [part...]` | `graphics/praetor/` |
 | `python tools/make_wheels.py [theme...]` | the wheels of Charnel and Wasteland, into `graphics/<theme>/wheel*.png`. Needs VT323 |

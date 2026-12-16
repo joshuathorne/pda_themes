@@ -7,6 +7,7 @@ Needs numpy and Pillow.
 | ground | ground.png                    | a field of triangles over the dimmed game: blue falling from the top right, copper rising from the foot, calmer along it where the hints are read |
 | glass  | panel9, button9, button9_on   | navy glass cut at the top-right and bottom-left corners, edged in steel; a chosen button edged in blue |
 | list   | row9, strip9, cell9_on        | the open name on a blue band, a bar down its left edge; the bar's glass strip and its open cell |
+| scan   | facet, node                   | between destinations: a white triangle the PDA lays as a lattice lit behind the seeker lines (seekFacetArt), and the node where they cross (seekNodeArt) |
 
 One pixel is a design unit, except the ground. Each part seeds its own generator, so one made alone matches a full
 run.
@@ -183,7 +184,30 @@ def lists():
     report(THEME, "barCellOnArt", "cell9_on", ins)
 
 
-PARTS = {"ground": ground, "glass": glass, "list": lists}
+# The scan: a white upright triangle, its edge solid and its body faint, that the PDA tints in `seek` and lays as a
+# lattice; and the node where the lines cross, a light triangle inside an outline.
+
+def scan():
+    seed(5104)
+
+    w, h, ins = 192, 166, 10
+    pts = [(ins, h - ins * 0.6), (w / 2, ins * 0.6), (w - ins, h - ins * 0.6)]
+    body = shape((w, h), pts)
+    edge = strokes(w, h, edges_of(pts, 4.0, 1.0))
+    a = np.maximum(body * 0.28, edge)
+    save(solid(np.full((h, w, 3), 255.0), a * 255), "facet")
+
+    w, h = 48, 40
+    cx, cy = w / 2, 25.0
+    inner = [(cx, cy - 11), (cx + 10.4, cy + 6.6), (cx - 10.4, cy + 6.6)]
+    outer = [(cx, cy - 22), (cx + 20.9, cy + 13.2), (cx - 20.9, cy + 13.2)]
+    rgb = np.broadcast_to(BLUE, (h, w, 3)).copy()
+    a = strokes(w, h, edges_of(outer, 1.5, 1.0)) * 0.6
+    rgb, a = over((rgb, a), np.broadcast_to(np.array([160, 215, 255.0]), (h, w, 3)), shape((w, h), inner) * 0.95)
+    save(solid(rgb, a * 255), "node")
+
+
+PARTS = {"ground": ground, "glass": glass, "list": lists, "scan": scan}
 
 if __name__ == "__main__":
     for p in sys.argv[1:] or list(PARTS):

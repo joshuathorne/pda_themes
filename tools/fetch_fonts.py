@@ -16,9 +16,6 @@ FONTS = {
     "VT323-Regular.ttf": "vt323/VT323-Regular.ttf",
     "Saira.ttf": "saira/Saira%5Bwdth,wght%5D.ttf",
     "Michroma-Regular.ttf": "michroma/Michroma-Regular.ttf",
-    "IMFellEnglish-Regular.ttf": "imfellenglish/IMFeENrm28P.ttf",
-    "IMFellEnglishSC-Regular.ttf": "imfellenglishsc/IMFeENsc28P.ttf",
-    "Cinzel.ttf": "cinzel/Cinzel%5Bwght%5D.ttf",
     "IBMPlexSansCondensed-Regular.ttf": "ibmplexsanscondensed/IBMPlexSansCondensed-Regular.ttf",
     "ChakraPetch-Regular.ttf": "chakrapetch/ChakraPetch-Regular.ttf",
 }

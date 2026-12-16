@@ -3,8 +3,6 @@ PDA Themes credits
 Typefaces, SIL Open Font License 1.1 (OFL.txt)
   GRIMTEXT             drawn from Texturina, The Texturina Project Authors
   GRIMHTIC, GRIMHEXN   drawn from Manufacturing Consent, The Manufacturing Consent Project Authors
-  SANTEXT, SANHEAD     drawn from IM FELL English and IM FELL English SC, Igino Marini, with figures from
-                       Cinzel, Natanael Gama
   CHATEXT              drawn from Voltaire, The Voltaire Project Authors
   CASTEXT, CASHEAD     BLOCK, drawn for this mod (tools/blockface.py)
   WASTEXT, WASHEAD     drawn from VT323, Peter Hull
