@@ -49,7 +49,7 @@ DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game close
 
 | Command | Writes |
 |---|---|
-| `python tools/fetch_fonts.py` | the source typefaces, into `PDA_THEMES_FONTS` (default `E:/tmp/grim/fonts`) |
+| `python tools/fetch_fonts.py` | the source typefaces, into `PDA_THEMES_FONTS` (default `tools/fonts`); add Font Awesome 6 Free Solid there for `make_grimoire.py` |
 | `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index`), bar (`strip`) and wheel; and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
 | `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `wasteland/` |

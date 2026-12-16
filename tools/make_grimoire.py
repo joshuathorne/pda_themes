@@ -15,7 +15,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "graphics", "grimoire")
-FONTS = os.environ.get("PDA_THEMES_FONTS", "E:/tmp/grim/fonts")
+FONTS = os.environ.get("PDA_THEMES_FONTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"))
 
 # The wheel, design units: its center, and the radii its rings meet at.
 WHEEL = dict(cx=-170, rim=580, ring=566, stone=498, field=222, glass=178, strip=410)
@@ -698,7 +698,7 @@ ICONS = [
     ("grimoire/relics", 0xF084),               # key
     ("demo/demo_g", 0xF121),                   # code
 ]
-FA = "E:/tmp/pylibs/fontawesomefree/static/fontawesomefree/otfs/Font Awesome 6 Free-Solid-900.otf"
+FA = os.path.join(FONTS, "Font Awesome 6 Free-Solid-900.otf")
 
 
 def icons():

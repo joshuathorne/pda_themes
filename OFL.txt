@@ -1,7 +1,4 @@
 Copyright 2020 The Texturina Project Authors (https://github.com/Omnibus-Type/Texturina)
-Copyright 2019, The Grenze Project Authors (https://github.com/Omnibus-Type/Grenze)
-Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jacquard)
-Copyright (c) 2012, Rodrigo Fuenzalida, Nicolas Massi (www.taip.com.ar / abc.taip.com.ar), with Reserved Font Name 'Pirata'
 Copyright 2019 The Manufacturing Consent Project Authors (https://github.com/googlefonts/manufacturing-consent-font)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)
 Copyright 2024 The Voltaire Project Authors (https://github.com/SorkinType/Voltaire)

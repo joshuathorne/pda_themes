@@ -95,8 +95,8 @@ class PDAThemes_Layout : Service
 	}
 
 	// A Simple HUD Add-ons piece under Custom: its X and Y count cells of about 7.2 screen pixels a UI scale step,
-	// in from the sides its alignment names (measured at UI scales 1 and 2: 7.5 and 7.0 across and down at 1,
-	// E:/tmp/layout/pbf_shud*; its ACS ships compiled).
+	// in from the sides its alignment names (measured at UI scales 1 and 2: 7.5 and 7.0 across and down at 1; its
+	// ACS ships compiled).
 	private ui static String SimpleHud(String name, String pre, String menu)
 	{
 		double w = Screen.GetWidth(), h = Screen.GetHeight();

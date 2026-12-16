@@ -1,8 +1,9 @@
 # LAYOUT
 
-The PDA's LAYOUT tab steps aside so the game shows, and lists three things in a panel:
+The PDA's LAYOUT tab steps aside so the game shows, and lists four things in a panel:
 
 - PICTURE: the engine's settings that change the frame (brightness, FOV, scaling and the like), and any whole-screen settings mods add.
+- CONTROLLER: the engine's controller settings, a page per connected controller, and what each stick gives. In a level the look stick turns the view while the level holds still.
 - HUD elements, once a level is fully entered. The player drags one on the game to move it and turns the wheel to size it; the rest of its option menu sits in the panel.
 - IN PLAY: settings mods mark as felt in play, once a level is fully entered. The player pins one and steps it in the game with the Lower and Raise keys.
 

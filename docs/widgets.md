@@ -63,6 +63,7 @@ if (scroll.Inside(mx, my)) { }
 |---|---|
 | `PDA_Chrome.Panel(x, y, w, h, u, sk, alpha = 1)` | sunken content panel |
 | `PDA_Chrome.Meter(x, y, w, h, sk, frac, Color fill, alpha = 1)` | fill bar |
+| `PDA_Stick.Draw(x, y, s, dx, dy, sk, u)` | a stick's output: a square `s` pixels a side with a center cross and a mark at `dx`, `dy`, each -1 to 1, y up |
 | `PDA_Chrome.Header(f, x, y, w, u, context, sk, alpha = 1, textScl = 0, live = false)` | header bar; `live` selects the live status legend; returns its height |
 | `PDA_Chrome.Plate(f, sk, label, x, y, w, h, u, hot, scl, alpha = 1)` | button plate; `scl` is the draw scale, from `PDA_Text.Scale` |
 | `PDA_Chrome.Toggle(x, y, w, h, sk, on, gray, alpha = 1, u = 0)` | on/off switch; the knob's side and fill show the state, never a hue. Pass `u`; 0 takes it from the height |
