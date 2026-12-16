@@ -20,7 +20,7 @@ LAYOUT finds an element on its own when an option menu holds an X and a Y slider
 | `GetStringUI("layout.box", NAME)` | NAME | `"x,y,w,h"`, the element's box now in screen fractions, or `""` |
 | `GetStringUI("layout.show", NAME)` | NAME or `""` | called when the player picks the element, and with `""` when the pick moves away; return `""` |
 | `GetStringUI("layout.ready")` | | `""`, or a short reason the HUD cannot be laid out now, such as `the intro is playing` |
-| `GetStringUI("layout.picture")` | | cvars joined by `\|`, added to PICTURE's Mods page |
+| `GetStringUI("layout.picture")` | | `CVAR` or `CVAR;HELP` joined by `\|`, added to PICTURE's Mods page under a heading of the mod and the title of the menu each shows in; HELP is a line under the row, for a setting the paused frame keeps from showing (`Applies once play resumes.`) |
 | `GetStringUI("layout.play")` | | `"SETTING;LABEL;MIN,MAX;STEP"` records joined by `\|`, listed under IN PLAY |
 
 ## layout.hud fields

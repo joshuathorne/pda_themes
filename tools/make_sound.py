@@ -8,7 +8,7 @@ Run: python tools/make_sound.py [name...]   (needs numpy; no names makes all)
 | bell   | The Dark Sanctum     | one toll, and a window breaking                |
 | rot    | Charnel              | steel groaning, and something wet behind it giving way |
 | pour   | Castle               | blood running down thick, and a thud under it  |
-| signal | Codec                | a call coming in: chirps, then static clearing |
+| signal | Wasteland            | a call coming in: chirps, then static clearing |
 | burn   | Praetor              | a page catching: a draw of air, a flare and a low thump, then embers crackling |
 
 Each sound seeds its own generator from its name, so one made alone matches a full run.

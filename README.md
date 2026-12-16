@@ -12,8 +12,9 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 | `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
 | `pda_themes/sanctum.zs` | `skin.*` | THE DARK SANCTUM theme, for Doom |
 | `pda_themes/castle.zs` | `skin.*` | the CASTLE theme, for Brutal Wolfenstein |
-| `pda_themes/codec.zs` | `skin.*` | the CODEC theme, for Siren |
+| `pda_themes/wasteland.zs` | `skin.*` | the WASTELAND theme, for Ashes |
 | `pda_themes/praetor.zs` | `skin.*` | the PRAETOR theme, for the Doom 4 conversions |
+| `pda_themes/facet.zs` | `skin.*` | the FACET theme, for Siren |
 | `pda_themes/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
 | `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
 | `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
@@ -27,7 +28,7 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 | Heretic | everything, with headings and selections in green; a leaf turns between pages |
 | Hexen | everything, with headings and selections in red; blood runs between pages |
 | BlooM | the themes and the map style. Charnel goes on first |
-| Brutal Wolfenstein, Siren | the same. Castle or Codec goes on first |
+| Brutal Wolfenstein, Ashes | the same. Castle or Wasteland goes on first |
 | The Doom 4 conversions | the same. Praetor goes on first |
 | Doom and others | the same, and the theme stays as it is |
 
@@ -53,10 +54,10 @@ DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game close
 | `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index`), bar (`strip`) and wheel; and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
 | `python tools/make_sanctum.py [name...]` | `graphics/sanctum/`: its rail (`board`, `slot`) and bar (`cornice`, `seat`); and its icons. Needs scipy |
-| `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `codec/` |
+| `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `wasteland/` |
 | `python tools/make_praetor.py [part...]` | `graphics/praetor/` |
-| `python tools/make_wheels.py [theme...]` | the wheels of Charnel and Codec, into `graphics/<theme>/wheel*.png`. Needs VT323 |
-| `python tools/make_bars.py [theme...]` | the bars of Charnel and Castle, and Codec's rail, into `graphics/<theme>/` |
+| `python tools/make_wheels.py [theme...]` | the wheels of Charnel and Wasteland, into `graphics/<theme>/wheel*.png`. Needs VT323 |
+| `python tools/make_bars.py [theme...]` | the bars of Charnel and Castle, and Wasteland's menu, into `graphics/<theme>/` |
 | `python tools/make_fonts.py [FONT...]` | `graphics/themefont/`, `fontdefs.txt`; named faces alone write their glyphs |
 | `python tools/make_sound.py` | `sounds/pda_themes/` |
 | `python ../pda/tools/make_clip.py VIDEO -o clips` | `clips/charnel.ivf`, the SKILLS DEMO clip |

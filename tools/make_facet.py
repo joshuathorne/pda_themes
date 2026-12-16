@@ -1,0 +1,190 @@
+"""Generate the FACET theme's art into graphics/facet/.
+
+Run: python tools/make_facet.py [part...]     (default: every part)
+Needs numpy and Pillow.
+
+| Part   | Files                         | What                                                                      |
+| ground | ground.png                    | a field of triangles over the dimmed game: blue falling from the top right, copper rising from the foot, calmer along it where the hints are read |
+| glass  | panel9, button9, button9_on   | navy glass cut at the top-right and bottom-left corners, edged in steel; a chosen button edged in blue |
+| list   | row9, strip9, cell9_on        | the open name on a blue band, a bar down its left edge; the bar's glass strip and its open cell |
+
+One pixel is a design unit, except the ground. Each part seeds its own generator, so one made alone matches a full
+run.
+"""
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import make_grimoire as mg
+from make_bars import nine, report
+from make_grimoire import solid
+from make_wheels import shape
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "graphics", "facet")
+THEME = "facet"
+
+GLASS = np.array([8, 17, 28.0])
+STEEL = np.array([47, 85, 119.0])
+BLUE = np.array([79, 179, 255.0])
+COPPER = np.array([224, 135, 74.0])
+
+SS = 4
+
+
+def seed(n):
+    mg.rng = np.random.default_rng(n)
+
+
+def save(im, name):
+    os.makedirs(OUT, exist_ok=True)
+    p = os.path.join(OUT, name + ".png")
+    im.save(p, optimize=True)
+    print("%-24s %4dx%-4d" % (THEME + "/" + os.path.basename(p), im.width, im.height))
+
+
+def over(dst, rgb, a):
+    """Lays (rgb, alpha 0..1) over a float RGBA (rgb, alpha 0..1) pair."""
+    drgb, da = dst
+    oa = a + da * (1 - a)
+    orgb = (rgb * a[..., None] + drgb * (da * (1 - a))[..., None]) / np.maximum(oa, 1e-6)[..., None]
+    return orgb, oa
+
+
+def strokes(w, h, segs):
+    """Lines as a coverage mask: each ((x0, y0), (x1, y1), width) drawn at SS times and reduced."""
+    im = Image.new("L", (w * SS, h * SS), 0)
+    d = ImageDraw.Draw(im)
+    for (x0, y0), (x1, y1), t in segs:
+        d.line([(x0 * SS, y0 * SS), (x1 * SS, y1 * SS)], fill=255, width=max(1, int(round(t * SS))))
+    return np.asarray(im.resize((w, h), Image.LANCZOS)).astype(float) / 255
+
+
+def cut(w, h, c, inset=0.0):
+    """The outline points of a box with its top-right and bottom-left corners cut by c."""
+    a, b = inset, inset
+    r, s = w - inset, h - inset
+    return [(a, b), (r - c, b), (r, b + c), (r, s), (a + c, s), (a, s - c)]
+
+
+def edges_of(pts, t, diag=1.414):
+    segs = []
+    for i in range(len(pts)):
+        p, q = pts[i], pts[(i + 1) % len(pts)]
+        slant = abs(p[0] - q[0]) > 0.5 and abs(p[1] - q[1]) > 0.5
+        segs.append((p, q, t * (diag if slant else 1.0)))
+    return segs
+
+
+# The ground: triangles in a staggered grid, each outlined and faintly filled. Blue ones fall from the top right
+# and copper ones rise from the foot; the middle, where the page is read, is left to the dimmed game.
+
+def ground():
+    seed(5101)
+    w, h, step = 1920, 1080, 44
+    rise = step * 0.866
+    rng = mg.rng
+    fill = Image.new("RGBA", (w * 2, h * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(fill)
+    for gy in range(-1, int(h / rise) + 2):
+        for gx in range(-1, w // step + 2):
+            x = gx * step + (step / 2 if gy % 2 else 0)
+            y = gy * rise
+            v = (y + rise / 2) / h
+            # Blue in the top-right corner only; copper from two thirds down, brightest just above the foot and
+            # faint along it, where the hints are read. The middle stays the dimmed game.
+            blue = max(0.0, (x / w) + (1 - v) * 0.8 - 1.05) * 2.2
+            copper = max(0.0, (v - 0.62) / 0.26) ** 1.3 if v < 0.88 else 0.3
+            if rng.random() > 0.4:
+                continue
+            col, k, most = (COPPER, copper, 0.30) if copper > blue else (BLUE, blue, 0.20)
+            if k <= 0:
+                continue
+            a = most * min(1.0, k) * rng.uniform(0.35, 1.0)
+            up = rng.random() < 0.5
+            tri = [(x, y + (rise if up else 0)), (x + step / 2, y + (0 if up else rise)), (x + step, y + (rise if up else 0))]
+            tri = [(px * 2, py * 2) for px, py in tri]
+            c = tuple(int(v) for v in col)
+            d.polygon(tri, fill=c + (int(255 * a / 4),), outline=c + (int(255 * a),), width=2)
+    save(fill.resize((w, h), Image.LANCZOS), "ground")
+
+
+# Glass: navy plates cut at two corners, edged in steel.
+
+def glass():
+    seed(5102)
+
+    # The panel carries its own glass (panelFill=0), so the cut corners stay cut.
+    n, c, ins = 128, 16, 48
+    pts = cut(n, n, c, 0.5)
+    body = shape((n, n), pts)
+    line = strokes(n, n, edges_of(pts, 1.0))
+    rgb = np.broadcast_to(GLASS, (n, n, 3)).copy()
+    a = body * 0.85
+    rgb, a = over((rgb, a), np.broadcast_to(STEEL, (n, n, 3)), line * 0.95)
+    im = solid(rgb, a * 255)
+    insets = (ins, ins, ins, ins)
+    nine(im, insets)
+    save(im, "panel9")
+    report(THEME, "panelArt", "panel9", insets)
+
+    # Buttons, chips and key caps: glass edged in steel; the chosen one blue-tinted, edged in blue.
+    n, c, ins = 40, 6, 12
+    pts = cut(n, n, c, 0.5)
+    body = shape((n, n), pts)
+    for name, on in (("button9", False), ("button9_on", True)):
+        line = strokes(n, n, edges_of(pts, 2.0 if on else 1.0))
+        rgb = np.broadcast_to(np.array([14, 46, 78.0]) if on else np.array([12, 22, 34.0]), (n, n, 3)).copy()
+        a = body * (0.92 if on else 0.88)
+        rgb, a = over((rgb, a), np.broadcast_to(BLUE if on else STEEL, (n, n, 3)), line * (1.0 if on else 0.9))
+        im = solid(rgb, a * 255)
+        insets = (ins, ins, ins, ins)
+        nine(im, insets)
+        save(im, name)
+        report(THEME, "buttonOnArt" if on else "buttonArt", name, insets)
+
+
+# The list and the bar: the open name on a faint blue band with a solid bar down its left edge; along the top or
+# bottom, a strip of the glass, the open cell underlined in blue.
+
+def lists():
+    seed(5103)
+
+    w, h, ins = 48, 28, (8, 6, 8, 6)
+    x = np.ones((h, 1)) * np.arange(w, dtype=float)[None, :]
+    rgb = np.broadcast_to(BLUE, (h, w, 3)).copy()
+    a = np.full((h, w), 0.16)
+    a = np.where(x < 4, 1.0, a)
+    im = solid(rgb, a * 255)
+    nine(im, ins)
+    save(im, "row9")
+    report(THEME, "rowArt", "row9", ins)
+
+    w, h, ins = 64, 24, (12, 5, 12, 5)
+    y = np.arange(h, dtype=float)[:, None] * np.ones((1, w))
+    rgb = np.broadcast_to(GLASS, (h, w, 3)).copy()
+    a = np.full((h, w), 0.85)
+    rgb = np.where((y >= h - 1)[..., None], STEEL, rgb)
+    a = np.where(y >= h - 1, 0.95, a)
+    im = solid(rgb, a * 255)
+    nine(im, ins, sides=False)
+    save(im, "strip9")
+    report(THEME, "barStripArt", "strip9", ins)
+
+    w, h, ins = 32, 28, (6, 6, 6, 6)
+    y = np.arange(h, dtype=float)[:, None] * np.ones((1, w))
+    rgb = np.broadcast_to(BLUE, (h, w, 3)).copy()
+    a = np.where(y >= h - 3, 1.0, 0.16)
+    im = solid(rgb, a * 255)
+    nine(im, ins)
+    save(im, "cell9_on")
+    report(THEME, "barCellOnArt", "cell9_on", ins)
+
+
+PARTS = {"ground": ground, "glass": glass, "list": lists}
+
+if __name__ == "__main__":
+    for p in sys.argv[1:] or list(PARTS):
+        PARTS[p]()

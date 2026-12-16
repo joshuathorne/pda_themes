@@ -3,13 +3,15 @@ PDA Themes credits
 Typefaces, SIL Open Font License 1.1 (OFL.txt)
   GRIMTEXT             drawn from Texturina, The Texturina Project Authors
   GRIMHTIC, GRIMHEXN   drawn from Manufacturing Consent, The Manufacturing Consent Project Authors
-  SANTEXT              drawn from Grenze, The Grenze Project Authors
-  SANHEAD              drawn from Jacquard 24, The Soft Type Project Authors, and Pirata One, Rodrigo Fuenzalida
+  SANTEXT, SANHEAD     drawn from IM FELL English and IM FELL English SC, Igino Marini, with figures from
+                       Cinzel, Natanael Gama
   CHATEXT              drawn from Voltaire, The Voltaire Project Authors
   CASTEXT, CASHEAD     BLOCK, drawn for this mod (tools/blockface.py)
-  CODTEXT, CODHEAD     drawn from VT323, Peter Hull
+  WASTEXT, WASHEAD     drawn from VT323, Peter Hull
   PRATEXT              drawn from Saira, The Saira Project Authors
   PRAHEAD              drawn from Michroma, Vernon Adams
+  FACTEXT              drawn from IBM Plex Sans Condensed, IBM Corp.
+  FACHEAD              drawn from Chakra Petch, Cadson Demak
   wheel and seal signs Noto Sans Symbols, The Noto Project Authors
 
 Icons

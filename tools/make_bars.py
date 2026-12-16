@@ -1,4 +1,4 @@
-"""Generate the bars of Charnel and Castle, and Codec's rail, into graphics/<theme>/.
+"""Generate the bars of Charnel and Castle, and Wasteland's rail, into graphics/<theme>/.
 
 Run: python tools/make_bars.py [theme...]     (default: every theme)
 Needs numpy and Pillow.
@@ -6,7 +6,7 @@ Needs numpy and Pillow.
 | Theme   | Files                       | What                                                                     |
 | charnel | strip9, vertebra*, cord9*   | the bar as a spine: a vertebra for each destination on a cord of sinew, in a rusted iron strip |
 | castle  | lintel9, banner9*           | the bar as banners hung from a lintel of blue stone, the open one let down its full length |
-| codec   | lcd9, lcdrow9, lcdcursor*   | the rail as a radio's channel list: an LCD panel, the open channel lit, a blinking cursor |
+| wasteland | lcd9, lcdrow9, lcdcursor* | the rail as a radio's channel list: an LCD panel, the open channel lit, a blinking cursor |
 
 One pixel is a design unit. A bar's art is drawn for the top edge, and the PDA mirrors it at the bottom
 (pda_classes/widgets/bar.txt). A strip's top and bottom bands are the room the bar keeps along its long sides;
@@ -193,9 +193,9 @@ def castle():
         report("castle", "barCellOnArt" if on else "barCellArt", name, ins)
 
 
-# Codec: the rail as a radio's channel list (PDA_List).
+# Wasteland: the menu as a radio's channel list (PDA_List).
 
-def codec():
+def wasteland():
     seed(3203)
 
     # The panel: navy, ruled in dim green, an orange tick at each corner.
@@ -211,8 +211,8 @@ def codec():
     im = solid(rgb, a)
     ins = (k + 2, k + 2, k + 2, k + 2)
     nine(im, ins)
-    save(im, "codec", "lcd9")
-    report("codec", "navArt", "lcd9", ins)
+    save(im, "wasteland", "lcd9")
+    report("wasteland", "navArt", "lcd9", ins)
 
     # The open channel: an LCD band, its edge facing the panel's side lit green.
     w, h = 64, 24
@@ -223,18 +223,18 @@ def codec():
     im = solid(rgb, np.full((h, w), 240.0))
     ins = (6, 3, 3, 3)
     nine(im, ins)
-    save(im, "codec", "lcdrow9")
-    report("codec", "rowArt", "lcdrow9", ins)
+    save(im, "wasteland", "lcdrow9")
+    report("wasteland", "rowArt", "lcdrow9", ins)
 
     # The cursor: two chevrons in LCD green, and the frame it blinks to, dimmed.
     w, h = 36, 14
     m = np.maximum(shape((w, h), [(4, 1), (14, 7), (4, 13), (8, 13), (18, 7), (8, 1)]),
                    shape((w, h), [(18, 1), (28, 7), (18, 13), (22, 13), (32, 7), (22, 1)]))
     for name, k in (("lcdcursor0", 1.0), ("lcdcursor1", 0.35)):
-        save(glow(solid(np.broadcast_to(GREEN, (h, w, 3)), m * 255 * k), 2, 0.8 * k), "codec", name)
+        save(glow(solid(np.broadcast_to(GREEN, (h, w, 3)), m * 255 * k), 2, 0.8 * k), "wasteland", name)
 
 
-THEMES = {"charnel": charnel, "castle": castle, "codec": codec}
+THEMES = {"charnel": charnel, "castle": castle, "wasteland": wasteland}
 
 if __name__ == "__main__":
     for t in sys.argv[1:] or list(THEMES):

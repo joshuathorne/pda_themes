@@ -23,8 +23,9 @@ class PDAThemes_Handler : StaticEventHandler
 		if(gameinfo.gametype & GAME_Raven) return PDAThemes_Grimoire.NAME;
 		if(PDAThemes_Charnel.Playing()) return PDAThemes_Charnel.NAME;
 		if(PDAThemes_Castle.Playing()) return PDAThemes_Castle.NAME;
-		if(PDAThemes_Codec.Playing()) return PDAThemes_Codec.NAME;
+		if(PDAThemes_Wasteland.Playing()) return PDAThemes_Wasteland.NAME;
 		if(PDAThemes_Praetor.Playing()) return PDAThemes_Praetor.NAME;
+		if(PDAThemes_Facet.Playing()) return PDAThemes_Facet.NAME;
 
 		return "";
 	}

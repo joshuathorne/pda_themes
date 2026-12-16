@@ -15,9 +15,9 @@ SanctumSoot
 	#524A3A  #8E8468
 }
 
-SanctumEmber
+SanctumRubric
 {
-	#8C2404  #FFC060
+	#3E0C08  #B4402E
 }
 
 // Of the Charnel theme, with restText.
@@ -67,23 +67,23 @@ CastleGold
 	#B06A08  #FFE860
 }
 
-// Of the Codec theme: green text, and red for what matters.
-CodecSignal
+// Of the Wasteland theme: green text, and red for what matters.
+WastelandSignal
 {
 	#1E3A1C  #70D064
 }
 
-CodecStatic
+WastelandStatic
 {
 	#203A22  #4E8C48
 }
 
-CodecNoise
+WastelandNoise
 {
 	#182818  #34603A
 }
 
-CodecAlert
+WastelandAlert
 {
 	#7A3A10  #F0A040
 }
@@ -107,4 +107,25 @@ PraetorDim
 PraetorAmber
 {
 	#B86A14  #FFD690
+}
+
+// Of the FACET theme: white to slate, and blue for what is chosen and counted.
+FacetWhite
+{
+	#9AAAB8  #F2F8FF
+}
+
+FacetGray
+{
+	#5E7184  #B4C4D4
+}
+
+FacetDim
+{
+	#34465A  #71859A
+}
+
+FacetBlue
+{
+	#2A6FB0  #9AD4FF
 }

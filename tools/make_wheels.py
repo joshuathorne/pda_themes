@@ -1,11 +1,11 @@
-"""Generate the wheels of Charnel and Codec (the PDA's wheel art slots) into graphics/<theme>/.
+"""Generate the wheels of Charnel and Wasteland (the PDA's wheel art slots) into graphics/<theme>/.
 
 Run: python tools/make_wheels.py [theme...]     (default: every theme)
 Needs numpy and Pillow, and VT323 in FONTS (tools/fetch_fonts.py).
 
 | Theme   | The wheel                                                                                |
 | charnel | a flesh gear: rusted plate, a ring of meat, saw teeth that turn, bolt seats, a meat hook  |
-| codec   | a radio tuner: navy field, an LCD strip, a frequency scale by the hub that turns, a needle |
+| wasteland | a radio tuner: navy field, an LCD strip, a frequency scale by the hub that turns, a needle |
 
 One pixel is a design unit. The wheel's geometry is the PDA's (make_grimoire.py, WHEEL): still art starts at
 the screen's edge with the center off it; turning art centers on the center. Each theme draws from a
@@ -189,7 +189,7 @@ GREEN = np.array([84, 224, 104.0])
 ORANGE = np.array([232, 150, 52.0])
 
 
-def codec():
+def wasteland():
     seed(3103)
     r, th = polar(W, H, CX, H / 2)
     lit = np.clip(1 - np.abs(th) / 60, 0, 1) ** 1.4
@@ -204,7 +204,7 @@ def codec():
     li, sp = light(hgt, 1.0, 0.35)
     k = band(r, TROUGH[1] + 1, RIM)[..., None]
     rgb = rgb * (1 - k) + (np.array([62, 60, 84.0]) * li[..., None] + (sp * 50)[..., None]) * k
-    save(drop(solid(ends(rgb, th), still_alpha(r))), "codec", "wheel")
+    save(drop(solid(ends(rgb, th), still_alpha(r))), "wasteland", "wheel")
 
     # What turns, inside the wheel's reach: ticks on the bezel every 1.5 degrees, and by the hub, where the needle
     # crosses it, a frequency scale with a figure every 15 degrees along it.
@@ -225,7 +225,7 @@ def codec():
         px = n / 2 + (HUB + 26) * math.cos(math.radians(ang))
         py = n / 2 + (HUB + 26) * math.sin(math.radians(ang))
         im.alpha_composite(t, (int(px - t.width / 2), int(py - t.height / 2)))
-    save(glow(im, 2, 0.6), "codec", "wheel_rim")
+    save(glow(im, 2, 0.6), "wasteland", "wheel_rim")
 
     # Seats: an LCD cell, and the open one lit green.
     s = 52
@@ -235,7 +235,7 @@ def codec():
         fill = GREEN * 0.45 if on else LCD
         rgb = np.broadcast_to(fill, (s, s, 3)) * (1 - edge[..., None]) + (GREEN if on else GREEN * 0.5) * edge[..., None]
         im = solid(rgb, box * 255)
-        save(glow(im, 3, 0.8) if on else im, "codec", name)
+        save(glow(im, 3, 0.8) if on else im, "wasteland", name)
 
     # The pointer: a tuner's needle on its pivot.
     w, h = 128, 28
@@ -244,10 +244,10 @@ def codec():
     pivot = np.clip(8 - np.hypot(xx - 14, yy - 14), 0, 1)
     m = np.maximum(needle, pivot)
     rgb = np.where((pivot > 0.5)[..., None], np.array([180, 176, 200.0]), ORANGE)
-    save(glow(solid(rgb, m * 255), 3, 0.9), "codec", "wheel_pointer")
+    save(glow(solid(rgb, m * 255), 3, 0.9), "wasteland", "wheel_pointer")
 
 
-THEMES = {"charnel": charnel, "codec": codec}
+THEMES = {"charnel": charnel, "wasteland": wasteland}
 
 if __name__ == "__main__":
     for t in sys.argv[1:] or list(THEMES):

@@ -9,15 +9,17 @@ Needs numpy and Pillow, and the sources below in FONTS (tools/fetch_fonts.py). A
 | GRIMTEXT | Texturina SemiBold    | the device's text (skin role `face`)            |
 | GRIMHTIC | Manufacturing Consent | headings, carved green, in Heretic (`headFace`) |
 | GRIMHEXN | Manufacturing Consent | the same, carved red, in Hexen                  |
-| SANTEXT  | Grenze SemiBold       | The Dark Sanctum's text                         |
-| SANHEAD  | Jacquard 24           | The Dark Sanctum's headings: blackletter in pixels |
+| SANTEXT  | IM Fell English       | The Dark Sanctum's text; figures from Cinzel     |
+| SANHEAD  | IM Fell English SC    | The Dark Sanctum's headings; figures from Cinzel |
 | CHATEXT  | Voltaire              | Charnel's text                                  |
 | CHAHEAD  | LETTERS below         | Charnel's headings, drawn after the Glasgow School |
 | CASTEXT, CASHEAD | BLOCK (blockface.py) | Castle: a pixel face drawn here after Wolfenstein's menus, flat; white text, yellow headings |
-| CODTEXT  | VT323                 | Codec's text: Siren's codec green, in pixels    |
-| CODHEAD  | VT323 at twice its grid, a pixel heavier | Codec's headings: the orange of its speaker names |
+| WASTEXT  | VT323 at 25 pixels, the size its dot grid lands on whole pixels, each dot 2 units | Wasteland's text: terminal green, in pixels (textPixel=2) |
+| WASHEAD  | VT323 on the same grid | Wasteland's headings, in orange |
 | PRATEXT  | Saira Medium, semi-expanded | PRAETOR's text                                |
 | PRAHEAD  | Michroma              | PRAETOR's headings: wide, square capitals, white to steel |
+| FACTEXT  | IBM Plex Sans Condensed | FACET's text                                  |
+| FACHEAD  | Chakra Petch          | FACET's headings: squared, cut corners, white to steel |
 
 Capitals alone are unreadable in blackletter, so a heading's A-Z are small letters, as in the
 games' own FONTB. The text is 65 units tall, as the PDA's layouts expect
@@ -117,58 +119,6 @@ def masks(font, chars, shape, gap, tall):
 
 # The room round a letter for its edge.
 EDGE = 4
-
-
-# Jacquard 24 at one pixel of the design to one of the image, and the image's pixels to one of those.
-JACQUARD_PX = 43
-JACQUARD_K = 3
-
-# Capitals that read as others in Jacquard, taken from Pirata One at this size.
-PIRATA, PIRATA_PX = "AEOQUVXY", 36
-
-
-def drawn(path, chars):
-    """Glyphs of a face drawn in pixels, as masks with EDGE round them."""
-    font = ImageFont.truetype(os.path.join(FONTS, path), JACQUARD_PX)
-    other = ImageFont.truetype(os.path.join(FONTS, "PirataOne-Regular.ttf"), PIRATA_PX)
-    base, raw = font, {}
-    for c in chars:
-        font = other if c in PIRATA else base
-        im = Image.new("1", (120, 90), 0)
-        d = ImageDraw.Draw(im)
-        d.fontmode = "1"
-        d.text((30, 60), c, font=font, fill=1, anchor="ls")
-        raw[c] = im.convert("L")
-    main = [raw[c].getbbox() for c in chars if c.isalnum()]
-    top, bot = min(b[1] for b in main), max(b[3] for b in main)
-    k = JACQUARD_K
-    out = {}
-    for c, im in raw.items():
-        b = im.getbbox()
-        x1 = max(b[2], 30 + int(round((other if c in PIRATA else base).getlength(c))))
-        g = im.crop((min(b[0], 30), top, x1, bot))
-        g = g.resize((g.width * k, g.height * k), Image.NEAREST)
-        cell = Image.new("L", (g.width + EDGE * 2, g.height + EDGE * 2), 0)
-        cell.paste(g, (EDGE, EDGE))
-        out[c] = cell
-    return out, int(base.getlength(" ") * k)
-
-
-def ember(m):
-    """A letter drawn off the fire: yellow at its head, blood at its foot, edged in black."""
-    a = np.asarray(m).astype(float)
-    h, w = a.shape
-    y = np.clip((np.arange(h)[:, None] - h * 0.18) / (h * 0.56), 0, 1)
-    hot, mid, low = np.array([255, 206, 104.0]), np.array([226, 88, 22.0]), np.array([150, 18, 8.0])
-    rgb = np.where((y < 0.5)[..., None], hot + (mid - hot) * (y * 2)[..., None], mid + (low - mid) * (y * 2 - 1)[..., None])
-    rgb = np.broadcast_to(rgb, (h, w, 3)) * (0.96 + noise(h, w, 8, 3) * 0.22)[..., None]
-    # Each pixel of the letter is cut square, and lit on its head.
-    lit = (a > 127) & (np.roll(a, JACQUARD_K, 0) < 128)
-    rgb = np.where(lit[..., None], np.minimum(255, rgb * 1.25 + 24), rgb)
-    edge = np.asarray(m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(0.8))).astype(float)
-    out = solid(np.broadcast_to(np.array([16, 3, 1.0]), (h, w, 3)), edge)
-    out.alpha_composite(solid(rgb, a))
-    return out
 
 
 def pixel(path, chars, px, k, weight=None, thick=1, track=1):
@@ -382,20 +332,44 @@ FACES = [
      lambda m: carved(m, (58, 112, 46), (96, 150, 70)), 4, HEAD_TALL),
     ("GRIMHEXN", "GRX", "ManufacturingConsent-Regular.ttf", None, str.lower,
      lambda m: carved(m, (150, 26, 20), (190, 70, 50)), 4, HEAD_TALL),
-    ("SANTEXT", "SNT", "Grenze.ttf", 620, dash, text_glyph, 2, TALL),
-    ("SANHEAD", "SNH", "Jacquard24-Regular.ttf", None, "drawn", ember, EDGE * 2, None),
+    ("SANTEXT", "SNT", "IMFellEnglish-Regular.ttf", None, dash, text_glyph, 2, TALL),
+    ("SANHEAD", "SNH", "IMFellEnglishSC-Regular.ttf", None, dash, text_glyph, 2, HEAD_TALL),
     ("CHATEXT", "BLT", "Voltaire-Regular.ttf", None, dash, lambda m: text_glyph(heavier(m)), 3, TALL),
     ("CHAHEAD", "BLH", "Voltaire-Regular.ttf", None, "pen", gore, 0, HEAD_TALL),
     ("CASTEXT", "XCT", None, None, "block", flat((236, 236, 236)), EDGE * 2, 3),
     ("CASHEAD", "XCH", None, None, "block", flat((249, 233, 0)), EDGE * 2, 3),
-    ("CODTEXT", "XST", "VT323-Regular.ttf", None, "pixel", flat((236, 236, 236)), EDGE * 2, (20, 3, 0)),
-    ("CODHEAD", "XSH", "VT323-Regular.ttf", None, "pixel", flat((232, 150, 52)), EDGE * 2, (40, 2, 1)),
+    ("WASTEXT", "XST", "VT323-Regular.ttf", None, "pixel", flat((236, 236, 236)), EDGE * 2, (25, 2, 0, 0)),
+    ("WASHEAD", "XSH", "VT323-Regular.ttf", None, "pixel", flat((232, 150, 52)), EDGE * 2, (25, 2, 0, 0)),
     ("PRATEXT", "PRT", "Saira.ttf", (500, 112), dash, text_glyph, 2, TALL),
     ("PRAHEAD", "PRH", "Michroma-Regular.ttf", None, dash, steel_glyph, 2, TALL),
+    ("FACTEXT", "FCT", "IBMPlexSansCondensed-Regular.ttf", None, dash, text_glyph, 2, TALL),
+    ("FACHEAD", "FCH", "ChakraPetch-Regular.ttf", None, dash, steel_glyph, 2, TALL),
 ]
 
 # Glyph sets reshaped before they are painted.
-RESHAPE = {}
+def fell(glyphs):
+    """IM Fell's figures are old-style, where 0 reads as an o, and it has no lining set: Cinzel's figures stand in,
+    at IM Fell's capital height on its baseline. Its Q and small q sweep a tail under the next letter, which reads as
+    a rule after them: each ends at its O's width."""
+    ref = glyphs["H"]
+    cap = ref.getbbox()
+    cz, _ = masks(load("Cinzel.ttf"), string.digits + "H", dash, 2, ref.height)
+    zh = cz["H"].getbbox()
+    k = (cap[3] - cap[1]) / (zh[3] - zh[1]) * 0.96
+    side = max(2, int(ref.width * 0.07))
+    for d in string.digits:
+        ink = cz[d].crop(cz[d].getbbox())
+        ink = ink.resize((max(1, int(ink.width * k)), max(1, int(ink.height * k))), Image.LANCZOS)
+        cell = Image.new("L", (ink.width + side * 2, ref.height), 0)
+        cell.paste(ink, (side, cap[3] - ink.height))
+        glyphs[d] = cell
+    for q, o in (("Q", "O"), ("q", "o")):
+        if q in glyphs and o in glyphs and glyphs[q].width > glyphs[o].width:
+            glyphs[q] = glyphs[q].crop((0, 0, glyphs[o].width, glyphs[q].height))
+    return glyphs
+
+
+RESHAPE = {"SANTEXT": fell, "SANHEAD": fell}
 
 # Kerning of the faces whose paint pads a glyph for its edge or drop: the pad overlaps the next letter.
 KERN = {}
@@ -418,12 +392,10 @@ def main():
         if shape == "pen":
             glyphs, space = penned(chars, path, tall)
         elif shape == "pixel":
-            glyphs, space = pixel(path, chars, *tall[:2], weight=weight, thick=tall[2] if len(tall) > 2 else 1)
+            glyphs, space = pixel(path, chars, *tall[:2], weight=weight, thick=tall[2] if len(tall) > 2 else 1,
+                                  track=tall[3] if len(tall) > 3 else 1)
         elif shape == "block":
             glyphs, space = blocked(chars, tall)
-        elif shape == "drawn":
-            glyphs, space = drawn(path, chars)
-            space += gap
         else:
             font = load(lining(path) if weight else path, weight)
             glyphs, space = masks(font, chars, shape, gap, tall)

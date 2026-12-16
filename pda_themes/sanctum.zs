@@ -1,5 +1,5 @@
-// THE DARK SANCTUM: skin.* (docs/themes.md). Doom's hell, in church: green marble, candles, and
-// a rose window that breaks between pages.
+// THE DARK SANCTUM: skin.* (docs/themes.md). Doom's hell, in church: a nave in near-darkness behind the page, one
+// candle on its altar, headings in red as a missal's rubrics, and a shadow that passes down the screen between pages.
 class PDAThemes_Sanctum : Service
 {
 	const NAME = "THE DARK SANCTUM";
@@ -9,69 +9,52 @@ class PDAThemes_Sanctum : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "Doom";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Rail() .. Bar();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Rail();
 		if(request == "skin.map")   return Map();
 
 		return "";
 	}
 
+	// Black, ash and bone; dried blood where a choice stands, candlelight only at the cursor.
 	private clearscope static String Colors()
 	{
-		return "ground=060504|dim=1.0"
-			.. "|chassis=1c1914|glass=080706|glassEdge=a89470|well=040303"
-			.. "|rule=6a543a|divider=40342a|scan=40342a"
-			.. "|accent=e0641c|accentDim=5a3018|select=4c120a|hover=2c100a"
-			.. "|glow=4a1c08|seek=420a08|flash=2c1006|flare=ffb050"
-			.. "|ink=e6dac0|inkDim=8e8268|inkHover=ffffffff"
-			.. "|cursor=ff7a24|absent=48423a"
-			.. "|panelFill=0.66|ringScale=0.6";
+		return "ground=030303|dim=1.0"
+			.. "|chassis=0a0908|glass=060505|glassEdge=2e2a26|well=020202"
+			.. "|rule=2a2622|divider=1a1816|scan=1a1816"
+			.. "|accent=8a2a1c|accentDim=3a120c|select=2a0c08|hover=160806"
+			.. "|glow=2a0c08|seek=3a0a06|flash=0a0404|flare=c8853a"
+			.. "|ink=cfc6b4|inkDim=6e665a|inkHover=ffffffff"
+			.. "|cursor=c8853a|absent=2a2622"
+			.. "|panelFill=0.80|ringScale=0.6";
 	}
 
+	// An old hymnal's type: IM Fell for the text, its small capitals for headings, which stand in red.
 	private clearscope static String Type()
 	{
 		return "|face=SANTEXT|headFace=SANHEAD|textScale=1.25|smallCaps=1"
-			.. "|whiteText=SanctumBone|grayText=SanctumAsh|dimText=SanctumSoot|goldText=SanctumEmber";
+			.. "|whiteText=SanctumBone|grayText=SanctumAsh|dimText=SanctumSoot|goldText=SanctumRubric";
 	}
 
 	private clearscope static String Page()
 	{
-		return "|header=0|frameRules=0"
+		return "|header=0|frameRules=0|controlForm=bevel"
 			.. "|groundArt=graphics/sanctum/ground.jpg"
-			.. "|cornerArt=graphics/sanctum/corner.png"
-			.. "|panelArt=graphics/sanctum/panel9.png,18,18,18,18"
-			.. "|controlForm=bevel"
-			.. "|footArt=graphics/sanctum/beads.png"
-			.. "|lifeArt=graphics/sanctum/skull.png"
-			// Between pages a window breaks.
-			.. "|shatterArt=graphics/sanctum/window.jpg|cue=pda_themes/bell"
-			.. "|emblem=graphics/sanctum/emblem.png"
-			.. "|emblemAlpha=0.16|emblemFrac=0.86|emblemBiasX=0.5";
+			// Between pages a shadow passes down the screen, under a bell (tools/make_sanctum.py, shadow_sheet).
+			.. "|bleedArt=graphics/sanctum/shadow.png|cue=pda_themes/bell";
 	}
 
-	// The rail, down the right: a hymn board of black marble, each destination in a slot between brass rails,
-	// the open one's lit by candlelight (tools/make_sanctum.py, board, slot).
+	// The rail, down the right, unframed.
 	private clearscope static String Rail()
 	{
-		return "|nav=rail|railEdge=right|railText=1.3|iconSuffix=_s"
-			.. "|navArt=graphics/sanctum/board9.png,18,120,18,48"
-			.. "|railCellArt=graphics/sanctum/slot9.png,14,35,14,35"
-			.. "|railCellOnArt=graphics/sanctum/slot9_on.png,14,35,14,35";
+		return "|nav=rail|railEdge=right|railText=1.3|iconSuffix=_s";
 	}
 
-	// The bar: a cornice of green marble, each destination in the wheel's quatrefoil, the open one's alight
-	// (tools/make_sanctum.py, cornice).
-	private clearscope static String Bar()
-	{
-		return "|barText=1.15|barStripArt=graphics/sanctum/cornice9.png,44,10,44,12"
-			.. "|barSeatArt=graphics/sanctum/seat.png|barSeatOnArt=graphics/sanctum/seat_on.png";
-	}
-
-	// Marble by candlelight.
+	// Stone by one candle.
 	private clearscope static String Map()
 	{
-		return "wall=a8a880|edge=4c4a38|secret=d8a040|missed=80501c"
-			.. "|awake=ff3a14|asleep=8c2410|friend=88a8a0|item=d0b47c|you=ffc878"
-			.. "|dark=0.5|lampReach=600|awakeReach=210|asleepReach=80|pulse=0.6"
-			.. "|cone=0.26|coneReach=540|glow=1.15";
+		return "wall=8a8470|edge=3a382c|secret=b08a40|missed=60401c"
+			.. "|awake=c8301a|asleep=6a1c10|friend=78908a|item=a8946a|you=d8b070"
+			.. "|dark=0.62|lampReach=560|awakeReach=200|asleepReach=80|pulse=0.5"
+			.. "|cone=0.24|coneReach=500|glow=0.9";
 	}
 }

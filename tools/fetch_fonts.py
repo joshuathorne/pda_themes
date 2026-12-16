@@ -11,14 +11,16 @@ BASE = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 FONTS = {
     "Texturina.ttf": "texturina/Texturina%5Bopsz,wght%5D.ttf",
     "ManufacturingConsent-Regular.ttf": "manufacturingconsent/ManufacturingConsent-Regular.ttf",
-    "Grenze.ttf": "grenze/Grenze%5Bwght%5D.ttf",
-    "Jacquard24-Regular.ttf": "jacquard24/Jacquard24-Regular.ttf",
-    "PirataOne-Regular.ttf": "pirataone/PirataOne-Regular.ttf",
     "Voltaire-Regular.ttf": "voltaire/Voltaire-Regular.ttf",
     "NotoSansSymbols.ttf": "notosanssymbols/NotoSansSymbols%5Bwght%5D.ttf",
     "VT323-Regular.ttf": "vt323/VT323-Regular.ttf",
     "Saira.ttf": "saira/Saira%5Bwdth,wght%5D.ttf",
     "Michroma-Regular.ttf": "michroma/Michroma-Regular.ttf",
+    "IMFellEnglish-Regular.ttf": "imfellenglish/IMFeENrm28P.ttf",
+    "IMFellEnglishSC-Regular.ttf": "imfellenglishsc/IMFeENsc28P.ttf",
+    "Cinzel.ttf": "cinzel/Cinzel%5Bwght%5D.ttf",
+    "IBMPlexSansCondensed-Regular.ttf": "ibmplexsanscondensed/IBMPlexSansCondensed-Regular.ttf",
+    "ChakraPetch-Regular.ttf": "chakrapetch/ChakraPetch-Regular.ttf",
 }
 
 if __name__ == "__main__":

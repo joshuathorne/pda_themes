@@ -5,7 +5,7 @@ Needs numpy and Pillow.
 
 | Theme       | For          | Images |
 | castle      | Wolfenstein  | ground.jpg (blue stone, sconces), panel9, button9, button9_on, nav9 (red menu field), icon9, row9 |
-| codec       | Siren        | ground.jpg (navy dark, grid, pixel blocks, scanlines), panel9 (codec box), buttons, ring (portrait ring) |
+| wasteland   | Ashes        | ground.jpg (navy dark, grid, pixel blocks, scanlines), panel9 (box), buttons, ring (portrait ring) |
 
 Castle's bleed is the Grimoire's blood sheet (make_grimoire.py, blood). Nothing here is taken from the games:
 each image is drawn after what the game shows, in its colors.
@@ -289,12 +289,12 @@ def castle_nav():
     save(stretchable(solid(np.zeros((h, w, 3)), a), (6, 6, 6, 6)), "castle", "row9")
 
 
-# Codec: Siren's olive dark, a transmission's navy panels and hairlines, its bracket.
+# Wasteland: an olive dark, a transmission's navy panels and hairlines, its bracket.
 
 
 
-def codec_ground():
-    """Siren's dark: near-black navy, the grid behind its codec portrait, a face broken into pixel blocks as
+def wasteland_ground():
+    """The dark: near-black navy, the grid behind a portrait, a face broken into pixel blocks as
     its title breaks one, and scanlines."""
     h, w = 1080, 1920
     yy, xx = grid(h, w)
@@ -312,25 +312,25 @@ def codec_ground():
     rgb *= (0.84 + 0.16 * (yy % 4 < 2))[..., None]
     rgb *= reading(h, w, lit=0.95, dark=0.40)
     rgb += rnd.normal(0, 1.2, (h, w, 1))
-    save(opaque(rgb), "codec", "ground", jpg=90)
+    save(opaque(rgb), "wasteland", "ground", jpg=90)
 
 
-def codec_panels():
-    """Siren's codec boxes: flat navy-black, a lighter line along the head."""
+def wasteland_panels():
+    """Its boxes: flat navy-black, a lighter line along the head."""
     n = 48
     yy, xx = grid(n, n)
     rgb = np.broadcast_to(np.array([24, 22, 34.0]), (n, n, 3)).copy()
     rgb[yy < 2] = np.array([52, 50, 72.0])
-    save(stretchable(solid(rgb, np.full((n, n), 236.0)), (6, 6, 6, 6)), "codec", "panel9")
+    save(stretchable(solid(rgb, np.full((n, n), 236.0)), (6, 6, 6, 6)), "wasteland", "panel9")
     for name, face, edge in (("button9", (30, 28, 42), (52, 50, 72)), ("button9_on", (40, 32, 30), (232, 150, 52))):
         rgb = np.broadcast_to(np.array(face, float), (n, n, 3)).copy()
         e = np.minimum.reduce([xx, yy, n - 1 - xx, n - 1 - yy])
         rgb[e < 2] = np.array(edge, float)
-        save(stretchable(solid(rgb, np.full((n, n), 245.0)), (6, 6, 6, 6)), "codec", name)
+        save(stretchable(solid(rgb, np.full((n, n), 245.0)), (6, 6, 6, 6)), "wasteland", name)
 
 
-def codec_ring():
-    """The ring a codec portrait sits in: lavender blue, glowing, open in the middle."""
+def wasteland_ring():
+    """The ring a portrait sits in: lavender blue, glowing, open in the middle."""
     n = 96
     yy, xx = grid(n, n)
     d = np.hypot(xx - n / 2 + 0.5, yy - n / 2 + 0.5)
@@ -339,12 +339,12 @@ def codec_ring():
     a = np.clip(ring + glow, 0, 1) * 255
     rgb = np.array([140, 150, 250.0])[None, None] * np.ones((n, n, 1))
     rgb = rgb + (np.array([255, 255, 255.0]) - rgb) * (ring[..., None] * 0.35)
-    save(solid(rgb, a), "codec", "ring")
+    save(solid(rgb, a), "wasteland", "ring")
 
 
 THEMES = {
     "castle": (castle_ground, castle_panels, castle_nav),
-    "codec": (codec_ground, codec_panels, codec_ring),
+    "wasteland": (wasteland_ground, wasteland_panels, wasteland_ring),
 }
 
 
