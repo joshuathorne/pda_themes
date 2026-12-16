@@ -16,7 +16,7 @@ class MyMod_PDA : Service
 	{
 		// A theme
 		if (request == "skin.name")  return "MY MOD RED";
-		if (request == "skin.base")  return "station";
+		if (request == "skin.base")  return "plain";
 		if (request == "skin.roles") return "accent=ff4040|rule=802020";
 
 		// A tab

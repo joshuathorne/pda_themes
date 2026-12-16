@@ -30,7 +30,7 @@ A Service that answers `pda.tab` gets a tab, which the PDA's source calls a dest
 | CONTEXTS | no | bitmask; default 7; 0 also means 7 |
 | ICON | no | texture path with extension inside your pk3; the page's `IconFor(tab)` wins over it |
 
-An icon is a 72 pixel square. A theme with `iconSuffix` tries that file first: UAC Station shows `demo_r.png` for `demo.png`.
+An icon is a 72 pixel square. A theme with `iconSuffix` tries that file first: DEFAULT, with `iconSuffix=_r`, shows `demo_r.png` for `demo.png`.
 
 | Context | Bit |
 |---|---|

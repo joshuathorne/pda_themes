@@ -8,7 +8,6 @@ Run: python tools/make_sound.py [name...]   (needs numpy; no names makes all)
 | rot    | Charnel              | steel groaning, and something wet behind it giving way |
 | pour   | Castle               | blood running down thick, and a thud under it  |
 | signal | Wasteland            | a call coming in: chirps, then static clearing |
-| burn   | Praetor              | a page catching: a draw of air, a flare and a low thump, then embers crackling |
 
 Each sound seeds its own generator from its name, so one made alone matches a full run.
 """
@@ -198,22 +197,7 @@ def signal():
     write("signal", x, 0.15)
 
 
-def burn():
-    seed("burn")
-    t = span(0.7)
-    # It catches: air drawn in, then the flare over the first tenth of the char.
-    x = air(t, 160, 2400) * bump(t, 0.10, 0.05, 0.20) * 0.9
-    x += air(t, 2200, 9000) * bump(t, 0.14, 0.05, 0.16) * 0.22
-    # A low thump as it goes up.
-    u = span(0.3)
-    add(x, 0.05, np.sin(2 * np.pi * (50 + 42 * np.exp(-u * 24)) * u) * np.exp(-u * 15) * 0.9)
-    # The embers crackle while the page burns through (0.45 s at turnPace 2).
-    for _ in range(80):
-        add(x, abs(rng.normal(0.28, 0.13)), grain(1400, 0.4 + rng.random()))
-    write("burn", x, 0.16)
-
-
-ALL = (page, splash, rot, pour, signal, burn)
+ALL = (page, splash, rot, pour, signal)
 
 if __name__ == "__main__":
     import sys

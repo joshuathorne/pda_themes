@@ -14,10 +14,6 @@ FONTS = {
     "Voltaire-Regular.ttf": "voltaire/Voltaire-Regular.ttf",
     "NotoSansSymbols.ttf": "notosanssymbols/NotoSansSymbols%5Bwght%5D.ttf",
     "VT323-Regular.ttf": "vt323/VT323-Regular.ttf",
-    "Saira.ttf": "saira/Saira%5Bwdth,wght%5D.ttf",
-    "Michroma-Regular.ttf": "michroma/Michroma-Regular.ttf",
-    "IBMPlexSansCondensed-Regular.ttf": "ibmplexsanscondensed/IBMPlexSansCondensed-Regular.ttf",
-    "ChakraPetch-Regular.ttf": "chakrapetch/ChakraPetch-Regular.ttf",
 }
 
 if __name__ == "__main__":

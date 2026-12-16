@@ -1,6 +1,8 @@
 # PDA Themes
 
-Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM, Doom, Brutal Wolfenstein, Ashes, Doom 64: Unseen Evil, Siren, Total Chaos and the Doom 4 conversions, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
+Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM, Brutal Wolfenstein and Ashes, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
+
+The PDA carries its own themes: DEFAULT, GHOST, FACET for Siren and PRAETOR for the Doom 4 conversions.
 
 Everything here is a `Service` answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
 
@@ -12,12 +14,11 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 | `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
 | `pda_themes/castle.zs` | `skin.*` | the CASTLE theme, for Brutal Wolfenstein |
 | `pda_themes/wasteland.zs` | `skin.*` | the WASTELAND theme, for Ashes |
-| `pda_themes/praetor.zs` | `skin.*` | the PRAETOR theme, for the Doom 4 conversions |
-| `pda_themes/facet.zs` | `skin.*` | the FACET theme, for Siren |
 | `pda_themes/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
 | `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
 | `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
 | `pda_themes/skills.zs` | `guide.*` | SKILLS pages for the game being played |
+| `pda_themes/layout.zs` | `layout.*` | LAYOUT's HUD elements, picture settings and settings felt in play for public mods that answer none themselves |
 | `pda_themes/demo.zs` | `pda.*`, every layout | DEMO: an example of everything a tab can do |
 | `pda_themes/demoskills.zs` | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show |
 | `pda_themes/handler.zs` | | puts on the theme made for the game once, and uses a puzzle item for RELICS (`event:`) |
@@ -28,12 +29,11 @@ Everything here is a `Service` answer, or an image, font or sound of this mod's 
 | Hexen | everything, with headings and selections in red; blood runs between pages |
 | BlooM | the themes and the map style. Charnel goes on first |
 | Brutal Wolfenstein, Ashes | the same. Castle or Wasteland goes on first |
-| The Doom 4 conversions | the same. Praetor goes on first |
 | Doom and others | the same, and the theme stays as it is |
 
 ## Use
 
-Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Heretic and Hexen, Charnel in BlooM, and each total conversion's theme in its game.
+Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Heretic and Hexen, Charnel in BlooM, Castle in Brutal Wolfenstein and Wasteland in Ashes.
 
 | Setting | Place |
 |---|---|
@@ -53,7 +53,6 @@ DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game close
 | `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index`), bar (`strip`) and wheel; and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
 | `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `wasteland/` |
-| `python tools/make_praetor.py [part...]` | `graphics/praetor/` |
 | `python tools/make_wheels.py [theme...]` | the wheels of Charnel and Wasteland, into `graphics/<theme>/wheel*.png`. Needs VT323 |
 | `python tools/make_bars.py [theme...]` | the bars of Charnel and Castle, and Wasteland's menu, into `graphics/<theme>/` |
 | `python tools/make_fonts.py [FONT...]` | `graphics/themefont/`, `fontdefs.txt`; named faces alone write their glyphs |

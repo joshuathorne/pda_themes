@@ -6,10 +6,6 @@ Typefaces, SIL Open Font License 1.1 (OFL.txt)
   CHATEXT              drawn from Voltaire, The Voltaire Project Authors
   CASTEXT, CASHEAD     BLOCK, drawn for this mod (tools/blockface.py)
   WASTEXT, WASHEAD     drawn from VT323, Peter Hull
-  PRATEXT              drawn from Saira, The Saira Project Authors
-  PRAHEAD              drawn from Michroma, Vernon Adams
-  FACTEXT              drawn from IBM Plex Sans Condensed, IBM Corp.
-  FACHEAD              drawn from Chakra Petch, Cadson Demak
   wheel and seal signs Noto Sans Symbols, The Noto Project Authors
 
 Icons

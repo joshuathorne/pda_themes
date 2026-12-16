@@ -14,7 +14,7 @@ class PDAThemes_Demo : Service
 	// "THEME;NAME;PICTURE". An empty THEME is the PDA's own.
 	static const String THEMES[] =
 	{
-		";THE PDA'S OWN;graphics/pdaui/pda_emblem.png",
+		";THE PDA'S OWN;graphics/pdaicon/pda_tab_replaceui.png",
 		"GRIMOIRE;GRIMOIRE;graphics/grimoire/arrow.png",
 		"CHARNEL;CHARNEL;graphics/charnel/skull1.png"
 	};
@@ -120,10 +120,10 @@ class PDAThemes_Demo : Service
 		Array<String> p;
 		THEMES[i].Split(p, ";");
 
-		// The PDA's own theme is stored as "" or by its name, UAC STATION.
+		// The PDA's own theme is stored as "" or by its name, DEFAULT.
 		let skin = CVar.FindCVar('pda_skin');
 		String now = skin ? skin.GetString() : "";
-		bool worn = skin && (now ~== p[0] || (p[0] == "" && now ~== "UAC STATION"));
+		bool worn = skin && (now ~== p[0] || (p[0] == "" && now ~== "DEFAULT"));
 
 		// With no CLASS the cell draws pda.art.
 		if(request == "pda.row")  return ";" .. p[1] .. ";" .. (worn ? "ON" : "");

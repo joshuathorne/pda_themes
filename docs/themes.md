@@ -15,7 +15,7 @@ class MyMod_SkinService : Service
 								Object o, Name n)
 	{
 		if (request == "skin.name")  return "MY MOD RED";
-		if (request == "skin.base")  return "station";
+		if (request == "skin.base")  return "plain";
 		if (request == "skin.roles") return "accent=ff4040|rule=802020|dim=0.9";
 		return "";
 	}
@@ -47,39 +47,35 @@ Examples:
 | GRIMOIRE | [grimoire.zs](../pda_themes/grimoire.zs) | a wheel dressed in art; a rail of tabs in a frame (`railCellArt`); a bar of seats on a strip (`barStripArt`); roles that change with the game being played |
 | CHARNEL | [charnel.zs](../pda_themes/charnel.zs) | a list, a bar whose cells run through its seats (`barCellArt`), a status bar along the foot, and the rot |
 | CASTLE | [castle.zs](../pda_themes/castle.zs) | a list with framed icons, a bar of cells that hang from its strip, its own status legend, and the bleed |
-| PRAETOR | [praetor.zs](../pda_themes/praetor.zs) | a list boxed by `rowArt` with a blinking `cursorArt`; panels that carry their own glass (`panelFill=0`), so their cut corners stay cut; a `groundArt` with transparency over the dimmed game; the rot drawn as a burn |
-| FACET | [facet.zs](../pda_themes/facet.zs) | a `groundArt` of triangles, blue in the top-right corner and copper along the foot, the middle left to the dimmed game; panels cut at the top-right and bottom-left corners (`panelFill=0`); a list marked by `rowArt` alone; copper kept to `statusLiveInk` and the map's keys; the seeker lines make one pass from a corner (`seekPass`), lighting a lattice of triangles behind them |
+| PRAETOR | `pda_classes/shell/praetor.txt`, in pda.pk3 | a list boxed by `rowArt` with a blinking `cursorArt`; panels that carry their own glass (`panelFill=0`), so their cut corners stay cut; a `groundArt` with transparency over the dimmed game; the rot drawn as a burn |
+| FACET | `pda_classes/shell/facet.txt`, in pda.pk3 | a `groundArt` of triangles on solid navy (`dim=1.0`), blue in the top-right corner and copper along the foot; the explored level turning behind the page as a wireframe (`wire`); panels cut at the top-right and bottom-left corners (`panelFill=0`); a list marked by `rowArt` alone; copper kept to `statusLiveInk` and the map's keys; the seeker lines make one pass from a corner (`seekPass`), lighting a lattice of triangles behind them |
 
 Put one class in a file for each theme. A theme needs its own `skin.name`, since the player's choice is kept by name.
 
-## Built-in skins
+## The parent
 
-| `pda_skin` | Constructor | `skin.base` |
-|---|---|---|
-| | `PDA_Skin.Default()` | `""` or `"default"`: the base of the others, which no player chooses |
-| | `PDA_Skin.Plain()` | `"plain"`: plain grays, the base of every theme here, which no player chooses |
-| `UAC STATION` | `PDA_Skin.Station()` | `"station"` |
+Every theme is built on one parent, `"plain"` (`PDA_Skin.Plain()`): plain grays and the device's behavior, which no player chooses. Any role you leave unset falls back to the parent. The PDA's own themes, DEFAULT, FACET, GHOST and PRAETOR, are built on it as yours is.
 
-An empty `pda_skin`, or one naming a theme no loaded mod offers, wears DOOM 1993, the PDA's default theme, in the engine's own fonts: NewSmallFont, and the IWAD's big font (`OriginalBigFont`), which a game's own fonts never replace. The name stays in `pda_skin`, so the theme comes back when its mod loads again.
+An empty `pda_skin`, or one naming a theme no loaded mod offers, wears DEFAULT, the PDA's own theme, in the engine's own fonts: NewSmallFont, and the big font of `fonts/bigfont` (`OriginalBigFont`), which a game's FONTDEFS `BigFont` leaves as it is. The name stays in `pda_skin`, so the theme comes back when its mod loads again.
 
 ## Resolution order
 
 1. `pda_skin`: a theme chosen by name, the PDA's own or a contributed one.
 2. Otherwise the page's `MakeSkin()`; it returns null unless a page overrides it.
-3. Otherwise DOOM 1993.
+3. Otherwise DEFAULT.
 4. `pda_skin_roles` applies on top of any of them.
 
 ## Requests
 
 | Call | Answer |
 |---|---|
-| `GetStringUI("skin.name")` | display name, 24 characters or fewer, other than `UAC STATION`; `""` opts out |
+| `GetStringUI("skin.name")` | display name, 24 characters or fewer, other than `DEFAULT`; `""` opts out |
 | `GetStringUI("skin.for")` | the game it is made for, shown after its name: `"Hexen"` reads `GRIMOIRE (Hexen)`; `""` shows none |
-| `GetStringUI("skin.base")` | base skin; an unknown value uses Default |
+| `GetStringUI("skin.base")` | `"plain"`, the parent; any other value is reported under `pda_dev 1` and builds on the parent too |
 | `GetStringUI("skin.roles")` | `"role=value\|role=value"` |
 | `GetStringUI("skin.map")` | map roles that apply while this skin is in use, as `map.roles` ([Map styles](maps.md)) |
 
-Unset roles keep the base skin's value. Later roles win. The player selects the skin at UI, at Settings, The PDA, Theme, or with `pda_skin "NAME"`; `pda_skin ""` returns to the page's own.
+Unset roles keep the parent's value. Later roles win. The player selects the skin at UI, at Settings, The PDA, Theme, or with `pda_skin "NAME"`; `pda_skin ""` returns to the page's own.
 
 `pda_skin_roles` applies at once and overrides every other skin (`pda_classes/shell/page.txt`, `Ticker`; `pda_classes/shell/skinservice.txt`, `Resolve`).
 
@@ -202,9 +198,9 @@ class MyMod_ArtSkin : Service
 
 ## Typeface
 
-The page draws with `skin.face` when set, otherwise `PDAFACE` (65 units tall), falling back to `BigFont`. Text drawn through `page.PText` is scaled by `PageFont height / face height`, so any height works; include in it the space to leave between two lines, since prose sets one line against the next. `headFace` draws headings and the navigation's names, at `face`'s scale. A taller `headFace` makes larger headings. White and gray headings keep its glyphs' own colors. It needs `face` set. With `textPixel`, sizes round so that each pixel of the letters covers whole screen pixels, and an outline is one of those pixels (`PDA_Text.Snap`); draw both faces at one pixel size. Destination names are capitals, so map A-Z to readable forms. A PNG font with flat white glyphs needs `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS; without them `CR_` colors render dark (the PDA's `fontdefs.txt`, `UACTEXT`).
+The page draws with `skin.face` when set, otherwise `PDAFACE` (65 units tall), falling back to `BigFont`. Text drawn through `page.PText` is scaled by `PageFont height / face height`, so any height works; include in it the space to leave between two lines, since prose sets one line against the next. `headFace` draws headings and the navigation's names, at `face`'s scale. A taller `headFace` makes larger headings. White and gray headings keep its glyphs' own colors. It needs `face` set. With `textPixel`, sizes round so that each pixel of the letters covers whole screen pixels, and an outline is one of those pixels (`PDA_Text.Snap`); draw both faces at one pixel size. Destination names are capitals, so map A-Z to readable forms. A PNG font with flat white glyphs needs `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS; without them `CR_` colors render dark (the PDA's `fontdefs.txt`, `GHOTEXT`).
 
-The PDA centers the text of buttons, key caps, chips and rows on a face's capitals. A FONTDEFS face reports its full cell to the engine, so list your faces in a `pda_faceink.txt` at your archive's root: `tools/make_faceink.py <your mod dir>` measures the capitals in the glyph images and writes it (Pillow). Rerun it when a face changes. A face it does not list centers its whole line, which sets capitals high by the depth of the room under them.
+The PDA centers the text of buttons, key caps, chips and rows on a face's capitals. A FONTDEFS face reports its full cell to the engine, so list your faces in a `pda_faceink.txt` at your archive's root: `tools/make_faceink.py <your mod dir>` measures the capitals in the glyph images and writes it (Pillow). Rerun it when a face changes. A FONTDEFS face it does not list centers its whole line, which sets capitals high by the depth of the room under them; an engine patch face (BigFont, SmallFont, OriginalBigFont) centers on its E as the engine draws it.
 
 ## Drawing a theme
 
@@ -245,8 +241,8 @@ A theme takes one. The order they win in: `decode`, `bleedArt`, `meltArt`, `rotA
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| the theme is not listed | the Service is not loaded, or the name is over 24 characters or is `UAC STATION` | `pda_dev 1` prints the reason |
-| the device wears DOOM 1993, not the theme chosen | `pda_skin` names a theme no loaded mod offers: its mod is not loaded, or the name is spelled differently | `pda_dev 1` prints the name it looked for |
+| the theme is not listed | the Service is not loaded, or the name is over 24 characters or is `DEFAULT` | `pda_dev 1` prints the reason |
+| the device wears DEFAULT, not the theme chosen | `pda_skin` names a theme no loaded mod offers: its mod is not loaded, or the name is spelled differently | `pda_dev 1` prints the name it looked for |
 | a role does nothing | it is misspelled, or a later role replaces it: `emblem` resets `emblemAlpha`, `emblemFrac` and `emblemBiasX` | `pda_dev 1`; set them after `emblem` |
 | an image is missing | a bare lump name, or no extension | the full path inside the pk3 |
 | text is dark in every color | a flat white face without luminosity | `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS |
