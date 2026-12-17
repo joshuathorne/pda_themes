@@ -60,6 +60,25 @@ All but the last row are Services, which need nothing of the PDA's: the mod load
 
 The guides cite the PDA's sources as `pda_classes/`. They are inside `pda.pk3`, which opens as a zip file.
 
+## This module
+
+Every file is a Service answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
+
+| File | Requests | Contributes |
+|---|---|---|
+| [grimoire.zs](pda_themes/grimoire.zs) | `skin.*` | GRIMOIRE: colors, typefaces, page art, sound, its wheel, rail and bar |
+| [charnel.zs](pda_themes/charnel.zs) | `skin.*` | CHARNEL, for BlooM |
+| [castle.zs](pda_themes/castle.zs) | `skin.*` | CASTLE, for Brutal Wolfenstein |
+| [wasteland.zs](pda_themes/wasteland.zs) | `skin.*` | WASTELAND, for Ashes |
+| [map.zs](pda_themes/map.zs) | `map.*` | TORCHLIGHT, and marks for puzzle items and weapon pieces |
+| [relics.zs](pda_themes/relics.zs) | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
+| [chronicle.zs](pda_themes/chronicle.zs) | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
+| [skills.zs](pda_themes/skills.zs) | `guide.*` | SKILLS pages for the game being played |
+| [layout.zs](pda_themes/layout.zs) | `layout.*` | LAYOUT's HUD elements, picture settings and settings felt in play, for public mods that answer none themselves |
+| [demo.zs](pda_themes/demo.zs) | `pda.*`, every layout | DEMO: an example of everything a tab can do |
+| [demoskills.zs](pda_themes/demoskills.zs) | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show |
+| [handler.zs](pda_themes/handler.zs) | | Puts on the theme made for the game, once (`pda_themes_worn`); uses a puzzle item for RELICS (`event:`) |
+
 ## Services
 
 `Service` is an engine class (`wadsrc/static/zscript/engine/service.zs`). Subclass it and override:
@@ -165,3 +184,20 @@ uzdoom.exe -iwad DOOM2.WAD -file pda.pk3 -file <your mod> -norun -nosound -stdou
 Exit 57 (1337 in PowerShell) is clean; 127 is script errors. Read the output for `Script error`, `Execution could not continue`, `unknown base class`, `Unable to resolve` and `Attempt to override non-existent virtual function`.
 
 The PDA loads on GZDoom 4.12.2 and newer, UZDoom and VKDoom. `PDA_EngineCaps` (`pda_classes/engine/caps.txt`) answers for episodes, skills, archives and option rows on every supported engine. Call it in place of `AllEpisodes`, `AllSkills`, `Wads.GetLumpContainer`, `Wads.GetContainerName` and `Font.GetChar`, which an older engine fails to compile.
+
+## Building this module
+
+Run from this folder. The generators need numpy, Pillow and fontTools.
+
+| Command | Writes |
+|---|---|
+| `python tools/fetch_fonts.py` | The source typefaces, into `PDA_THEMES_FONTS` (default `tools/fonts`). Add Font Awesome 6 Free Solid there for `make_grimoire.py` |
+| `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index9`), bar (`strip9`) and wheel; and the icons in `graphics/pdaicon/` |
+| `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
+| `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `graphics/wasteland/` |
+| `python tools/make_wheels.py [theme...]` | The wheels of Charnel and Wasteland, `graphics/<theme>/wheel*.png`. Needs VT323 |
+| `python tools/make_bars.py [theme...]` | Charnel's and Castle's bars and Wasteland's channel list, into `graphics/<theme>/` |
+| `python tools/make_fonts.py [FONT...]` | `graphics/themefont/` and `fontdefs.txt`; named faces alone write their glyphs |
+| `python tools/make_faceink.py .` | `pda_faceink.txt`; rerun when a face changes |
+| `python tools/make_sound.py [name...]` | `sounds/pda_themes/` |
+| `python tools/pack.py . pda_themes.pk3` | The pk3 |

@@ -1,70 +1,42 @@
 # PDA Themes
 
-Themes for the PDA (`pda.pk3`), for Heretic, Hexen, BlooM, Brutal Wolfenstein and Ashes, and the guide for mods that add themes, tabs or SKILLS pages of their own: [DEVELOPING.md](DEVELOPING.md).
+Four themes and a map style for the PDA, and tabs and SKILLS pages for Heretic and Hexen. Also the guide and examples for mods that add to the PDA.
 
-The PDA carries its own themes: DEFAULT, GHOST, FACET for Siren and PRAETOR for the Doom 4 conversions.
+## Requirements
 
-Everything here is a `Service` answer, or an image, font or sound of this mod's own. No file names a PDA class, so the mod loads with the PDA or without it, before it or after it.
-
-## Contents
-
-| File | Requests | Contributes |
-|---|---|---|
-| `pda_themes/grimoire.zs` | `skin.*` | the GRIMOIRE theme: colors, typefaces, page art, sound, its wheel, rail and bar |
-| `pda_themes/charnel.zs` | `skin.*` | the CHARNEL theme, for BlooM |
-| `pda_themes/castle.zs` | `skin.*` | the CASTLE theme, for Brutal Wolfenstein |
-| `pda_themes/wasteland.zs` | `skin.*` | the WASTELAND theme, for Ashes |
-| `pda_themes/map.zs` | `map.*` | the TORCHLIGHT map style, and marks for puzzle items and weapon pieces |
-| `pda_themes/relics.zs` | `pda.*`, `PANEL` | RELICS, in Heretic and Hexen: keys, puzzle items and weapon pieces, and whether this map needs them |
-| `pda_themes/chronicle.zs` | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
-| `pda_themes/skills.zs` | `guide.*` | SKILLS pages for the game being played |
-| `pda_themes/layout.zs` | `layout.*` | LAYOUT's HUD elements, picture settings and settings felt in play for public mods that answer none themselves |
-| `pda_themes/demo.zs` | `pda.*`, every layout | DEMO: an example of everything a tab can do |
-| `pda_themes/demoskills.zs` | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show |
-| `pda_themes/handler.zs` | | puts on the theme made for the game once, and uses a puzzle item for RELICS (`event:`) |
-
-| In | The mod shows |
-|---|---|
-| Heretic | everything, with headings and selections in green; a leaf turns between pages |
-| Hexen | everything, with headings and selections in red; blood runs between pages |
-| BlooM | the themes and the map style. Charnel goes on first |
-| Brutal Wolfenstein, Ashes | the same. Castle or Wasteland goes on first |
-| Doom and others | the same, and the theme stays as it is |
+- The PDA (`pda.pk3`), loaded before or after this mod.
+- GZDoom 4.12.2 or later, VKDoom or UZDoom.
 
 ## Use
 
-Load `pda_themes.pk3` with `pda.pk3`. The first time, Grimoire goes on in Heretic and Hexen, Charnel in BlooM, Castle in Brutal Wolfenstein and Wasteland in Ashes.
+The first time the mod loads in one of these games, the PDA switches to that game's theme.
 
-| Setting | Place |
-|---|---|
-| Theme | Settings, The PDA, Theme |
-| Each theme's menu, rail or wheel | UI, Navigation; or Settings, The PDA, Navigation |
-| Where the menu or the rail stands | UI, Position; or Settings, The PDA, Position |
-| A rail's icons alone or with names | UI, Rail Shows; or Settings, The PDA, Rail Shows |
-| Map style | MAP, STYLE |
+| Theme | Game | Between pages | Navigation |
+|---|---|---|---|
+| GRIMOIRE | Heretic, Hexen | A page turns (Heretic) or blood runs (Hexen) | Wheel |
+| CHARNEL | BlooM | A steel plate rots to meat | Menu or wheel |
+| CASTLE | Brutal Wolfenstein | Blood runs down the screen | Menu |
+| WASTELAND | Ashes 2063, Ashes: Afterglow | Text decodes from figures to letters | Wheel |
 
-DEMO and SKILLS DEMO show after `pda_dev 1` in the console, until the game closes.
+- Pick a theme, navigation and position on the UI tab or in Options > PDA Settings.
+- The TORCHLIGHT map style draws the automap in gold ink and marks puzzle items and weapon pieces. Pick it with MAP's STYLE button.
 
-## Building
+In Heretic and Hexen:
 
-| Command | Writes |
-|---|---|
-| `python tools/fetch_fonts.py` | the source typefaces, into `PDA_THEMES_FONTS` (default `tools/fonts`); add Font Awesome 6 Free Solid there for `make_grimoire.py` |
-| `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index`), bar (`strip`) and wheel; and the icons in `graphics/pdaicon/` |
-| `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
-| `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `wasteland/` |
-| `python tools/make_wheels.py [theme...]` | the wheels of Charnel and Wasteland, into `graphics/<theme>/wheel*.png`. Needs VT323 |
-| `python tools/make_bars.py [theme...]` | the bars of Charnel and Castle, and Wasteland's menu, into `graphics/<theme>/` |
-| `python tools/make_fonts.py [FONT...]` | `graphics/themefont/`, `fontdefs.txt`; named faces alone write their glyphs |
-| `python tools/make_sound.py` | `sounds/pda_themes/` |
-| `python ../pda/tools/make_clip.py VIDEO -o clips` | `clips/charnel.ivf`, the SKILLS DEMO clip |
-| `python ../pda/tools/pack.py . ../../GAMEPLAY/pda_themes.pk3` | the pk3 |
+- RELICS lists keys, puzzle items and weapon pieces, and which ones this map needs. Enter on a carried puzzle item uses it.
+- CHRONICLE holds the game's story texts, chapter by chapter.
+- SKILLS gains HERETIC and HEXEN pages.
 
-The generators need numpy, Pillow and fontTools.
+## Developers
 
-Two more checks, from the pda directory:
+Mods add themes, map styles, tabs and SKILLS pages as Services, which load with or without the PDA.
 
-```
-python ../joshs_arcade_doom/tools/audit_dependencies.py ../pda_themes
-python tools/engine_matrix.py --after ../pda_themes
-```
+- [DEVELOPING.md](DEVELOPING.md): start, Services, load order, troubleshooting, this module's files and build.
+- [docs/](docs/): a guide per protocol: themes, tabs, SKILLS pages, map styles, classes and widgets.
+
+## Credits
+
+- Typefaces, SIL OFL 1.1 (`OFL.txt`): Texturina, Manufacturing Consent, Voltaire, VT323, Noto Sans Symbols. BLOCK is drawn for this mod.
+- Icons: Font Awesome 6 Free Solid, CC BY 4.0, https://fontawesome.com.
+- Clips show the art of id Software, Raven Software and the BlooM team.
+- `credits.txt` lists each source.
