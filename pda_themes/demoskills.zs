@@ -8,7 +8,7 @@ class PDAThemes_DemoSkills : Service
 
 		// "TITLE;KEY;PARENT"
 		if(request == "guide.entries")
-			return PDAThemes_Demo.On() ? "SKILLS DEMO;d|TEXT;d.text;d|KEYS;d.keys;d|IMAGE;d.image;d|VIDEO;d.video;d|MEDIA;d.media;d|LINK;d.link;d|LIVE;d.live;d" : "";
+			return PDAThemes_Demo.On() ? "SKILLS DEMO;d|TEXT;d.text;d|KEYS;d.keys;d|MOVE;d.move;d|IMAGE;d.image;d|VIDEO;d.video;d|MEDIA;d.media;d|LINK;d.link;d|LIVE;d.live;d" : "";
 
 		if(request != "guide.page") return "";
 
@@ -29,6 +29,14 @@ class PDAThemes_DemoSkills : Service
 			return "HEAD;KEYS"
 				.. "|TEXT;The player's own key for a console command."
 				.. "|KEYS;FIRE=+attack,USE=+use,UNBOUND=pda_themes_unbound";
+
+		// A word is a control; [command] is the player's keys for it.
+		if(s == "d.move")
+			return "HEAD;MOVE"
+				.. "|TEXT;A move's inputs in order, beside a KEYS row."
+				.. "|KEYS;FIRE=+attack"
+				.. "|MOVE;SLIDE=Run + [+crouch]"
+				.. "|MOVE;COMBO=[+attack] -> [+altattack], [+altattack]";
 
 		if(s == "d.image")
 			return "HEAD;IMAGE|TEXT;A picture, under the text.|IMAGE;graphics/charnel/flesh.jpg";

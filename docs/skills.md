@@ -32,6 +32,7 @@ A page is `KIND;PAYLOAD` blocks joined by `|`. A payload cannot contain `|` or `
 | `IMAGE` | texture path with extension |
 | `VIDEO` | `.ivf` path; loops ([Video](#video)) |
 | `KEYS` | `LABEL=command,LABEL=command`; draws the player's binds for each console command, or UNBOUND |
+| `MOVE` | `LABEL=chain`; one move's inputs in order ([Moves](#moves)) |
 | `RULE` | divider; empty payload |
 | `LINK` | `LABEL=menu`; a button that opens the MENUDEF option menu `menu` in SETTINGS, on a click or Enter. The menu must be a door of `OptionsMenu`, as a mod's `AddOptionMenu "OptionsMenu"` makes it. One per page |
 | `MEDIA` | `LEFT` or `RIGHT`; puts the page's images and clips in a column on that side of the prose, 45% of the pane wide |
@@ -39,6 +40,25 @@ A page is `KIND;PAYLOAD` blocks joined by `|`. A payload cannot contain `|` or `
 A page with `IMAGE` or `VIDEO` puts short prose over its media. Prose taller than 45% of the pane scrolls on the left instead, with the media on the right. A `MEDIA` block sets the side for any length of prose. Media stacks in block order. A page without media uses the full width. A child page does not inherit its group's media. Missing media draws the path it looked for. `TEXT` and `NOTE` draw in the skin face when it has lowercase, otherwise in `NewSmallFont`.
 
 Read numbers in prose from your cvars at answer time so the page matches the settings.
+
+## Moves
+
+Write every move that takes more than one input as a `MOVE` block, one move a block:
+
+```
+MOVE;Slide=Run + [+crouch]
+MOVE;Super kick=Run + [+crouch] -> [+altattack]
+```
+
+| Part | Draws |
+|---|---|
+| `[command]` | the player's keys for the console command, as `KEYS` draws them; two keys with a slash between |
+| a word | a control: an input with no key of its own, such as Run, which Always Run may hold. Words in a row are one control |
+| `+` | held together |
+| `->` | then |
+| `,` | then the next press of a series |
+
+Adjacent `KEYS` and `MOVE` blocks share one key column. A chain wider than the pane wraps after a joiner. A block that does not parse is skipped and reported under `pda_dev 1`.
 
 ## Video
 
