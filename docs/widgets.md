@@ -134,7 +134,7 @@ PDA_Clip.Pop(ox, oy, ow, oh);
 | Call | Purpose |
 |---|---|
 | `PDA_SpriteView.Create()`, `Show(class<Actor>)`, `Tick()`, `Live()`, `FitHeight(w, h, rotation = 0)`, `Draw(x, y, w, h, alpha, rotation = 0)`, `PhaseName()` | a live animated actor, anchored center-bottom |
-| `PDA_WeaponView.Create()`, `AddStep(def, label, hold, idle = "", sub = "", minTics = 0, frames = "", linger = 0)`, `Tick()`, `Draw(PDA_Rect box, alpha, fill = -1)` | a weapon in the hand on a loop of state labels, each held `hold` tics or played once to `idle` and kept on its last frame `linger` tics; drawn cropped, the camera still while a step plays |
+| `PDA_WeaponView.Create()`, `AddStep(def, label, hold, idle = "", sub = "", minTics = 0, frames = "", linger = 0, layers = "")`, `Tick()`, `Draw(PDA_Rect box, alpha, fill = -1)` | a weapon in the hand on a loop of state labels, each held `hold` tics or played once to `idle` and kept on its last frame `linger` tics; `frames` and `layers` replace the walk with generated frames, each drawn from its layers; drawn cropped, the camera still while a step plays |
 | `PDA_LabelView.CreateLabels(spec)` | a view playing a CHAINS spec |
 | `PDA_Viewport.DrawView(PDA_Rect box, view, PDA_Rect crop, alpha, rotation = 0)` | a view drawn cropped |
 | `PDA_Viewport.DrawFitted(PDA_Rect box, tex, alpha, masked = true, anchor = 0)` | a texture fitted inside a box, centered unless `anchor` adds `FIT_TOP`, `FIT_BOTTOM` or `FIT_RIGHT` |

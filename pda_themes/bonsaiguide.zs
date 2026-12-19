@@ -1,5 +1,7 @@
 // SKILLS pages for Gun Bonsai (docs/skills.md), listed while it is loaded. Its Service marks it: a cvar can outlive
-// its mod in the ini. Figures are its cvars, read as the page is: CVARINFO bonsai_base_level_cost,
+// its mod in the ini. The Service is TFLV_GunBonsaiService (gun-bonsai ca.ancilla.bonsai/Service.zs:27), which
+// ServiceIterator.Find matches by part of its name (engine zscript/engine/service.zs:147-154). Figures are its cvars,
+// read as the page is: CVARINFO bonsai_base_level_cost,
 // bonsai_xp_curve, bonsai_level_cost_mul_for_melee/_wimpy, bonsai_damage_to_xp_factor,
 // bonsai_upgrade_choices_per_gun_level, bonsai_gun_levels_per_player_level.
 class PDAThemes_BonsaiGuide : Service
@@ -43,12 +45,12 @@ class PDAThemes_BonsaiGuide : Service
 	{
 		return "HEAD;GUN BONSAI"
 			.. "|TEXT;Weapons earn XP from the damage they deal to monsters and level up into upgrades."
-			.. "|TEXT;Show Info - pick a level's upgrade when one is ready, else list your levels and upgrades."
+			.. "|TEXT;Show Info: pick a level's upgrade when one is ready, else list your levels and upgrades."
 			.. Keys()
 			.. "|LINK;Gun Bonsai Options=GunBonsaiOptions";
 	}
 
-	// A sentence whose cvar Gun Bonsai no longer declares is left out.
+	// A sentence whose cvar is undeclared is left out.
 	private clearscope static String Levels()
 	{
 		let rate = CVar.FindCVar('bonsai_damage_to_xp_factor');
@@ -63,7 +65,8 @@ class PDAThemes_BonsaiGuide : Service
 		{
 			double r = rate.GetFloat();
 			page = page .. "|TEXT;The weapon in your hands earns " .. (r == 1.0 ? "1 XP" : String.Format("%.2g XP", r))
-				.. " per point of damage to a monster. Tougher monsters give more. Overkill gives none.";
+				.. " per point of damage to a monster. Overkill gives none.|TEXT;Monsters over 100 health give more:"
+				.. " a Baron 2x, a Cyberdemon 2.6x.";
 		}
 
 		if(base) page = page .. "|TEXT;" .. Cost(base.GetInt());
@@ -126,11 +129,11 @@ class PDAThemes_BonsaiGuide : Service
 	private clearscope static String Upgrades()
 	{
 		return "HEAD;UPGRADES"
-			.. "|TEXT;Weapon - damage, fire rate, explosions, homing, piercing. Some need a melee, hitscan or"
+			.. "|TEXT;Weapon: damage, fire rate, explosions, homing, piercing. Some need a melee, hitscan or"
 			.. " projectile weapon."
-			.. "|TEXT;Elements - fire, poison, acid, lightning. Each has a basic, an intermediate and two mastery"
+			.. "|TEXT;Elements: fire, poison, acid, lightning. Each has a basic, an intermediate and two mastery"
 			.. " upgrades. A weapon holds two elements."
-			.. "|TEXT;Player - armor, health, ammo and defense bonuses for every weapon."
+			.. "|TEXT;Player: armor, health, ammo and defense bonuses for every weapon."
 			.. "|HEAD;STATUS"
 			.. "|TEXT;Show Info lists your upgrades. Enter turns one off or on. Left and Right lower or raise its"
 			.. " level."
