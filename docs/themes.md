@@ -126,7 +126,7 @@ An art role takes a full image path inside your pk3. An image that does not reso
 
 | Role | Draws |
 |---|---|
-| `groundArt` | the whole screen, cropped to its shape |
+| `groundArt` | the whole screen, cropped to its shape. On the title screen and at an intermission the player's Opening and Intermission Backdrop settings can show the game's own screen there instead: the ground then dims to let it through, and `groundArt`, `washArt` and `wire` stay off |
 | `cornerArt` | the top-left corner, mirrored into the other three: of the screen with the wheel, of the page with a rail |
 | `emblem` | a mark washed under the page. It resets `emblemAlpha`, `emblemFrac` and `emblemBiasX`, so set those after it |
 | `panelArt`, `plateArt` | nine-slice for each panel's border and the header plate, as `path,left,top,right,bottom` with insets in image pixels |

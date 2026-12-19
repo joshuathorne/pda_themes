@@ -1,6 +1,6 @@
 # PDA Themes
 
-Four themes and a map style for the PDA, and tabs and SKILLS pages for Heretic and Hexen. Also the guide and examples for mods that add to the PDA.
+Four themes and a map style for the PDA, tabs and SKILLS pages for Heretic and Hexen, and SKILLS pages for Gun Bonsai. Also the guide and examples for mods that add to the PDA.
 
 ## Requirements
 
@@ -26,6 +26,8 @@ In Heretic and Hexen:
 - RELICS lists keys, puzzle items and weapon pieces, and which ones this map needs. Enter on a carried puzzle item uses it.
 - CHRONICLE holds the game's story texts, chapter by chapter.
 - SKILLS gains HERETIC and HEXEN pages.
+
+With Gun Bonsai loaded, SKILLS gains GUN BONSAI pages: how weapons earn XP and level up, the upgrade kinds, and its keys. Its figures follow Gun Bonsai Options.
 
 ## Developers
 

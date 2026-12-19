@@ -14,6 +14,8 @@ The device the player opens is `CSH_ResultsPage`. Its discovery keeps subclasses
 |---|---|---|
 | `String Label()` | `""` | rail text; `""` keeps it off the rail |
 | `String Icon()` | `""` | rail icon, full path with extension |
+| `String Note()` | `""` | a small line under the name on the rail; the device uses it for MOD SETTINGS |
+| `TextureID Picture()` | invalid | a picture of the game's own in place of `Icon()`, drawn in its own colors in every theme and animated (ANIMDEFS) while open or under the pointer; a mod's settings tab shows the main menu's cursor |
 | `int Order()` | 100 | rail position; ties sort by label, then class name |
 | `int Contexts()` | `CTX_ALL` | where it is offered |
 | `bool Listed()` | true | false removes it; checked when the page opens |
@@ -169,7 +171,7 @@ A mod with its own `PDA_Page` subclass can override:
 | `class<PDA_Tab> TabBase()` | which subclasses count as this page's destinations |
 | `bool Accepts(PDA_Tab t)` | veto any destination, Service destinations included |
 | `PDA_Skin MakeSkin()` | default skin, under a contributed one; null, the default, wears DEFAULT |
-| `String IconFor(PDA_Tab t)` | rail icon for any tab; non-empty wins over the tab's `Icon()` and `pda.tab` ICON |
+| `String IconFor(PDA_Tab t)` | rail icon for any tab; non-empty wins over the tab's `Icon()`, `Picture()` and `pda.tab` ICON |
 | `PDA_Layout MakeLayout()` | region placement |
 | `bool Chrome()` / `bool Animate()` | frame and count-up; default `pda_chrome_on` / `pda_reveal` |
 | `bool Reveals()` | whether the page counts up on open; default true at an intermission |

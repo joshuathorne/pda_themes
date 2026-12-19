@@ -32,7 +32,7 @@ PDA_Text.Draw(f, "SOME TEXT", x, y, Font.CR_WHITE, scl, true, 1.0);
 | `PDA_Pager` | `Create(wrap)`, `SetCount(n)`, `Go(i)`, `Move(d)`, `Home()`, `Layout(cx, top, u)`, `PageAt(mx, my)`, `Draw(f, sk, alpha)` | one item at a time with pips |
 | `PDA_Strip` | `Create()`, `Push(icon, label)`, `Go(i)`, `Move(d)`, `Layout(cx, top, u, maxW)`, `CellAt(mx, my)`, `Draw(f, sk, alpha, labelScl)`; fields `cursor`, `hover` (set it from `CellAt`) | a small row of icon choices |
 | `PDA_Scroll` | `Create()`, `Begin(x, y, w, h)`, `End(bodyHeight)`, `WheelRows(notches, rowPx)` (a body without uniform rows passes `WHEEL_ROW * u`), `Reveal(y0, y1)`, `RevealScreen(sy0, sy1)`, `Inside(mx, my)`, `Draw(f, sk, u, alpha)` | clipped scrolling region |
-| `PDA_Tabs` | `Push(label, icon)`, `Layout(lx, top, u, sk)`, `TabAt(mx, my)`, `Draw(f, sk, alpha)` | the rail |
+| `PDA_Tabs` | `Push(label, icon, note = "")`, `SetPicture(i, pic)`, `Note(i)`, `Layout(lx, top, u, sk)`, `TabAt(mx, my)`, `Draw(f, sk, alpha)` | the rail; a subclass draws `Note(i)` under the name with `DrawNote`, and a destination's picture in place of its icon with `DrawPicture` |
 | `PDA_Board` | `Rows()`, `Total()`, `Sync()`, `Layout(...)`, `Hover(mx, my)`, `Draw(f, sk, alpha)` | base class for a scrolling ranked board |
 
 `Layout` runs every frame; it clamps `cursor` and keeps it visible. `MoveCursor` has no effect before the first `Layout`.
@@ -134,7 +134,7 @@ PDA_Clip.Pop(ox, oy, ow, oh);
 | Call | Purpose |
 |---|---|
 | `PDA_SpriteView.Create()`, `Show(class<Actor>)`, `Tick()`, `Live()`, `FitHeight(w, h, rotation = 0)`, `Draw(x, y, w, h, alpha, rotation = 0)`, `PhaseName()` | a live animated actor, anchored center-bottom |
-| `PDA_WeaponView.Create()`, `AddStep(def, label, hold, idle = "", sub = "", minTics = 0)`, `Tick()`, `Draw(PDA_Rect box, alpha, fill = -1)` | a weapon in the hand on a loop of state labels, each held `hold` tics or played once to `idle`; drawn cropped |
+| `PDA_WeaponView.Create()`, `AddStep(def, label, hold, idle = "", sub = "", minTics = 0, frames = "", linger = 0)`, `Tick()`, `Draw(PDA_Rect box, alpha, fill = -1)` | a weapon in the hand on a loop of state labels, each held `hold` tics or played once to `idle` and kept on its last frame `linger` tics; drawn cropped, the camera still while a step plays |
 | `PDA_LabelView.CreateLabels(spec)` | a view playing a CHAINS spec |
 | `PDA_Viewport.DrawView(PDA_Rect box, view, PDA_Rect crop, alpha, rotation = 0)` | a view drawn cropped |
 | `PDA_Viewport.DrawFitted(PDA_Rect box, tex, alpha, masked = true, anchor = 0)` | a texture fitted inside a box, centered unless `anchor` adds `FIT_TOP`, `FIT_BOTTOM` or `FIT_RIGHT` |

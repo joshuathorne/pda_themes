@@ -49,7 +49,7 @@ Rail orders in use (ties sort by label, then class name):
 | 10-50 | THIS MAP, PROGRESS, MAP, BESTIARY, ARMORY, EQUIPMENT, SKILLS |
 | 57, 58, 59 | RELICS, CHRONICLE, DEMO (this module) |
 | 71-76 | other mods |
-| 790, 800, 810, 900-990 | CARDS, SETTINGS, LAYOUT, SAVE, LOAD, UI, QUIT |
+| 790, 800, 801, 805, 810, 900-990 | CARDS, SETTINGS, a mod's settings from the game's main menu, the game's help pages, LAYOUT, SAVE, LOAD, UI, QUIT |
 
 Pick an order that no other mod uses: 60 to 799 for a Service, 60 to 990 for a [tab you draw yourself](classes.md). The rail shows 17 labeled rows (`TAB_H` 62 in a 1080 design height) or 31 with the skin role `railIconsOnly` at full height; with more, every row shrinks to fit (`pda_classes/widgets/tabs.txt`, `Layout`).
 
