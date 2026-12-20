@@ -35,6 +35,7 @@ Mods add themes, map styles, tabs and SKILLS pages as Services, which load with 
 
 - [DEVELOPING.md](DEVELOPING.md): start, Services, load order, troubleshooting, this module's files and build.
 - [docs/](docs/): a guide per protocol: themes, tabs, SKILLS pages, map styles, classes and widgets.
+- Options > PDA Themes > Demo Tab and Pages adds the DEMO tab and the SKILLS DEMO pages: an example of each tab layout and SKILLS block.
 
 ## Credits
 

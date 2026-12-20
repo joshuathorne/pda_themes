@@ -4,7 +4,7 @@ A Service that answers `pda.tab` gets a tab, which the PDA's source calls a dest
 
 | Example | Shows |
 |---|---|
-| [demo.zs](../pda_themes/demo.zs) | every layout, every `pda.open` answer, rows that change, pictures and animated actors. Enter `pda_dev 1` in the console and open DEMO |
+| [demo.zs](../pda_themes/demo.zs) | every layout, every `pda.open` answer, rows that change, pictures and animated actors. Turn on Options > PDA Themes > Demo Tab and Pages and open DEMO |
 | [relics.zs](../pda_themes/relics.zs) | `PANEL`: a tab that only some games have, rows built from the engine's classes, and an event |
 | [chronicle.zs](../pda_themes/chronicle.zs) | `LIST`: pages inside a tab, and text cached in the Service |
 

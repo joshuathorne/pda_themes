@@ -43,7 +43,7 @@ class MyMod_PDA : Service
 ```
 
 2. Load your mod with `pda.pk3`, in any order.
-3. Load this module too, and enter `pda_dev 1` in the console. The DEMO tab and the SKILLS DEMO pages appear, and opening the PDA prints each answer it refused, and why.
+3. Load this module too, and turn on Options > PDA Themes > Demo Tab and Pages (`pda_themes_demo`) for the DEMO tab and the SKILLS DEMO pages. Enter `pda_dev 1` in the console, and opening the PDA prints each answer it refused, and why.
 
 ## Guides
 
@@ -54,6 +54,7 @@ class MyMod_PDA : Service
 | SKILLS pages | [SKILLS pages](docs/skills.md) | [demoskills.zs](pda_themes/demoskills.zs), [skills.zs](pda_themes/skills.zs) |
 | a map style, and icons or colors for actors on the map | [Map styles](docs/maps.md) | [map.zs](pda_themes/map.zs) |
 | HUD elements and picture settings for LAYOUT | [LAYOUT](docs/layout.md) | [layout.zs](pda_themes/layout.zs) |
+| a weapon's modes, card lines, clip pages and loadout upgrades for ARMORY and LOADOUT | [ARMORY and LOADOUT](docs/armory.md) | |
 | a tab you draw yourself, an end-of-level page | [Classes](docs/classes.md), [Widgets](docs/widgets.md) | |
 
 All but the last row are Services, which need nothing of the PDA's: the mod loads with it or without it. The last row subclasses the PDA's classes, and such a mod fails to load without `pda.pk3`.
@@ -75,8 +76,9 @@ Every file is a Service answer, or an image, font or sound of this mod's own. No
 | [chronicle.zs](pda_themes/chronicle.zs) | `pda.*`, `LIST`, `>path` | CHRONICLE: the story texts of Heretic and Hexen |
 | [skills.zs](pda_themes/skills.zs) | `guide.*` | SKILLS pages for the game being played |
 | [layout.zs](pda_themes/layout.zs) | `layout.*` | LAYOUT's HUD elements, picture settings and settings felt in play, for public mods that answer none themselves |
-| [demo.zs](pda_themes/demo.zs) | `pda.*`, every layout | DEMO: an example of everything a tab can do |
-| [demoskills.zs](pda_themes/demoskills.zs) | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show |
+| [demo.zs](pda_themes/demo.zs) | `pda.*`, every layout | DEMO: an example of everything a tab can do, while `pda_themes_demo` is on |
+| [demoskills.zs](pda_themes/demoskills.zs) | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show, while `pda_themes_demo` is on; its LINK opens this mod's options |
+| [MENUDEF.txt](MENUDEF.txt) | | Options > PDA Themes: Demo Tab and Pages |
 | [handler.zs](pda_themes/handler.zs) | | Puts on the theme made for the game, once (`pda_themes_worn`); uses a puzzle item for RELICS (`event:`) |
 
 ## Services
@@ -89,6 +91,8 @@ Every file is a Service answer, or an image, font or sound of this mod's own. No
 | `int GetIntUI(String request, String s, int i, double d, Object o, Name n)` | counts and indices |
 
 Both are `virtual ui`. `request` is the verb, such as `"pda.row"`. The PDA passes a path or key in `s` and a row index in `i`. Return `""` or `0` for any request you do not answer.
+
+ARMORY and LOADOUT ask through `String GetStringData(...)`, the same with `virtual clearscope`, since LOADOUT also asks in play ([ARMORY and LOADOUT](docs/armory.md)).
 
 - Discovery: the PDA walks every Service with `ServiceIterator.Find("")`. A Service needs no registration. Register an `EventHandler` in your mod with `AddEventHandlers` in MAPINFO GameInfo.
 - Scope: answers run in ui scope. A ui override may write a mod cvar and call `EventHandler.SendNetworkEvent`.
@@ -117,7 +121,7 @@ Set `pda_dev 1` in the console. Each protocol then prints every rejected answer 
 PDA  <ServiceClass>  <request> -> "<raw answer>"
 ```
 
-with the reason, and each discovery pass prints a tally: `destinations (pda.*)`, `skins (skin.*)`, `map styles (map.*)`, `guide entries for <role>`, `layout elements (layout.hud)`, `picture settings (layout.picture)`, `settings felt in play (layout.play)`. `0 of 0` means no Service answered; `0 of N` means answers arrived and were refused.
+with the reason, and each discovery pass prints a tally: `destinations (pda.*)`, `skins (skin.*)`, `map styles (map.*)`, `guide entries for <role>`, `layout elements (layout.hud)`, `picture settings (layout.picture)`, `settings felt in play (layout.play)`, `weapon modes (armory.modes)`, `card lines (armory.notes)`, `clip pages (armory.pages)`, `loadout upgrades (loadout.upgrades)`. `0 of 0` means no Service answered; `0 of N` means answers arrived and were refused.
 
 ## Load order
 

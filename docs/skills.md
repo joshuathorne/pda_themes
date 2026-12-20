@@ -4,7 +4,7 @@ A Service that answers `guide.*` adds tutorial pages to the SKILLS tab. The tab 
 
 | Example | Shows |
 |---|---|
-| [demoskills.zs](../pda_themes/demoskills.zs) | a page for each kind of block. Enter `pda_dev 1` in the console and open SKILLS, SKILLS DEMO |
+| [demoskills.zs](../pda_themes/demoskills.zs) | a page for each kind of block. Turn on Options > PDA Themes > Demo Tab and Pages and open SKILLS, SKILLS DEMO |
 | [skills.zs](../pda_themes/skills.zs) | groups, pages for the game being played, and numbers read from the engine's classes |
 
 ## Verbs

@@ -1,5 +1,5 @@
 // The DEMO tab: pda.* (docs/tabs.md). One path for each layout, for what Enter can do, and for rows
-// that change. Shown while pda_dev is 1.
+// that change. Shown while pda_themes_demo is on (Options, PDA Themes).
 class PDAThemes_Demo : Service
 {
 	// "PATH;NAME;SUB;CARD"
@@ -48,16 +48,15 @@ class PDAThemes_Demo : Service
 	static const String ACTIONS[] =
 	{
 		"A PAGE;>enter/inside;Opens a page of this tab.",
-		"A TAB;tab:PDA_TabSkills;Opens another tab.",
+		"A TAB;tab:PDA_TabSkills;Opens another tab: SKILLS, with the SKILLS DEMO video.",
 		"AN EVENT;event:pda_themes_demo;Reaches the mod's EventHandler.",
 		"A MAP;map:;Starts a map, after asking."
 	};
 
-	// Also asked by PDAThemes_DemoSkills. Null without the PDA.
+	// Also asked by PDAThemes_DemoSkills.
 	clearscope static bool On()
 	{
-		let cv = CVar.FindCVar('pda_dev');
-		return cv && cv.GetBool();
+		return pda_themes_demo;
 	}
 
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)

@@ -1,5 +1,5 @@
-// The SKILLS DEMO pages: guide.* (docs/skills.md). One page for each kind of block. Shown while
-// pda_dev is 1.
+// The SKILLS DEMO pages: guide.* (docs/skills.md). One page for each kind of block. Shown with the
+// DEMO tab (PDAThemes_Demo.On).
 class PDAThemes_DemoSkills : Service
 {
 	override String GetStringUI(String request, String s, int i, double d, Object o, Name n)
@@ -47,9 +47,9 @@ class PDAThemes_DemoSkills : Service
 		if(s == "d.media")
 			return "HEAD;MEDIA|TEXT;MEDIA LEFT: the clip in a column on the left of the text.|MEDIA;LEFT|VIDEO;clips/charnel.ivf";
 
-		// SoundOptions is a door of the engine's OptionsMenu, so SETTINGS has it as a category.
+		// This mod's MENUDEF adds PDAThemes_Options to OptionsMenu, so SETTINGS has it as a category.
 		if(s == "d.link")
-			return "HEAD;LINK|TEXT;A button that opens an option menu in SETTINGS.|LINK;Sound=SoundOptions";
+			return "HEAD;LINK|TEXT;A button that opens a mod's option menu in SETTINGS.|LINK;PDA Themes=PDAThemes_Options";
 
 		// Read when the entry is chosen.
 		if(s == "d.live")

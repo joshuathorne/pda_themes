@@ -1,0 +1,13 @@
+AddOptionMenu "OptionsMenu"
+{
+	Submenu "$PDATHEMES_MENU", "PDAThemes_Options"
+}
+
+// Row help is $<LABEL>_TIP in LANGUAGE (PDA SETTINGS, TipFor); a MENUDEF Tooltip fails GZDoom 4.12.2.
+OptionMenu "PDAThemes_Options"
+{
+	Title "$PDATHEMES_TITLE"
+
+	StaticText "$PDATHEMES_DEVELOPER", 1
+	Option "$PDATHEMES_DEMO", "pda_themes_demo", "OnOff"
+}
