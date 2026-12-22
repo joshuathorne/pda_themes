@@ -21,7 +21,7 @@ ARMORY describes each weapon the player has found: the weapon on the floor and i
 | Field | Required | Value |
 |---|---|---|
 | WEAPON | yes | the weapon's class |
-| NAME | no | the row's name. Empty keeps the mode back: the row draws `???` with its icon as a grey silhouette, and stays shut while every entry is unlocked. Send the name once the player has found it |
+| NAME | no | the row's name. Empty keeps the mode back: the row draws `???` with its icon as a gray silhouette, and stays shut while every entry is unlocked. Send the name once the player has found it |
 | ICON | no | a texture path with extension, beside the name; a silhouette while the mode is shut |
 | GATE | no | an inventory class the player's pawn must hold for the mode to be open, read as ARMORY draws; empty is always open |
 | AXIS | yes | the card group it lists under: `FIRE`, `ALT`, `AKIMBO`, `PART`, `RELOAD` or `OTHER` |
