@@ -33,7 +33,7 @@ ARMORY describes each weapon the player has found: the weapon on the floor and i
 |---|---|---|
 | WEAPON | yes | the weapon's class |
 | AXIS | yes | `KEYS` (under the controls), `FIRE`, `ALT`, `AKIMBO`, `PART`, `RELOAD` or `OTHER` |
-| TEXT | yes | one line: `Label: effect` |
+| TEXT | yes | one line: `Label: effect`. Write a button as `[command]`, such as `[+reload]`, and it draws as the player's key ([Keys in prose](skills.md#keys-in-prose)) |
 | MODE | no | a mode's NAME: the line draws indented under that mode's row, dim while the mode is shut, its lines ordered by AXIS |
 
 ## armory.pages fields

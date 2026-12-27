@@ -41,6 +41,20 @@ A page with `IMAGE` or `VIDEO` puts short prose over its media. Prose taller tha
 
 Read numbers in prose from your cvars at answer time so the page matches the settings.
 
+## Keys in prose
+
+Never write a key or a button's name as words in `TEXT` or `NOTE`. Mark the input and it draws in place:
+
+```
+TEXT;Hold [+altattack] to wind up, then press [+attack].
+TEXT;Tap a move key with {Run} held.
+```
+
+| Mark | Draws |
+|---|---|
+| `[command]` | the player's first key for the console command on the device in use; unbound, the action's name and UNBOUND |
+| `{word}` | a control, one word (see [Moves](#moves)) |
+
 ## Moves
 
 Write every move that takes more than one input as a `MOVE` block, one move a block:
