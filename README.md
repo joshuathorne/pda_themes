@@ -1,6 +1,6 @@
 # PDA Themes
 
-For Players: 4 Additional themes for Heretic, Bloom, Siren and Legacy of Rust.
+For Players: 4 Additional themes for Heretic, Bloom, Ashes 2063, and Wolfenstein.
 
 For Developers: Code examples to define custom PDA themes, tabs, skill entries (tutorials), and map themes.
 
