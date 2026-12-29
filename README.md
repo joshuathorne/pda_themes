@@ -1,6 +1,9 @@
 # PDA Themes
 
-Four themes and a map style for the PDA, tabs and SKILLS pages for Heretic and Hexen, and SKILLS pages for Gun Bonsai. Also the guide and examples for mods that add to the PDA.
+For Players: 4 Additional themes for Heretic, Bloom, Siren and Legacy of Rust.
+
+For Developers: Code examples to define custom PDA themes, tabs, skill entries (tutorials), and map themes.
+
 
 ## Requirements
 
