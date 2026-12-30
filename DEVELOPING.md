@@ -199,7 +199,7 @@ Run from this folder. The generators need numpy, Pillow and fontTools.
 | `python tools/make_grimoire.py [name...]` | `graphics/grimoire/`: its rail (`index9`), bar (`strip9`) and wheel; and the icons in `graphics/pdaicon/` |
 | `python tools/make_charnel.py [name...]` | `graphics/charnel/` |
 | `python tools/make_conversions.py [theme...]` | `graphics/castle/`, `graphics/wasteland/` |
-| `python tools/make_wheels.py [theme...]` | The wheels of Charnel and Wasteland, `graphics/<theme>/wheel*.png`. Needs VT323 |
+| `python tools/make_wheels.py [theme...]` | The wheel of Wasteland, `graphics/wasteland/wheel*.png`, and the palettes `make_bars.py` draws with. Needs VT323 |
 | `python tools/make_bars.py [theme...]` | Charnel's and Castle's bars and Wasteland's channel list, into `graphics/<theme>/` |
 | `python tools/make_fonts.py [FONT...]` | `graphics/themefont/` and `fontdefs.txt`; named faces alone write their glyphs |
 | `python tools/make_faceink.py .` | `pda_faceink.txt`; rerun when a face changes |

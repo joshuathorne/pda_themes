@@ -1,10 +1,10 @@
-"""Generate the wheels of Charnel and Wasteland (the PDA's wheel art slots) into graphics/<theme>/.
+"""Generate the wheel of Wasteland (the PDA's wheel art slots) into graphics/<theme>/, and the palettes and helpers
+make_bars.py draws Charnel's and Castle's bars with.
 
 Run: python tools/make_wheels.py [theme...]     (default: every theme)
 Needs numpy and Pillow, and VT323 in FONTS (tools/fetch_fonts.py).
 
 | Theme   | The wheel                                                                                |
-| charnel | a flesh gear: rusted plate, a ring of meat, saw teeth that turn, bolt seats, a meat hook  |
 | wasteland | a radio tuner: navy field, an LCD strip, a frequency scale by the hub that turns, a needle |
 
 One pixel is a design unit. The wheel's geometry is the PDA's (make_grimoire.py, WHEEL): still art starts at
@@ -19,13 +19,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import make_grimoire as mg
-from make_grimoire import FONTS, IRON, WHEEL, band, blur, light, polar, solid
+from make_grimoire import FONTS, WHEEL, band, light, polar, solid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GFX = os.path.join(HERE, "..", "graphics")
 
 CX, RIM = WHEEL["cx"], WHEEL["rim"]
-SEAT, HUB, LABEL_OUT = 532, 222, 486
+SEAT, HUB = 532, 222
 TROUGH = (SEAT - 32, SEAT + 34)
 W, H = WHEEL["strip"] + 30, RIM * 2 + 48
 
@@ -94,7 +94,7 @@ def save(im, theme, name):
     print("%-24s %4dx%-4d" % (theme + "/" + name, im.width, im.height))
 
 
-# Charnel: a flesh gear.
+# Charnel's colors (make_bars.py).
 
 STEEL = np.array([118, 116, 112.0])
 RUST = np.array([96, 48, 24.0])
@@ -103,79 +103,7 @@ FAT = np.array([206, 160, 140.0])
 GORE = np.array([92, 8, 6.0])
 
 
-def charnel():
-    seed(3101)
-    r, th = polar(W, H, CX, H / 2)
-    lit = np.clip(1 - np.abs(th) / 60, 0, 1) ** 1.4
-
-    # A plate of rusted iron, studded round the names.
-    rust = np.clip(noise(H, W, 30, 4) * 1.6 + 0.2, 0, 1)
-    plate = np.array([30, 28, 27.0]) * (1 - rust[..., None]) + RUST * 0.55 * rust[..., None]
-    plate = plate * (0.8 + 0.4 * lit + noise(H, W, 4, 2) * 0.08)[..., None]
-    studs = np.zeros_like(r)
-    for at in (HUB + 12, LABEL_OUT + 6):
-        studs = np.maximum(studs, np.clip(1 - np.hypot(
-            (np.abs((th + 3.75) % 7.5 - 3.75) * math.pi / 180 * r), r - at) / 4.5, 0, 1))
-    li, sp = light(blur(studs * 255, 1.0) / 255 * 3, 1.0, 0.4)
-    plate = plate * (1 - studs[..., None]) + (STEEL * 0.8 * li[..., None] + (sp * 60)[..., None]) * studs[..., None]
-
-    # A ring of meat where the teeth bite: flesh shot with fat, darker where it is wet.
-    mk = band(r, TROUGH[0], TROUGH[1] + 6)
-    streak = np.clip(noise(H, W, 9, 3) * 2.2 - 0.6, 0, 1)
-    wet = np.clip(noise(H, W, 18, 3) + 0.4, 0, 1)
-    meat = MEAT * (0.6 + 0.6 * wet)[..., None] * (1 - streak[..., None]) + FAT * 0.7 * streak[..., None]
-    hgt = blur(mk * 255, 3) / 255 * 3 + noise(H, W, 5, 2) * 0.6
-    li, sp = light(hgt, 1.0, 0.35)
-    meat = meat * li[..., None] + (sp * 120 * wet)[..., None]
-    rgb = plate * (1 - mk[..., None]) + meat * mk[..., None]
-    rgb = rgb * np.clip((TROUGH[0] - r + 18) / 18, 0.45, 1)[..., None] ** (r < TROUGH[0])[..., None]
-    save(drop(solid(ends(rgb, th), still_alpha(r))), "charnel", "wheel")
-
-    # What turns: saw teeth round the rim, bloody at the root.
-    n = (RIM + 40) * 2
-    r, th = polar(n, n, n / 2, n / 2)
-    k = (th % 7.5) / 7.5
-    reach = TROUGH[1] + 6 + (RIM + 30 - TROUGH[1] - 6) * np.clip(1 - k * 1.15, 0, 1)
-    tooth = band(r, TROUGH[1] + 4, 9999) * np.clip(reach - r, 0, 1)
-    hgt = blur(tooth * 255, 2) / 255 * 4 + noise(n, n, 6, 2) * 0.3
-    li, sp = light(hgt, 1.0, 0.35)
-    rust = np.clip(noise(n, n, 14, 3) * 1.4, 0, 1)
-    steel = STEEL * (1 - rust[..., None]) + RUST * rust[..., None]
-    rgb = steel * li[..., None] + (sp * 80)[..., None]
-    blood = np.clip(1 - (r - TROUGH[1] - 4) / 14, 0, 1) * np.clip(noise(n, n, 5, 2) + 0.7, 0, 1)
-    rgb = rgb * (1 - blood[..., None]) + GORE * 1.2 * blood[..., None]
-    save(drop(solid(rgb, tooth * 255)), "charnel", "wheel_rim")
-
-    # Seats: a hex bolt head, and the open one wet with blood that catches the light.
-    s = 64
-    hexa = shape((s, s), [(32 + 24 * math.cos(math.radians(a + 30)), 32 + 24 * math.sin(math.radians(a + 30)))
-                          for a in range(0, 360, 60)])
-    for name, on in (("wheel_seat", False), ("wheel_seat_on", True)):
-        hgt = blur(hexa * 255, 2.5) / 255 * 4 + noise(s, s, 5, 2) * 0.3
-        li, sp = light(hgt, 1.0, 0.35)
-        rust = np.clip(noise(s, s, 10, 2) * 1.5, 0, 1)
-        base = (GORE * 1.6 * (0.7 + 0.5 * np.clip(noise(s, s, 6, 2) + 0.5, 0, 1))[..., None]) if on else (STEEL * (1 - rust[..., None]) + RUST * rust[..., None])
-        rgb = base * li[..., None] + (sp * (160 if on else 70))[..., None]
-        im = drop(solid(rgb, hexa * 255), (1, 2), 2)
-        save(glow(im, 4, 0.6) if on else im, "charnel", name)
-
-    # The pointer: a meat hook.
-    w, h = 112, 64
-    m = Image.new("L", (w * 4, h * 4), 0)
-    d = ImageDraw.Draw(m)
-    d.line([(4 * 4, 32 * 4), (66 * 4, 32 * 4)], fill=255, width=7 * 4)
-    d.arc([(52 * 4, 10 * 4), (96 * 4, 54 * 4)], 270, 90, fill=255, width=7 * 4)
-    d.polygon([(74 * 4, 54 * 4), (66 * 4, 44 * 4), (60 * 4, 58 * 4)], fill=255)
-    hook = np.asarray(m.resize((w, h), Image.LANCZOS)).astype(float) / 255
-    hgt = blur(hook * 255, 2) / 255 * 4
-    li, sp = light(hgt, 1.0, 0.35)
-    rgb = STEEL * li[..., None] + (sp * 120)[..., None]
-    drip = shape((w, h), [(74, 54), (77, 63), (71, 63)])
-    rgb = rgb * (1 - drip[..., None]) + GORE * 1.8 * drip[..., None]
-    save(drop(solid(rgb, np.maximum(hook, drip) * 255)), "charnel", "wheel_pointer")
-
-
-# Castle: a war table.
+# Castle's colors (make_bars.py).
 
 BLUE = np.array([44, 60, 176.0])
 MORTAR = np.array([12, 14, 44.0])
@@ -247,7 +175,7 @@ def wasteland():
     save(glow(solid(rgb, m * 255), 3, 0.9), "wasteland", "wheel_pointer")
 
 
-THEMES = {"charnel": charnel, "wasteland": wasteland}
+THEMES = {"wasteland": wasteland}
 
 if __name__ == "__main__":
     for t in sys.argv[1:] or list(THEMES):

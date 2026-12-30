@@ -17,7 +17,7 @@ The first time the mod loads in one of these games, the PDA switches to that gam
 | Theme | Game | Between pages | Navigation |
 |---|---|---|---|
 | GRIMOIRE | Heretic, Hexen | A page turns (Heretic) or blood runs (Hexen) | Wheel |
-| CHARNEL | BlooM | A steel plate rots to meat | Menu or wheel |
+| CHARNEL | BlooM | A steel plate rots to meat | Menu |
 | CASTLE | Brutal Wolfenstein | Blood runs down the screen | Menu |
 | WASTELAND | Ashes 2063, Ashes: Afterglow | Text decodes from figures to letters | Wheel |
 

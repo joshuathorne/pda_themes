@@ -54,9 +54,9 @@ Put one class in a file for each theme. A theme needs its own `skin.name`, since
 
 ## The parent
 
-Every theme is built on one parent, `"plain"` (`PDA_Skin.Plain()`): plain grays and the device's behavior, which no player chooses. Any role you leave unset falls back to the parent. The PDA's own themes, DEFAULT, FACET, GHOST and PRAETOR, are built on it as yours is.
+Every theme is built on one parent, `"plain"` (`PDA_Skin.Plain()`): plain grays and the device's behavior, which no player chooses. Any role you leave unset falls back to the parent. The PDA's own themes, DOOM, FACET, GHOST and PRAETOR, are built on it as yours is.
 
-An empty `pda_skin`, or one naming a theme no loaded mod offers, wears DEFAULT, the PDA's own theme, in the engine's own fonts: NewSmallFont, and the big font of `fonts/bigfont` (`OriginalBigFont`), which a game's FONTDEFS `BigFont` leaves as it is. The name stays in `pda_skin`, so the theme comes back when its mod loads again.
+An empty `pda_skin`, or one naming a theme no loaded mod offers, wears DOOM, the PDA's default theme, in the engine's own fonts: NewSmallFont, and the big font of `fonts/bigfont` (`OriginalBigFont`), which a game's FONTDEFS `BigFont` leaves as it is. The name stays in `pda_skin`, so the theme comes back when its mod loads again.
 
 ## Resolution order
 
@@ -69,8 +69,8 @@ An empty `pda_skin`, or one naming a theme no loaded mod offers, wears DEFAULT, 
 
 | Call | Answer |
 |---|---|
-| `GetStringUI("skin.name")` | display name, 24 characters or fewer, other than `DEFAULT`; `""` opts out |
-| `GetStringUI("skin.for")` | the game it is made for, shown after its name: `"Hexen"` reads `GRIMOIRE (Hexen)`; `""` shows none |
+| `GetStringUI("skin.name")` | display name, 24 characters or fewer, other than `DOOM`; lists show it in capital case (`MY MOD RED` reads `My Mod Red`); `""` opts out |
+| `GetStringUI("skin.for")` | the game it is made for, shown after its name: `"Hexen"` reads `Grimoire (Hexen)`; `""` shows none |
 | `GetStringUI("skin.base")` | `"plain"`, the parent; any other value is reported under `pda_dev 1` and builds on the parent too |
 | `GetStringUI("skin.roles")` | `"role=value\|role=value"` |
 | `GetStringUI("skin.map")` | map roles that apply while this skin is in use, as `map.roles` ([Map styles](maps.md)) |
@@ -243,7 +243,7 @@ A theme takes one. The order they win in: `decode`, `bleedArt`, `meltArt`, `rotA
 | Symptom | Cause | Fix |
 |---|---|---|
 | the theme is not listed | the Service is not loaded, or the name is over 24 characters or is `DEFAULT` | `pda_dev 1` prints the reason |
-| the device wears DEFAULT, not the theme chosen | `pda_skin` names a theme no loaded mod offers: its mod is not loaded, or the name is spelled differently | `pda_dev 1` prints the name it looked for |
+| the device wears DOOM, not the theme chosen | `pda_skin` names a theme no loaded mod offers: its mod is not loaded, or the name is spelled differently | `pda_dev 1` prints the name it looked for |
 | a role does nothing | it is misspelled, or a later role replaces it: `emblem` resets `emblemAlpha`, `emblemFrac` and `emblemBiasX` | `pda_dev 1`; set them after `emblem` |
 | an image is missing | a bare lump name, or no extension | the full path inside the pk3 |
 | text is dark in every color | a flat white face without luminosity | `MinLuminosity 0` and `MaxLuminosity 255` in FONTDEFS |

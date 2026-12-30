@@ -9,7 +9,7 @@ class PDAThemes_Charnel : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "BlooM";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colors() .. Type() .. Page() .. List() .. Bar() .. Wheel();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. List() .. Bar();
 		if(request == "skin.map")   return Map();
 
 		return "";
@@ -38,7 +38,7 @@ class PDAThemes_Charnel : Service
 
 	private clearscope static String Type()
 	{
-		return "|face=CHATEXT|headFace=CHAHEAD|textScale=1.2|wheelText=1.5"
+		return "|face=CHATEXT|headFace=CHAHEAD|textScale=1.2"
 			.. "|whiteText=CharnelChalk|grayText=CharnelSlate|dimText=CharnelCoal|goldText=CharnelGore|restText=CharnelLead";
 	}
 
@@ -59,8 +59,7 @@ class PDAThemes_Charnel : Service
 
 	private clearscope static String List()
 	{
-		// The 1-bit icons in the menu's red on the wheel's steel bolts and in the bar's dark spinal canals, and
-		// bone on the blood-soaked open seat.
+		// The 1-bit icons in the menu's red in the bar's dark spinal canals, and bone on the blood-soaked open one.
 		return "|nav=menu|iconSuffix=_r|iconInk=d81810|iconInkOn=ece8e0"
 			.. "|rowArt=graphics/charnel/row9.png,90,10,130,10"
 			.. "|cursorArt=graphics/charnel/skull1.png|cursorArt2=graphics/charnel/skull2.png";
@@ -73,14 +72,6 @@ class PDAThemes_Charnel : Service
 		return "|barText=1.15|barStripArt=graphics/charnel/strip9.png,64,9,64,9"
 			.. "|barCellArt=graphics/charnel/cord9.png,8,44,8,44|barCellOnArt=graphics/charnel/cord9_on.png,8,44,8,44"
 			.. "|barSeatArt=graphics/charnel/vertebra.png|barSeatOnArt=graphics/charnel/vertebra_on.png";
-	}
-
-	// The wheel: a flesh gear: a ring of meat in rusted plate, saw teeth that turn, bolt seats, a meat hook (tools/make_wheels.py).
-	private clearscope static String Wheel()
-	{
-		return "|wheelShows=9|wheelArt=graphics/charnel/wheel.png|wheelRimArt=graphics/charnel/wheel_rim.png"
-			.. "|seatArt=graphics/charnel/wheel_seat.png|seatOnArt=graphics/charnel/wheel_seat_on.png"
-			.. "|pointerArt=graphics/charnel/wheel_pointer.png";
 	}
 
 	private clearscope static String Map()
