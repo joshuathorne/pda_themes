@@ -119,10 +119,10 @@ class PDAThemes_Demo : Service
 		Array<String> p;
 		THEMES[i].Split(p, ";");
 
-		// The PDA's own theme is stored as "" or by its name, DOOM.
+		// The PDA's own theme is stored as "" or by its name, BARE-ASS IN HELL.
 		let skin = CVar.FindCVar('pda_skin');
 		String now = skin ? skin.GetString() : "";
-		bool worn = skin && (now ~== p[0] || (p[0] == "" && now ~== "DOOM"));
+		bool worn = skin && (now ~== p[0] || (p[0] == "" && now ~== "BARE-ASS IN HELL"));
 
 		// With no CLASS the cell draws pda.art.
 		if(request == "pda.row")  return ";" .. p[1] .. ";" .. (worn ? "ON" : "");

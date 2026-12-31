@@ -171,7 +171,7 @@ A mod with its own `PDA_Page` subclass can override:
 |---|---|
 | `class<PDA_Tab> TabBase()` | which subclasses count as this page's destinations |
 | `bool Accepts(PDA_Tab t)` | veto any destination, Service destinations included |
-| `PDA_Skin MakeSkin()` | default skin, under a contributed one; null, the default, wears DOOM |
+| `PDA_Skin MakeSkin()` | default skin, under a contributed one; null, the default, wears BARE-ASS IN HELL |
 | `String IconFor(PDA_Tab t)` | rail icon for any tab; non-empty wins over the tab's `Icon()`, `Picture()` and `pda.tab` ICON |
 | `PDA_Layout MakeLayout()` | region placement |
 | `bool Chrome()` / `bool Animate()` | frame and count-up; default `pda_chrome_on` / `pda_reveal` |
