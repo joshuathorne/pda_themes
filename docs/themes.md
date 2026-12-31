@@ -120,6 +120,8 @@ Unset roles keep the parent's value. Later roles win. The player selects the ski
 
 `nav` is the skin's preference. The player's Navigation overrides it, Position overrides `menuEdge` and `railEdge`, and Rail Shows `railIconsOnly`; UI shows only the rows the navigation in use takes. A list's and a side rail's art is drawn for the left edge and mirrored for the right: a rail's frame, cells and row art, and its rows' icons and names, a list's names and cursor too. A menu and a rail along the top or bottom draw with the bar roles. With `wheelShows`, the mouse wheel turns the wheel while the pointer is on it.
 
+A side rail is as wide as its longest name needs to stand whole, and at least its usual width at `railText`; a name with a note shrinks into its row instead. Only a rail that stands in `navArt` (`railFrame`) takes the frame's room and rows.
+
 With more destinations than fit: a list shows as many as fit, with a chevron above and below; the bar first closes up its names and shrinks them a little, then shows as many as fit between two arrows; both keep the open destination in view, and the mouse wheel scrolls them round from the end to the start. A side rail draws its rows closer together, and its cell art with them.
 
 ## Art roles
@@ -158,7 +160,7 @@ An art role takes a full image path inside your pk3. An image that does not reso
 | `iconRingArt` | behind each icon of the bar, half as large again as the icon; full when open, faint at rest. The bar keeps room for it between the icon and the name |
 | `washArt`, `washes` | a light over `groundArt`: the image's alpha, in a color to each destination in turn (`washes` is `rrggbb,rrggbb,...`); it fades to the next destination's color in a third of a second |
 | `iconFrameArt` | nine-slice round each icon of a list with `listIcons`; without it, `well` edged in `rule`, and in `cursor` when open |
-| `cursorArt`, `cursorArt2` | beside that name; it blinks between the two |
+| `cursorArt`, `cursorArt2` | beside that name; it blinks between the two. With `cursorMark` set (1), Project Brutality's turning UAC badge stands there in `markInk` while PB is loaded, and these show without it |
 
 Except for `groundArt`, `emblem`, `bleedArt`, `leafArt`, `meltArt`, `shatterArt`, `rotArt`, `seekFacetArt`, the gauges, `faceArt`, the cursors and the nine-slices, an image pixel is a design unit.
 
