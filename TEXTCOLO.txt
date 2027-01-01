@@ -1,4 +1,5 @@
-// Text colors of the themes (skin roles whiteText, grayText, dimText, goldText, restText).
+// Text colors of the themes (skin roles whiteText, grayText, dimText, goldText, restText; a save's state on SAVE and
+// LOAD in warnText, badText, goodText).
 // Of the Charnel theme, with restText.
 CharnelChalk
 {
@@ -65,4 +66,48 @@ WastelandNoise
 WastelandAlert
 {
 	#7A3A10  #F0A040
+}
+
+// A save's state (warnText, badText, goodText). Grimoire: ember, blood, verdigris.
+GrimoireEmber
+{
+	#7A3A10  #F29C4C
+}
+
+GrimoireBlood
+{
+	#6A0E0A  #F0504A
+}
+
+GrimoireVerdigris
+{
+	#2E5A40  #96D8AC
+}
+
+// Charnel: bile, its gore (CharnelGore), a cold vein.
+CharnelBile
+{
+	#6A5A1E  #EED87A
+}
+
+CharnelVein
+{
+	#2E4A5C  #AAD0E4
+}
+
+// Castle: its gold (CastleGold), a rose and a moss that read on its red list.
+CastleRose
+{
+	#8A3A36  #FFBCB0
+}
+
+CastleMoss
+{
+	#2E5A3C  #A8E8B8
+}
+
+// Wasteland: its alert (WastelandAlert), its flare, its signal (WastelandSignal).
+WastelandFlare
+{
+	#7A1E16  #FF6E56
 }

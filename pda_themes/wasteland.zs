@@ -40,7 +40,7 @@ class PDAThemes_Wasteland : Service
 	private clearscope static String Type()
 	{
 		// Both faces stand on VT323's dot grid, 2 units a dot: sizes snap to whole screen pixels a dot.
-		return "|face=WASTEXT|headFace=WASHEAD|textScale=1.15|textPixel=2|textPairAt=1200"
+		return "|face=WASTEXT|warnText=WastelandAlert|badText=WastelandFlare|goodText=WastelandSignal|headFace=WASHEAD|textScale=1.15|textPixel=2|textPairAt=1200"
 			.. "|whiteText=WastelandSignal|grayText=WastelandStatic|dimText=WastelandNoise|goldText=WastelandAlert";
 	}
 

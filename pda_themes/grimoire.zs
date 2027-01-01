@@ -37,7 +37,7 @@ class PDAThemes_Grimoire : Service
 
 	private clearscope static String Type()
 	{
-		return "|face=GRIMTEXT|headFace=" .. (Hexen() ? "GRIMHEXN" : "GRIMHTIC")
+		return "|face=GRIMTEXT|warnText=GrimoireEmber|badText=GrimoireBlood|goodText=GrimoireVerdigris|headFace=" .. (Hexen() ? "GRIMHEXN" : "GRIMHTIC")
 			.. "|textScale=1.25|wheelText=2.0";
 	}
 

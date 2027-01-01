@@ -38,7 +38,7 @@ class PDAThemes_Castle : Service
 
 	private clearscope static String Type()
 	{
-		return "|face=CASTEXT|headFace=CASHEAD|textScale=0.9|railText=1.4|textPixel=3|smallCaps=1"
+		return "|face=CASTEXT|warnText=CastleGold|badText=CastleRose|goodText=CastleMoss|headFace=CASHEAD|textScale=0.9|railText=1.4|textPixel=3|smallCaps=1"
 			.. "|whiteText=CastleChalk|grayText=CastleStone|dimText=CastleSlate|goldText=CastleGold";
 	}
 

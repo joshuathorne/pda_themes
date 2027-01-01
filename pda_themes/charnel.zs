@@ -38,7 +38,7 @@ class PDAThemes_Charnel : Service
 
 	private clearscope static String Type()
 	{
-		return "|face=CHATEXT|headFace=CHAHEAD|textScale=1.2"
+		return "|face=CHATEXT|warnText=CharnelBile|badText=CharnelGore|goodText=CharnelVein|headFace=CHAHEAD|textScale=1.2"
 			.. "|whiteText=CharnelChalk|grayText=CharnelSlate|dimText=CharnelCoal|goldText=CharnelGore|restText=CharnelLead";
 	}
 
