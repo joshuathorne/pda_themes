@@ -1,5 +1,5 @@
 // GRIMOIRE: skin.* (docs/themes.md). Every value is a role the PDA documents; the
-// images, fonts and sound are this mod's own files.
+// images, fonts and sounds are this mod's own files.
 class PDAThemes_Grimoire : Service
 {
 	const NAME = "GRIMOIRE";
@@ -9,7 +9,7 @@ class PDAThemes_Grimoire : Service
 		if(request == "skin.name")  return NAME;
 		if(request == "skin.for")   return "Hexen";
 		if(request == "skin.base")  return "plain";
-		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Wheel() .. Rail() .. Bar();
+		if(request == "skin.roles") return Colors() .. Type() .. Page() .. Wheel() .. Rail() .. Bar() .. Sounds();
 
 		// The map under this skin, in the same colors.
 		if(request == "skin.map")   return PDAThemes_Map.Roles();
@@ -67,6 +67,13 @@ class PDAThemes_Grimoire : Service
 			.. "|railCellArt=graphics/grimoire/tab9.png,46,39,76,40"
 			.. "|railCellHotArt=graphics/grimoire/tab9_hot.png,46,39,76,40"
 			.. "|railCellOnArt=graphics/grimoire/tab9_on.png,46,39,76,40";
+	}
+
+	// Menu sounds from the book: paper, a quill and a seal. The six under the stem are in sndinfo.txt; for the
+	// PDA's other menu sounds the game's own play (tools/make_sound.py, grimoire).
+	private clearscope static String Sounds()
+	{
+		return "|soundSet=pda_themes/grimoire/";
 	}
 
 	// Along the top or bottom: a strip of leather between iron straps, iron scrollwork and a gem at each end; each

@@ -16,7 +16,8 @@ class PDAThemes_Demo : Service
 	{
 		";THE PDA'S OWN;graphics/pdaicon/pda_tab_replaceui.png",
 		"GRIMOIRE;GRIMOIRE;graphics/grimoire/arrow.png",
-		"CHARNEL;CHARNEL;graphics/charnel/skull1.png"
+		"CHARNEL;CHARNEL;graphics/charnel/skull1.png",
+		"SHUTTER;SHUTTER;graphics/demo/demo.png"
 	};
 
 	// pda.row: "CLASS;NAME;SUB;CHAINS". "!" plays a chain once.

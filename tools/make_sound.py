@@ -1,6 +1,7 @@
-"""Generate sounds/pda_themes/: what each theme plays between destinations (skin role `cue`).
+"""Generate sounds/pda_themes/: what each theme plays between destinations (skin role `cue`), and GRIMOIRE's menu
+sounds (skin role `soundSet`, sndinfo.txt).
 
-Run: python tools/make_sound.py [name...]   (needs numpy; no names makes all)
+Run: python tools/make_sound.py [name...]   (needs numpy; no names makes all; `grimoire` makes its six)
 
 | Sound  | For                  | Is                                             |
 | page   | Grimoire, Heretic    | a dry leaf flicked over: crackle in bursts, a flap |
@@ -8,6 +9,16 @@ Run: python tools/make_sound.py [name...]   (needs numpy; no names makes all)
 | rot    | Charnel              | steel groaning, and something wet behind it giving way |
 | pour   | Castle               | blood running down thick, and a thud under it  |
 | signal | Wasteland            | a call coming in: chirps, then static clearing |
+
+GRIMOIRE's menu sounds, in grimoire/, level in dBFS over the loudest tenth of a second:
+
+| Sound   | For               | dBFS | Is                                            |
+| tick    | intermission/tick | -26  | a fingertip on the page's edge                |
+| cursor  | menu/cursor       | -24  | a page's corner flicked under a thumb         |
+| change  | menu/change       | -23  | a quill's short stroke                        |
+| backup  | menu/backup       | -21  | a leaf drawn back, paper sliding over paper   |
+| advance | menu/advance      | -19  | a leaf turned forward: flick, crackle, flap   |
+| choose  | menu/choose       | -18  | a seal pressed into the page                  |
 
 Each sound seeds its own generator from its name, so one made alone matches a full run.
 """
@@ -51,8 +62,12 @@ def add(x, at, y):
         x[i:i + n] += y[:n]
 
 
+def db(level):
+    return 10 ** (level / 20)
+
+
 def write(name, x, rms):
-    """`rms` of the loudest tenth of a second: loudness is what carries over a game."""
+    """`rms` of the loudest tenth of a second: loudness is what carries over a game. `name` may hold a folder."""
     assert np.isfinite(x).all(), name
     x = band(x, 40, 16000)
     n = int(RATE * 0.1)
@@ -60,8 +75,9 @@ def write(name, x, rms):
     x = np.tanh(x * rms / loud * 1.1)
     end = np.minimum(1, np.arange(len(x), 0, -1) / (RATE * 0.04))
     x *= end * min(1, 0.95 / abs(x).max())
-    os.makedirs(OUT, exist_ok=True)
-    with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
+    path = os.path.join(OUT, name + ".wav")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with wave.open(path, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(RATE)
@@ -197,11 +213,90 @@ def signal():
     write("signal", x, 0.15)
 
 
-ALL = (page, splash, rot, pour, signal)
+def grimoire_tick():
+    """A fingertip on the page's edge: one dry grain and a breath of air."""
+    seed("grimoire/tick")
+    t = span(0.05)
+    x = np.zeros(len(t))
+    add(x, 0.003, grain(2400, 1.0))
+    u = span(0.006)
+    add(x, 0.004, air(u, 3000, 9000) * np.exp(-u * 700) * 0.5)
+    write("grimoire/tick", x, db(-26))
+
+
+def grimoire_cursor():
+    """A page's corner flicked under a thumb: a bright flick and a few grains."""
+    seed("grimoire/cursor")
+    t = span(0.08)
+    x = np.zeros(len(t))
+    u = span(0.009)
+    add(x, 0.004, air(u, 2200, 9000) * np.exp(-u * 520))
+    for at in 0.006 + 0.022 * rng.random(3):
+        add(x, at, grain(2000, 0.6))
+    write("grimoire/cursor", x, db(-24))
+
+
+def grimoire_change():
+    """A quill's short stroke: fibers catching on the paper as it goes."""
+    seed("grimoire/change")
+    t = span(0.12)
+    catch = np.abs(band(rng.standard_normal(len(t)), 30, 400))
+    catch /= catch.max()
+    x = air(t, 3000, 8000) * bump(t, 0.035, 0.012, 0.035) * (0.3 + 0.7 * catch)
+    x += air(t, 900, 2600) * bump(t, 0.04, 0.015, 0.03) * 0.3
+    write("grimoire/change", x, db(-23))
+
+
+def grimoire_backup():
+    """A leaf drawn back: paper sliding over paper, falling from bright to dull."""
+    seed("grimoire/backup")
+    t = span(0.17)
+    fall = np.clip(t / 0.12, 0, 1)
+    x = (air(t, 3000, 9000) * (1 - fall) + air(t, 1200, 3500) * fall) * bump(t, 0.045, 0.025, 0.045)
+    for at in (0.02, 0.05, 0.09):
+        add(x, at + 0.01 * rng.random(), grain(1500, 0.4))
+    write("grimoire/backup", x, db(-21))
+
+
+def grimoire_advance():
+    """A leaf turned forward: `page` in small, its flick, a short crackle as it bends, the flap as it lands."""
+    seed("grimoire/advance")
+    t = span(0.3)
+    x = np.zeros(len(t))
+    u = span(0.010)
+    add(x, 0.01, air(u, 1500, 8000) * np.exp(-u * 400) * 1.2)
+    bends = bump(t, 0.10, 0.04, 0.06)
+    for _ in range(24):
+        at = 0.02 + 0.18 * rng.random()
+        if rng.random() > bends[int(at * RATE)]:
+            continue
+        for _ in range(2 + int(rng.random() * 6)):
+            at += 0.0008 + 0.004 * rng.random()
+            add(x, at, grain(1200 + 2800 * rng.random(), min(2.0, 0.25 * rng.pareto(2.2) + 0.15)))
+    x += air(t, 2500, 9000) * bends * 0.25
+    u = span(0.03)
+    add(x, 0.19, air(u, 500, 5000) * np.exp(-u * 130) * 0.6)
+    write("grimoire/advance", x, db(-19))
+
+
+def grimoire_choose():
+    """A seal pressed into the page: a soft knock of leather over wood, and the paper under it crackling."""
+    seed("grimoire/choose")
+    t = span(0.24)
+    x = np.sin(2 * np.pi * np.cumsum(150 + 70 * np.exp(-t * 60)) / RATE) * bump(t, 0.012, 0.004, 0.05) * 0.8
+    x += air(t, 180, 1400) * bump(t, 0.012, 0.003, 0.03) * 0.7
+    x += air(t, 1500, 6000) * bump(t, 0.014, 0.002, 0.02) * 0.25
+    for at in 0.02 + 0.05 * rng.random(5):
+        add(x, at, grain(1800, 0.35))
+    write("grimoire/choose", x, db(-18))
+
+
+ALL = (page, splash, rot, pour, signal,
+       grimoire_tick, grimoire_cursor, grimoire_change, grimoire_backup, grimoire_advance, grimoire_choose)
 
 if __name__ == "__main__":
     import sys
     want = set(sys.argv[1:])
     for f in ALL:
-        if not want or f.__name__ in want:
+        if not want or f.__name__ in want or f.__name__.split("_")[0] in want:
             f()

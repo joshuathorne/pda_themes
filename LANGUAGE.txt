@@ -5,4 +5,4 @@ PDATHEMES_TITLE = "PDA Themes";
 
 PDATHEMES_DEVELOPER = "Developer";
 PDATHEMES_DEMO = "Demo Tab and Pages";
-PDATHEMES_DEMO_TIP = "Adds the DEMO tab and the SKILLS DEMO pages: an example of each tab layout and SKILLS block a mod can add.";
+PDATHEMES_DEMO_TIP = "Adds the DEMO tab, the SKILLS DEMO pages and the SHUTTER theme: an example of each tab layout and SKILLS block a mod can add, and a transition a theme draws.";

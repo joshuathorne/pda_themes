@@ -1,4 +1,16 @@
-// What each theme plays between destinations (skin role `cue`): tools/make_sound.py.
+// The themes' sounds: tools/make_sound.py.
+//
+// GRIMOIRE's menu sounds (skin role soundSet=pda_themes/grimoire/), each rumbling as the engine's sound of its name
+// does (uzdoom.pk3 filter/game-heretic/sndinfo.txt). The $rumble lines stand first: below UZDoom 5 each reads as a
+// sound definition, which the sound's own line below replaces.
+$rumble pda_themes/grimoire/tick    LIGHT
+$rumble pda_themes/grimoire/cursor  LIGHT
+$rumble pda_themes/grimoire/change  LIGHT
+$rumble pda_themes/grimoire/backup  MEDIUM
+$rumble pda_themes/grimoire/advance HEAVY
+$rumble pda_themes/grimoire/choose  HEAVY
+
+// What each theme plays between destinations (skin role `cue`).
 pda_themes/page "sounds/pda_themes/page.wav"
 pda_themes/splash "sounds/pda_themes/splash.wav"
 pda_themes/rot "sounds/pda_themes/rot.wav"
@@ -9,3 +21,11 @@ $limit pda_themes/splash 1
 $limit pda_themes/rot 1
 $limit pda_themes/pour 1
 $limit pda_themes/signal 1
+
+// GRIMOIRE's menu sounds. The PDA plays the game's own for menu/clear, menu/invalid and the intermission's.
+pda_themes/grimoire/tick    "sounds/pda_themes/grimoire/tick.wav"
+pda_themes/grimoire/cursor  "sounds/pda_themes/grimoire/cursor.wav"
+pda_themes/grimoire/change  "sounds/pda_themes/grimoire/change.wav"
+pda_themes/grimoire/backup  "sounds/pda_themes/grimoire/backup.wav"
+pda_themes/grimoire/advance "sounds/pda_themes/grimoire/advance.wav"
+pda_themes/grimoire/choose  "sounds/pda_themes/grimoire/choose.wav"

@@ -43,13 +43,13 @@ class MyMod_PDA : Service
 ```
 
 2. Load your mod with `pda.pk3`, in any order.
-3. Load this module too, and turn on Options > PDA Themes > Demo Tab and Pages (`pda_themes_demo`) for the DEMO tab and the SKILLS DEMO pages. Enter `pda_dev 1` in the console, and opening the PDA prints each answer it refused, and why.
+3. Load this module too, and turn on Options > PDA Themes > Demo Tab and Pages (`pda_themes_demo`) for the DEMO tab, the SKILLS DEMO pages and the SHUTTER theme. Enter `pda_dev 1` in the console, and opening the PDA prints each answer it refused, and why.
 
 ## Guides
 
 | To add | Guide | Examples |
 |---|---|---|
-| a theme: colors, typefaces, art, sound, navigation | [Themes](docs/themes.md) | [grimoire.zs](pda_themes/grimoire.zs), [charnel.zs](pda_themes/charnel.zs), [castle.zs](pda_themes/castle.zs) |
+| a theme: colors, typefaces, art, sound, navigation, a transition of your own | [Themes](docs/themes.md) | [grimoire.zs](pda_themes/grimoire.zs), [charnel.zs](pda_themes/charnel.zs), [castle.zs](pda_themes/castle.zs), [demoturn.zs](pda_themes/demoturn.zs) |
 | a tab | [Tabs](docs/tabs.md) | [demo.zs](pda_themes/demo.zs), [relics.zs](pda_themes/relics.zs), [chronicle.zs](pda_themes/chronicle.zs) |
 | SKILLS pages | [SKILLS pages](docs/skills.md) | [demoskills.zs](pda_themes/demoskills.zs), [skills.zs](pda_themes/skills.zs) |
 | a map style, and icons or colors for actors on the map | [Map styles](docs/maps.md) | [map.zs](pda_themes/map.zs) |
@@ -67,7 +67,7 @@ Every file is a Service answer, or an image, font or sound of this mod's own. No
 
 | File | Requests | Contributes |
 |---|---|---|
-| [grimoire.zs](pda_themes/grimoire.zs) | `skin.*` | GRIMOIRE: colors, typefaces, page art, sound, its wheel, rail and bar |
+| [grimoire.zs](pda_themes/grimoire.zs) | `skin.*` | GRIMOIRE: colors, typefaces, page art, menu sounds of its own (`soundSet`), its wheel, rail and bar |
 | [charnel.zs](pda_themes/charnel.zs) | `skin.*` | CHARNEL, for BlooM |
 | [castle.zs](pda_themes/castle.zs) | `skin.*` | CASTLE, for Brutal Wolfenstein |
 | [wasteland.zs](pda_themes/wasteland.zs) | `skin.*` | WASTELAND, for Ashes |
@@ -78,7 +78,9 @@ Every file is a Service answer, or an image, font or sound of this mod's own. No
 | [layout.zs](pda_themes/layout.zs) | `layout.*` | LAYOUT's HUD elements, picture settings and settings felt in play, for public mods that answer none themselves |
 | [demo.zs](pda_themes/demo.zs) | `pda.*`, every layout | DEMO: an example of everything a tab can do, while `pda_themes_demo` is on |
 | [demoskills.zs](pda_themes/demoskills.zs) | `guide.*`, every block | SKILLS DEMO: an example of everything a SKILLS page can show, while `pda_themes_demo` is on; its LINK opens this mod's options |
+| [demoturn.zs](pda_themes/demoturn.zs) | `skin.*`, `skin.turn` | SHUTTER: a transition its Service draws from an image and fills, listed while `pda_themes_demo` is on |
 | [MENUDEF.txt](MENUDEF.txt) | | Options > PDA Themes: Demo Tab and Pages |
+| [sndinfo.txt](sndinfo.txt) | | Each theme's `cue`, and GRIMOIRE's menu sounds with their `$rumble` lines |
 | [handler.zs](pda_themes/handler.zs) | | Puts on the theme made for the game, once (`pda_themes_worn`); uses a puzzle item for RELICS (`event:`) |
 
 ## Services
@@ -144,6 +146,7 @@ The PDA publishes these for any mod to read; they are `nosave noarchive`.
 |---|---|
 | `pda_map_pack` | the mapset's name |
 | `pda_map_title` | the map's own name, or `""` |
+| `pda_sound_set` | the worn theme's `soundSet`, or `""` ([Sounds](docs/themes.md#sounds)) |
 
 ### Save notes
 
@@ -203,5 +206,5 @@ Run from this folder. The generators need numpy, Pillow and fontTools.
 | `python tools/make_bars.py [theme...]` | Charnel's and Castle's bars and Wasteland's channel list, into `graphics/<theme>/` |
 | `python tools/make_fonts.py [FONT...]` | `graphics/themefont/` and `fontdefs.txt`; named faces alone write their glyphs |
 | `python tools/make_faceink.py .` | `pda_faceink.txt`; rerun when a face changes |
-| `python tools/make_sound.py [name...]` | `sounds/pda_themes/` |
+| `python tools/make_sound.py [name...]` | `sounds/pda_themes/`; `grimoire` makes GRIMOIRE's menu sounds alone, into `sounds/pda_themes/grimoire/` |
 | `python tools/pack.py . pda_themes.pk3` | The pk3 |

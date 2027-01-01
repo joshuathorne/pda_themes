@@ -92,6 +92,10 @@ Ask text and yes/no questions through `page.OpenEntry(seed)` and `page.Confirm(q
 
 Reference art by full path with extension, such as `"Graphics/mymod/relics.png"`. A bare name is truncated to the 8-character lump name and can resolve to another mod's lump.
 
+### Sounds
+
+Play a menu sound with `PDA_Sound.Start("menu/choose")`: it plays the worn theme's own under its `soundSet` ([Sounds](themes.md#sounds)), and the engine's where the theme has none. For a cue played through `S_StartSound`, pass the name through `PDA_Sound.Of(name)` first. `Menu.MenuSound` plays the engine's sound whatever the theme.
+
 ### Sample
 
 ```zscript
@@ -161,6 +165,7 @@ A drawn destination can rely on these. Changing one is a breaking change.
 | `PDA_Input` | `Get()`, `live`, `curX`, `curY`: the pointer in screen pixels, valid while `live` |
 | `PDA_Declared` | `Has(cvar)`, `Find(cvar)`: whether a loaded mod declares a numeric or color cvar |
 | `PDA_Report` | `On()`, `Note(text)`: a console line under `pda_dev 1` |
+| `PDA_Sound` | `Start(snd)`, `Of(snd)`: a menu sound through the worn theme's `soundSet` |
 | `PDA_TitleQuiet` | `ShowAll()`: shows the HUDs the PDA hides on the title map, until the title map ends |
 
 ### Page hooks
@@ -180,6 +185,7 @@ A mod with its own `PDA_Page` subclass can override:
 | `int ResolveContext()` | the context, resolved once into the `context` field |
 | `PDA_Tabs MakeRail()` | a `PDA_Tabs` subclass as the rail |
 | `String HeaderText()` | title bar line |
+| `void FocusChanged()` | after a destination change, once the skin's `cue` has started |
 | `String FooterLabel()` / `bool FooterAct()` | bottom-corner button; `""` draws none; false from `FooterAct` leaves the device |
 
 ## End-of-level page
@@ -192,6 +198,6 @@ Subclass `PDA_StatusScreen` (a `DoomStatusScreen`) and name the subclass in MAPI
 | `int PageMode()` | 0 | 0 off, 1 instead of the tally, 2 after it, 3 before it |
 | `bool Animate()` | true | false draws the settled state at once |
 | `bool HasContent()` | true | false behaves as the stock screen |
-| `Sound PageCue()` | `"intermission/paststats"` | sound played when the page closes |
+| `Sound PageCue()` | `"intermission/paststats"` | sound played when the page closes, through the worn theme's `soundSet` |
 
 Live reference, inside `pda.pk3`: `pda_classes/integrations/arcade/statscreen.txt` (`CSH_StatusScreen`).

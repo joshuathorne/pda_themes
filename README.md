@@ -37,8 +37,8 @@ With Gun Bonsai loaded, SKILLS gains GUN BONSAI pages: how weapons earn XP and l
 Mods add themes, map styles, tabs, SKILLS pages and ARMORY pages as Services, which load with or without the PDA.
 
 - [DEVELOPING.md](DEVELOPING.md): start, Services, load order, troubleshooting, this module's files and build.
-- [docs/](docs/): a guide per protocol: themes, tabs, SKILLS pages, ARMORY pages, map styles, classes and widgets.
-- Options > PDA Themes > Demo Tab and Pages adds the DEMO tab and the SKILLS DEMO pages: an example of each tab layout and SKILLS block.
+- [docs/](docs/): a guide per protocol: themes (with their own menu sounds and page transitions), tabs, SKILLS pages, ARMORY pages, map styles, classes and widgets.
+- Options > PDA Themes > Demo Tab and Pages adds the DEMO tab, the SKILLS DEMO pages and the SHUTTER theme: an example of each tab layout and SKILLS block, and a transition a theme draws.
 
 ## Credits
 
