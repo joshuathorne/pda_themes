@@ -72,7 +72,7 @@ MOVE;Super kick=Run + [+crouch] -> [+altattack]
 | `->` | then |
 | `,` | then the next press of a series |
 
-Adjacent `KEYS` and `MOVE` blocks share one key column. A chain wider than the pane wraps after a joiner. A block that does not parse is skipped and reported under `pda_dev 1`.
+Adjacent `KEYS` and `MOVE` blocks share one key column while every row stands whole beside the labels. When one row is wider than that, every row of the run stacks: the label, then its keys on the line under it. A chain wider than the pane wraps after a joiner. A block that does not parse is skipped and reported under `pda_dev 1`.
 
 ## Video
 
